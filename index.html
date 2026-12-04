@@ -31,7 +31,7 @@
 [data-t="2"]{--tc:#15803D;--tg:linear-gradient(120deg,#0B3B1E 0%,#166534 45%,#22A04B 100%);--tsoft:#E7F7EC;--ta:var(--grad-o);--sky:linear-gradient(180deg,#B5E4F2 0%,#DDF3EA 60%,#F1FBF4 100%)}
 [data-t="3"]{--tc:#B91C1C;--tg:linear-gradient(120deg,#5C0E0E 0%,#991B1B 45%,#DC2626 100%);--tsoft:#FDECEC;--ta:var(--grad-o);--sky:linear-gradient(180deg,#F5C9BA 0%,#FAE3D8 55%,#FFF4EF 100%)}
 [data-t="4"]{--tc:#6D28D9;--tg:linear-gradient(120deg,#2E0A63 0%,#5B21B6 45%,#8B5CF6 100%);--tsoft:#F1EBFF;--ta:var(--grad-o);--sky:linear-gradient(180deg,#160C3A 0%,#2E1C6B 55%,#5A40B0 100%)}
-[data-t="5"]{--tc:#946200;--tg:linear-gradient(120deg,#E39C00 0%,#F5B800 45%,#FFD84D 100%);--tsoft:#FFF5D1;--ta:var(--grad);--sky:linear-gradient(180deg,#FFDF85 0%,#FFF0C2 55%,#FFFAE8 100%);--on:#2B1C00;--on2:rgba(43,28,0,.88);--on3:rgba(43,28,0,.72);--onw:rgba(43,28,0,.12);--onf:rgba(43,28,0,.11);--onl:rgba(43,28,0,.3);--onb:rgba(43,28,0,.8);--hl:#8A2B00;--hl2:#8A2B00;--hlb:#C2410C;--onwv:#6B4700}
+[data-t="5"]{--tc:#8A5C00;--tg:linear-gradient(120deg,#6E4A00 0%,#9C6E00 50%,#C08E00 100%);--tsoft:#FFF5D1;--ta:var(--grad-o);--sky:linear-gradient(180deg,#FFDF85 0%,#FFF0C2 55%,#FFFAE8 100%);--hl:#FFE9A8;--hl2:#FFF1C7;--hlb:#FDE68A}
 [data-t="6"]{--tc:#0F766E;--tg:linear-gradient(120deg,#06302D 0%,#115E59 45%,#14B8A6 100%);--tsoft:#E4F6F3;--ta:var(--grad-o);--sky:linear-gradient(180deg,#9FE0DA 0%,#D3F1EC 55%,#EFFAF8 100%)}
 [data-t="7"]{--tc:#0F5A44;--tg:var(--grad);--tsoft:#E8F4EE;--ta:var(--grad-o)}
 
@@ -260,9 +260,6 @@ h2 em{font-style:normal;color:var(--gold-2)}
 .morph{position:absolute;z-index:60;border-radius:24px;background:var(--tg);box-shadow:var(--shadow-hi);pointer-events:none;display:none;place-items:center;overflow:hidden}
 .morph.on{display:grid}
 .morph.anim{transition:left .85s var(--io),top .85s var(--io),width .85s var(--io),height .85s var(--io),border-radius .85s var(--io),opacity .45s ease}
-.morph .mi{width:96px;height:96px;border-radius:24px;background:#fff;color:var(--tc);display:grid;place-items:center;box-shadow:0 12px 24px rgba(0,0,0,.28)}
-.morph .mi svg{font-size:56px}
-.morph.anim .mi{transition:transform .85s var(--io),opacity .6s ease}
 
 /* ================= TOPIC ================= */
 .thd{display:flex;align-items:center;justify-content:space-between;gap:20px}
@@ -602,6 +599,20 @@ body.pv .ctrl{display:none}
 @keyframes swing{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(7deg)}}
 .sv .swing{animation:swing 2.4s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 0}
 .sv .bnt{animation:swing 2.8s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 0}
+
+/* ===== card -> big card -> picture morph ===== */
+.morph .mdeco{width:100%;height:100%;opacity:1;visibility:visible;transition:none}
+.morph .mcard{position:absolute;inset:0;z-index:1}
+.morph .mcard>.tile{position:absolute!important;left:0;top:0;background:none!important;box-shadow:none!important;transform-origin:0 0;pointer-events:none;animation:none!important;cursor:default}
+.morph .mcard>.tile>.waves,.morph .mcard .vis{display:none}
+.morph.anim .mcard>.tile{transition:transform .85s var(--io),opacity .35s ease}
+.morph .mi{position:absolute;left:0;top:0;width:96px;height:96px;display:block;border-radius:24px;background:#fff;overflow:hidden;box-shadow:0 12px 24px rgba(0,0,0,.28);opacity:0;z-index:2}
+.morph .mi.big{box-shadow:0 30px 70px rgba(0,0,0,.35),0 0 0 6px rgba(255,255,255,.9)}
+.morph.anim .mi{transition:left .85s var(--io),top .85s var(--io),width .85s var(--io),height .85s var(--io),border-radius .85s var(--io),box-shadow .85s var(--io),opacity .3s ease}
+.morph .mi .mscene{position:absolute;inset:0;background:var(--sky);opacity:0;transition:opacity .5s ease .2s}
+.morph .mi .mscene>svg{position:absolute;inset:0;width:100%;height:100%}
+.morph .mi .mglyph{position:absolute;inset:0;display:grid;place-items:center;color:var(--tc);transition:opacity .35s ease,transform .85s var(--io)}
+.morph .mi .mglyph svg{width:58%;height:58%;stroke-width:2}
 </style></head><body>
 <svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
 <defs>
@@ -811,7 +822,7 @@ body.pv .ctrl{display:none}
     </div>
   </section>
 
-  <div class="morph" id="morph"><span class="mi"><svg class="i"><use href=""/></svg></span></div>
+  <div class="morph" id="morph"><div class="accent on mdeco"></div><div class="mcard"></div><span class="mi"><span class="mscene"></span><span class="mglyph"><svg class="i"><use href=""/></svg></span></span></div>
 
   <div class="ctrl" id="ctrl">
     <button id="bPrev" title="Previous (←)"><svg class="i"><use href="#i-left"/></svg></button>
@@ -1624,9 +1635,9 @@ const stage=$('#stage');
 const WV=`<svg class="waves" viewBox="0 0 1200 120" preserveAspectRatio="none"><g><path d="M0 60 Q150 20 300 60 T600 60 T900 60 T1200 60 T1500 60 T1800 60 T2100 60 T2400 60"/></g><g class="w2"><path d="M0 85 Q150 45 300 85 T600 85 T900 85 T1200 85 T1500 85 T1800 85 T2100 85 T2400 85"/></g></svg>`;
 const TN=['Human Capital & Education','Infrastructure Development','Agricultural Development','Industrialization & Manufacturing','Technology & Innovation','Entrepreneurship & Small Business','Foreign Investment & Trade'];
 const SHORT=['People','Infrastructure','Farms','Industry','Technology','Business','Trade & FDI'];
-const TCOL=[['#1E3A8A','#2563EB'],['#9A3412','#EA580C'],['#166534','#22A04B'],['#991B1B','#DC2626'],['#5B21B6','#8B5CF6'],['#D99A00','#FFCB2E'],['#115E59','#14B8A6']];
+const TCOL=[['#1E3A8A','#2563EB'],['#9A3412','#EA580C'],['#166534','#22A04B'],['#991B1B','#DC2626'],['#5B21B6','#8B5CF6'],['#7A5200','#C79300'],['#115E59','#14B8A6']];
 let S=1;
-const INK=k=>k===5?'#2B1C00':'#fff', TTX=k=>k===5?'#8F5F00':TCOL[k][0];
+const INK=k=>'#fff', TTX=k=>TCOL[k][0];
 
 /* ---------- reporters ---------- */
 let NAMES=Array(7).fill('');
@@ -1710,7 +1721,7 @@ function gearScene(){
   T.forEach((t,k)=>{const ph=-90+k*360/7,a=ph*Math.PI/180,x=cx+D*Math.cos(a),y=cy+D*Math.sin(a);
     const del=Math.round(ph/sc)*sc-ph,phase=ph+180+ss/2-del*Nc/Ns;
     s+=`<g class="gear" data-k="${k}"><g class="gb"><g style="transform-origin:${x.toFixed(1)}px ${y.toFixed(1)}px;animation:spin ${(36*Ns/Nc).toFixed(3)}s linear infinite reverse"><path transform="translate(${x.toFixed(1)} ${y.toFixed(1)})" d="${gp(Ns,Rs-dep,Rs+dep,phase)}" fill="url(#tg${k})" stroke="rgba(255,255,255,.35)" stroke-width="2"/></g>
-    <circle cx="${x}" cy="${y}" r="${(Rs-dep-6).toFixed(1)}" fill="${k===5?'rgba(255,255,255,.28)':'rgba(0,0,0,.14)'}"/>${icon(t.ic,x-21,y-30,42,INK(k),2.2)}<text x="${x}" y="${y+28}" text-anchor="middle" ${F} font-size="${SHORT[k].length>10?12.5:15}" fill="${INK(k)}" letter-spacing="1">${SHORT[k].toUpperCase()}</text></g></g>`});
+    <circle cx="${x}" cy="${y}" r="${(Rs-dep-6).toFixed(1)}" fill="rgba(0,0,0,.14)"/>${icon(t.ic,x-21,y-30,42,INK(k),2.2)}<text x="${x}" y="${y+28}" text-anchor="middle" ${F} font-size="${SHORT[k].length>10?12.5:15}" fill="${INK(k)}" letter-spacing="1">${SHORT[k].toUpperCase()}</text></g></g>`});
   return s+'</svg>';
 }
 $('#gearScene').innerHTML=gearScene();
@@ -1842,31 +1853,61 @@ function lrect(el){let x=0,y=0,e=el;while(e&&e!==stage){x+=e.offsetLeft;y+=e.off
 function placeEl(el,r,rad){el.style.left=r.x+'px';el.style.top=r.y+'px';el.style.width=r.w+'px';el.style.height=r.h+'px';el.style.borderRadius=rad+'px'}
 let busy=false,pend=null;
 function done(){busy=false;if(pend!==null){const p=pend;pend=null;go(p)}}
+/* card -> big card (text and all) -> its icon grows into the picture */
+const MDUR=850;
+$('.mdeco',morph).innerHTML=WV.replace('class="waves"','class="waves top"')+WV;
+function cardScale(w,h){const K=Math.min(ACC.w*.9/w,ACC.h*.78/h);return{K,x:(ACC.w-w*K)/2,y:(ACC.h-h*K)/2}}
+function buildMorph(t,tile,sz){
+  morph.dataset.t=t;const card=$('.mcard',morph);card.innerHTML='';
+  const c=tile.cloneNode(true);c.className='tile';['role','tabindex','style'].forEach(a=>c.removeAttribute(a));
+  const w=$('.waves',c);if(w)w.remove();c.style.width=sz.w+'px';c.style.height=sz.h+'px';card.appendChild(c);
+  const mi=$('.mi',morph);$('.mglyph use',mi).setAttribute('href','#i-'+T[t].ic);$('.mscene',mi).innerHTML=SCENES[t]();
+  return c}
+function still(els,fn){els.forEach(e=>e.style.transition='none');fn();els.forEach(e=>void e.offsetWidth);els.forEach(e=>e.style.transition='')}
 function morphIn(t,p){
-  busy=true;const tile=$(`#tiles .tile[data-topic="${t}"]`),r=rect(tile);
+  busy=true;const tile=$(`#tiles .tile[data-topic="${t}"]`),r=rect(tile),sz={w:tile.offsetWidth,h:tile.offsetHeight},cs=cardScale(sz.w,sz.h);
   renderTopic(t);setPage(p);
-  morph.dataset.t=t;$('.mi use',morph).setAttribute('href','#i-'+T[t].ic);
-  morph.className='morph on';placeMorph(r,24);morph.style.opacity=1;$('.mi',morph).style.transform='';$('.mi',morph).style.opacity=1;
+  const c=buildMorph(t,tile,sz),mi=$('.mi',morph),g=$('.mglyph',mi),sc=$('.mscene',mi);
+  morph.className='morph on';placeMorph(r,24);morph.style.opacity=1;mi.classList.remove('big');mi.style.opacity=0;
+  c.style.opacity=1;c.style.transform='translate(0px,0px) scale(1)';
   tile.classList.add('ghost');void morph.offsetWidth;
-  morph.classList.add('anim');placeMorph(ACC,0);$('.mi',morph).style.transform='scale(2.2)';$('.mi',morph).style.opacity=0;
-  const hub=$('#s-hub');hub.classList.remove('active');
-  const top=$('#s-topic');top.classList.add('fo');
-  setTimeout(()=>{ORDER.forEach(n=>{if(n!=='topic')$('#s-'+n).classList.remove('active')});top.classList.add('active');top.classList.remove('past');setAcc(t,true);morph.style.opacity=0;setTimeout(clearNoanim,200)},780);
-  setTimeout(()=>{morph.className='morph';tile.classList.remove('ghost');top.classList.remove('fo');done()},1320);
+  /* 1 - the card grows into the big half-page card, text and icon included */
+  morph.classList.add('anim');placeMorph(ACC,0);c.style.transform=`translate(${cs.x}px,${cs.y}px) scale(${cs.K})`;
+  const hub=$('#s-hub'),top=$('#s-topic');hub.classList.remove('active');top.classList.add('fo');
+  setTimeout(()=>{ORDER.forEach(n=>{if(n!=='topic')$('#s-'+n).classList.remove('active')});top.classList.add('active');top.classList.remove('past');setTimeout(clearNoanim,200)},700);
+  /* 2 - the big card's icon grows into the picture */
+  setTimeout(()=>{
+    const b=$('.bi',c);
+    still([mi,g,sc],()=>{placeEl(mi,rect(b),24*cs.K);mi.style.opacity=1;g.style.opacity=1;g.style.transform='';sc.style.opacity=0});
+    b.style.visibility='hidden';
+    requestAnimationFrame(()=>{placeEl(mi,PANEL,30);mi.classList.add('big');g.style.opacity=0;g.style.transform='scale(1.7)';sc.style.opacity=1;c.style.opacity=0});
+  },MDUR+400);
+  /* 3 - hand over to the real slide */
+  setTimeout(()=>{setAcc(t,true);morph.style.opacity=0},MDUR*2+480);
+  setTimeout(()=>{morph.className='morph';$('.mscene',morph).innerHTML='';tile.classList.remove('ghost');top.classList.remove('fo');done()},MDUR*2+980);
 }
 function morphOut(t){
   busy=true;const top=$('#s-topic'),hub=$('#s-hub');setHot(-1,true);
-  morph.dataset.t=t;$('.mi use',morph).setAttribute('href','#i-'+T[t].ic);
-  morph.className='morph on';placeMorph(ACC,0);morph.style.opacity=0;$('.mi',morph).style.transform='scale(2.2)';$('.mi',morph).style.opacity=0;
-  void morph.offsetWidth;morph.classList.add('anim');morph.style.transition='opacity .28s ease';morph.style.opacity=1;
+  const tile=$(`#tiles .tile[data-topic="${t}"]`),sz={w:tile.offsetWidth,h:tile.offsetHeight},cs=cardScale(sz.w,sz.h);
+  const c=buildMorph(t,tile,sz),mi=$('.mi',morph),g=$('.mglyph',mi),sc=$('.mscene',mi),b=$('.bi',c);
+  morph.className='morph on';placeMorph(ACC,0);morph.style.opacity=0;
+  still([c,mi,g,sc],()=>{c.style.transform=`translate(${cs.x}px,${cs.y}px) scale(${cs.K})`;c.style.opacity=0;placeEl(mi,PANEL,30);mi.classList.add('big');mi.style.opacity=1;sc.style.opacity=1;g.style.opacity=0;g.style.transform='scale(1.7)'});
+  b.style.visibility='hidden';
+  void morph.offsetWidth;morph.classList.add('anim');morph.style.opacity=1;
+  /* 1 - the picture shrinks back into the big card's icon */
   setTimeout(()=>{
-    morph.style.transition='';setAcc(-1,true);
-    top.classList.add('fo');top.classList.remove('active');
+    setAcc(-1,true);top.classList.add('fo');top.classList.remove('active');
     hub.classList.add('noanim');ORDER.forEach(n=>{if(n!=='hub')$('#s-'+n).classList.remove('active')});hub.classList.add('active');
-    const tile=$(`#tiles .tile[data-topic="${t}"]`);tile.classList.add('ghost');const wasDone=tile.classList.contains('done');tile.classList.remove('done');
-    const r=lrect(tile);placeMorph(r,24);$('.mi',morph).style.transform='';$('.mi',morph).style.opacity=1;
-    setTimeout(()=>{tile.classList.remove('ghost');morph.className='morph';top.classList.remove('fo');setTimeout(()=>{if(wasDone||visited.has(t))tile.classList.add('done')},120);done()},880);
-  },300);
+    tile.classList.add('ghost');tile.classList.remove('done');
+    sc.style.transition='opacity .45s ease .35s';g.style.transition='opacity .4s ease .4s,transform .85s var(--io)';
+    placeEl(mi,rect(b),24*cs.K);mi.classList.remove('big');sc.style.opacity=0;g.style.opacity=1;g.style.transform='';c.style.opacity=1;
+  },450);
+  /* 2 - the big card shrinks back into its tile */
+  setTimeout(()=>{
+    still([mi],()=>{mi.style.opacity=0});b.style.visibility='';sc.style.transition='';g.style.transition='';
+    placeMorph(lrect(tile),24);c.style.transform='translate(0px,0px) scale(1)';
+  },450+MDUR+250);
+  setTimeout(()=>{tile.classList.remove('ghost');morph.className='morph';$('.mscene',morph).innerHTML='';top.classList.remove('fo');setTimeout(()=>{if(visited.has(t))tile.classList.add('done')},120);done()},450+MDUR*2+300);
 }
 
 /* seven cards fly into (and back out of) the development cycle */

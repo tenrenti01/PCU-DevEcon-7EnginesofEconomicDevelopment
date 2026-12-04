@@ -1,8 +1,8 @@
-# PCU-Developmental-Economics
+# PCU-DevEcon-7EnginesofEconomicDevelopment
 
 **Seven Engines of a Growing Nation** — an interactive group report on developmental economics (PCU, Master in Public Administration).
 
-Live deck: https://tenrenti01.github.io/PCU-Developmental-Economics/
+Live deck: https://tenrenti01.github.io/PCU-DevEcon-7EnginesofEconomicDevelopment/
 
 ## Topics
 1. Human capital and education
