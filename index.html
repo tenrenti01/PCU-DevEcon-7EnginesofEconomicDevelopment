@@ -618,6 +618,14 @@ body.pv .ctrl{display:none}
 
 .pc.half .pf{background:#E3EAE6;color:#8B9690;box-shadow:none}
 .pc.half .pf svg{font-size:34px}
+
+/* presenter photos in place of the person icon */
+img.face{display:block;width:100%;height:100%;border-radius:50%;object-fit:cover}
+.tile .go .rp.f{width:44px;height:44px;padding:2px;background:#fff;box-shadow:0 4px 10px rgba(0,0,0,.22)}
+.rep i.f{width:42px;height:42px;padding:2px;background:#fff;box-shadow:0 3px 8px rgba(0,0,0,.18)}
+.rep:has(i.f){padding:4px 16px 4px 4px}
+.pcap .hint img.face{width:30px;height:30px;flex:none;border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.15)}
+.pv-sec .pvface{width:52px;height:52px;border-radius:50%;object-fit:cover;border:3px solid #fff;box-shadow:0 4px 10px rgba(0,0,0,.18);flex:none}
 </style></head><body>
 <svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
 <defs>
@@ -1751,6 +1759,9 @@ const INK=k=>'#fff', TTX=k=>TCOL[k][0];
 /* ---------- reporters ---------- */
 let NAMES=Array(7).fill('');
 try{const n=JSON.parse(localStorage.getItem('devecon-names')||'null');if(Array.isArray(n))NAMES=n.concat(Array(7).fill('')).slice(0,7)}catch(e){}
+const repPhoto=i=>{const p=PRESENTERS[i],nm=NAMES[i]&&String(NAMES[i]).trim();return p&&p.img&&PHOTO[p.img]&&(!nm||nm===p.n)?PHOTO[p.img]:''};
+const repFace=i=>{const u=repPhoto(i);return u?`<img class="face" src="${u}" alt="">`:I('user')};
+const faceCls=i=>repPhoto(i)?'f':'';
 const repName=i=>(NAMES[i]&&String(NAMES[i]).trim())?String(NAMES[i]).trim():(typeof REPORTERS!=='undefined'&&REPORTERS[i])||'Reporter '+(i+1);
 
 /* ---------- steps ---------- */
@@ -1840,14 +1851,14 @@ let GSEL=-1;
 function selGear(k,remote){GSEL=k;const sv=$('#gearSv');sv.classList.toggle('gsel',k>=0);$$('.gear',sv).forEach(g=>g.classList.toggle('on',+g.dataset.k===k));
   const c=$('#gearCap');
   if(k<0){c.dataset.t='7';c.innerHTML=`<span class="ico a">${I('cog')}</span><div class="t"><small>Tap a gear</small><p>Every engine turns the big gear of development — and each other.</p></div><span class="hint">${I('tap')}Tap any gear to see its job</span>`}
-  else{c.dataset.t=k;c.innerHTML=`<span class="ico">${I(T[k].ic)}</span><div class="t"><small>Engine ${k+1} · ${TN[k]}</small><p>${T[k].nut}</p></div><span class="hint">${I('user')}${esc(repName(k))}</span>`}
+  else{c.dataset.t=k;c.innerHTML=`<span class="ico">${I(T[k].ic)}</span><div class="t"><small>Engine ${k+1} · ${TN[k]}</small><p>${T[k].nut}</p></div><span class="hint">${repFace(k)}${esc(repName(k))}</span>`}
   if(!remote)send({k:'gear',j:k})}
 $$('#gearSv .gear').forEach(g=>g.addEventListener('click',()=>{const k=+g.dataset.k;selGear(GSEL===k?-1:k)}));
 
 /* ---------- hub ---------- */
 const visited=new Set();
 function renderHub(){
-  $('#tiles').innerHTML=T.map((t,i)=>`<div role="button" tabindex="0" class="tile cx" data-t="${i}" data-topic="${i}" style="--i:${i}">${WV}<span class="num">0${i+1}</span><span class="bi">${I(t.ic)}</span><h3>${TN[i]}</h3><p>${t.nut}</p><span class="go"><i class="rp">${I('user')}</i>${esc(repName(i))}</span><span class="vis">${I('check')}</span></div>`).join('');
+  $('#tiles').innerHTML=T.map((t,i)=>`<div role="button" tabindex="0" class="tile cx" data-t="${i}" data-topic="${i}" style="--i:${i}">${WV}<span class="num">0${i+1}</span><span class="bi">${I(t.ic)}</span><h3>${TN[i]}</h3><p>${t.nut}</p><span class="go"><i class="rp ${faceCls(i)}">${repFace(i)}</i>${esc(repName(i))}</span><span class="vis">${I('check')}</span></div>`).join('');
   $$('#tiles .tile').forEach(b=>{b.addEventListener('click',()=>go(stepOf(+b.dataset.topic,0)));b.addEventListener('keydown',e=>{if(e.key==='Enter'){e.stopPropagation();b.click()}})});
 }
 renderHub();
@@ -1883,7 +1894,7 @@ function renderTopic(i){
   </div>
   <header class="hdr">${HDR(`${I(t.ic)}Engine <em>${i+1}</em> of 7`)}</header>
   <div class="rc">
-    <div class="thd"><div class="eyebrow rise d1">Engine ${i+1} of 7 &nbsp;<span class="rep"><i>${I('user')}</i>${esc(repName(i))}</span></div><button class="backb pop d3">${I('grid')}Overview</button></div><h2 class="rise d2" style="font-size:${HL<=26?58:HL<=36?50:46}px">${t.name}</h2>
+    <div class="thd"><div class="eyebrow rise d1">Engine ${i+1} of 7 &nbsp;<span class="rep"><i class="${faceCls(i)}">${repFace(i)}</i>${esc(repName(i))}</span></div><button class="backb pop d3">${I('grid')}Overview</button></div><h2 class="rise d2" style="font-size:${HL<=26?58:HL<=36?50:46}px">${t.name}</h2>
     <div class="tabs rise d3">${PAGES.map((p,k)=>`<button class="tab" data-p="${k}"><span class="ti">${I(p.ic)}</span>${p.k}</button>`).join('')}</div>
     <div class="pgs">
       <div class="pg" data-p="0"><div class="box dbox rz" style="--i:0">${WV}<small>In plain words</small><p>${t.def.p}</p></div>
@@ -2136,7 +2147,7 @@ function openScreen(){const url=location.href.split('#')[0]+'#screen';let w=null
   if(!w){toast('This viewer blocked a new window. Open this same page in a second window or tab — it follows the presenter automatically.',7000);return}peer=w}
 function applyNames(n){if(!Array.isArray(n))return;NAMES=n.concat(Array(7).fill('')).slice(0,7);try{localStorage.setItem('devecon-names',JSON.stringify(NAMES))}catch(e){}
   renderHub();if(cur>=0&&STEPS[cur].s==='hub')updHub(STEPS[cur]);
-  $$('#s-topic .rep').forEach(r=>{r.innerHTML=`<i>${I('user')}</i>${esc(repName(curTopic))}`});
+  $$('#s-topic .rep').forEach(r=>{r.innerHTML=`<i class="${faceCls(curTopic)}">${repFace(curTopic)}</i>${esc(repName(curTopic))}`});
   if(GSEL>=0)selGear(GSEL,true);pvUpdate()}
 
 /* ---------- presenter view ---------- */
@@ -2167,7 +2178,7 @@ function tick(){
   else{pace.className='ok';pace.textContent='On time'}
   const sid=st.sid,bud=SECBUD[sid],used=t-secStart,box=$('#pvSec');
   const ti=sid[0]==='t'?+sid.slice(1):-1;box.dataset.t=ti<0?7:ti;
-  box.innerHTML=`<div class="row"><span class="ico s">${I(ti<0?'users':T[ti].ic)}</span><div class="who2"><small>${ti<0?(sid==='open'?'Opening':'Closing')+' · whole group':'Engine '+(ti+1)+' · now speaking'}</small>${ti<0?'Group':esc(repName(ti))}</div></div><div class="pv-bar ${used>bud?'over':''}"><i style="width:${Math.min(100,used/bud*100)}%"></i></div><div class="pv-st"><span>${fmt(used)} used</span><span>${fmt(bud)} planned</span></div>`;
+  box.innerHTML=`<div class="row"><span class="ico s">${I(ti<0?'users':T[ti].ic)}</span>${ti>=0&&repPhoto(ti)?`<img class="pvface" src="${repPhoto(ti)}" alt="">`:''}<div class="who2"><small>${ti<0?(sid==='open'?'Opening':'Closing')+' · whole group':'Engine '+(ti+1)+' · now speaking'}</small>${ti<0?'Group':esc(repName(ti))}</div></div><div class="pv-bar ${used>bud?'over':''}"><i style="width:${Math.min(100,used/bud*100)}%"></i></div><div class="pv-st"><span>${fmt(used)} used</span><span>${fmt(bud)} planned</span></div>`;
 }
 setInterval(tick,1000);
 $('#pvPlay').onclick=()=>{if(tm.run){tm.acc=el_();tm.run=false}else{tm.t0=Date.now();tm.run=true}$('#pvui').classList.toggle('paused',!tm.run);$('#pvPlay use').setAttribute('href',tm.run?'#i-pause':'#i-play');tick()};
