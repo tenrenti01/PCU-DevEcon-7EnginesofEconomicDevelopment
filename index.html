@@ -613,6 +613,8 @@ body.pv .ctrl{display:none}
 .morph .mi .mscene>svg{position:absolute;inset:0;width:100%;height:100%}
 .morph .mi .mglyph{position:absolute;inset:0;display:grid;place-items:center;color:var(--tc);transition:opacity .35s ease,transform .85s var(--io)}
 .morph .mi .mglyph svg{width:58%;height:58%;stroke-width:2}
+.sv .lift2{animation:lift2 6s ease-in-out infinite;transform-box:fill-box}
+@keyframes lift2{0%,100%{transform:translateY(0)}45%,55%{transform:translateY(-40px)}}
 </style></head><body>
 <svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
 <defs>
@@ -1570,27 +1572,110 @@ ${[-128,-82,-36,10,56].map((x,i)=>`<use href="#s-cont" x="${x}" y="-28" width="4
 
 /* ---------- TITLE / END: development town ---------- */
 function sceneTown(){
-  let terr='';[560,590,620].forEach((y,i)=>terr+=`<path d="M0 ${y} C120 ${y-24} 260 ${y+10} 380 ${y-6} V${y+30} C260 ${y+46} 120 ${y+8} 0 ${y+30}Z" fill="${i%2?'#6AB36B':'#7DC07C'}"/>`);
-  const rd='M-200 905 C200 868 600 922 1160 880';
-  let puffs='';for(let k=0;k<3;k++)puffs+=`<circle cx="668" cy="440" r="${16+k*4}" fill="#fff" class="puff" style="animation-delay:${-k*1.4}s"/>`;
-  return SV(`${sun(480,360,96)}${clouds([[120,1.1,60,-6,.95],[220,.75,72,-36,.85],[60,.6,80,-58,.7]])}${birds(260,34,-14)}
+  /* ---------- far skyline (business district) ---------- */
+  const SKY=[[300,56,384,'#B9CBE0'],[352,70,306,'#A8BDD6'],[420,46,356,'#C4D3E6'],[462,66,250,'#9FB6D2'],[524,58,330,'#B3C6DD'],[578,74,288,'#A6BBD5'],[648,50,364,'#C2D1E4'],[694,66,318,'#AFC3DB']];
+  let cbd='';
+  SKY.forEach(([x,w,t,c],i)=>{
+    cbd+=`<rect x="${x}" y="${t}" width="${w}" height="${640-t}" fill="${c}"/><rect x="${x}" y="${t}" width="${w}" height="5" fill="#fff" opacity=".4"/>`;
+    const rows=Math.floor((600-t)/16);
+    for(let r=0;r<rows;r++)cbd+=`<rect x="${x+6}" y="${t+14+r*16}" width="${w-12}" height="6" rx="1.5" fill="#EAF2FB" opacity=".75"/>`;
+    for(let k=0;k<3;k++){const r=(i*5+k*7)%rows,wx=x+6+((i*11+k*17)%Math.max(1,w-22));cbd+=`<rect x="${wx}" y="${t+14+r*16}" width="10" height="6" rx="1.5" fill="#FFE27A" class="blink" style="animation-delay:${-(i*.9+k*1.3).toFixed(1)}s;animation-duration:${3+k}s"/>`}
+  });
+  cbd+=`<path d="M495 250 V204" stroke="#8FA7C6" stroke-width="4"/><g class="blink" style="animation-duration:1.4s"><circle cx="495" cy="202" r="5" fill="#E5484D"/></g>`;
+  /* building going up + tower crane */
+  let frame=`<rect x="770" y="392" width="58" height="248" fill="none" stroke="#9AA9BC" stroke-width="3"/>`;
+  for(let y=422;y<640;y+=30)frame+=`<path d="M770 ${y} H828" stroke="#9AA9BC" stroke-width="2"/>`;
+  frame+=`<path d="M799 392 V640" stroke="#9AA9BC" stroke-width="2"/>`;
+  const crane=`<rect x="842" y="236" width="10" height="404" fill="#F59E0B"/>${[0,1,2,3,4,5,6,7,8,9,10,11,12].map(k=>`<path d="M842 ${248+k*30} L852 ${263+k*30} L842 ${278+k*30}" stroke="#D97706" stroke-width="1.6" fill="none"/>`).join('')}
+<path d="M847 204 L760 238 M847 204 L932 238" stroke="#D97706" stroke-width="2"/><rect x="760" y="236" width="174" height="10" fill="#F59E0B"/><rect x="900" y="246" width="30" height="20" fill="#6B7280"/><rect x="834" y="246" width="26" height="18" rx="3" fill="#FCD34D" stroke="#B45309" stroke-width="1.5"/><path d="M847 204 V236" stroke="#D97706" stroke-width="3"/>
+<clipPath id="tcC"><rect x="740" y="246" width="110" height="420"/></clipPath><g clip-path="url(#tcC)"><g class="lift" style="animation-duration:7s"><path d="M790 200 V400" stroke="#374151" stroke-width="2"/><rect x="772" y="400" width="36" height="9" fill="#9CA3AF"/></g></g>`;
+
+  /* ---------- hillside homes ---------- */
+  const homes=[[160,452,'#F59E0B'],[192,446,'#E5484D'],[224,444,'#2563EB'],[256,446,'#16A34A']].map(([x,y,c])=>`<rect x="${x}" y="${y}" width="26" height="20" fill="#FFF7EC"/><path d="M${x-3} ${y+1} L${x+13} ${y-12} L${x+29} ${y+1}Z" fill="${c}"/><rect x="${x+9}" y="${y+8}" width="8" height="12" fill="#B5683C"/>`).join('');
+
+  /* ---------- middle row: hospital, school, jobs, market, factory, port ---------- */
+  let hospWin='';for(let r=0;r<3;r++)for(let c=0;c<6;c++)hospWin+=`<rect x="${24+c*28}" y="${528+r*22}" width="18" height="13" rx="2" fill="#9DC9EE"/>`;
+  const hospital=`<g class="pp">${sh(105,662,100,8)}<rect x="14" y="470" width="182" height="190" rx="6" fill="#F8FAFC"/><rect x="14" y="470" width="182" height="12" rx="4" fill="#DDE6F0"/>
+<circle cx="105" cy="503" r="18" fill="#FDECEC"/><rect x="99" y="490" width="12" height="26" rx="2" fill="#E5484D"/><rect x="92" y="497" width="26" height="12" rx="2" fill="#E5484D"/>${hospWin}
+<rect x="66" y="598" width="78" height="9" rx="3" fill="#E5484D"/><rect x="76" y="607" width="58" height="53" rx="3" fill="#9DC9EE"/><path d="M105 607 V660" stroke="#fff" stroke-width="2"/>
+<rect x="50" y="436" width="110" height="30" rx="8" fill="#fff" stroke="#E5484D" stroke-width="3"/><text x="105" y="458" text-anchor="middle" ${F} font-size="19" fill="#E5484D" letter-spacing="2">HOSPITAL</text><path d="M68 466 V470 M142 466 V470" stroke="#CBD5E1" stroke-width="3"/>
+<g transform="translate(140 632)"><rect x="0" y="4" width="52" height="22" rx="4" fill="#fff" stroke="#CBD5E1"/><path d="M38 4 h10 l6 10 v12 h-16z" fill="#fff" stroke="#CBD5E1"/><rect x="40" y="8" width="8" height="7" rx="1" fill="#9DC9EE"/><rect x="2" y="14" width="50" height="4" fill="#E5484D"/><rect x="18" y="6" width="4" height="12" fill="#E5484D"/><rect x="14" y="10" width="12" height="4" fill="#E5484D"/><g class="blink" style="animation-duration:.7s"><rect x="10" y="0" width="10" height="5" rx="2" fill="#2563EB"/></g><circle cx="12" cy="28" r="5" fill="#2F3A4A"/><circle cx="44" cy="28" r="5" fill="#2F3A4A"/></g></g>`;
+  const school=`<g class="pp" style="animation-delay:.1s">${sh(276,662,74,7)}<rect x="214" y="574" width="124" height="86" rx="4" fill="#FCE9CF"/><path d="M204 578 L276 530 L348 578Z" fill="#D9483B"/><path d="M232 566 L256 550 L270 556 L246 572Z M286 556 L300 550 L322 566 L308 572Z" fill="#1E3A8A" opacity=".85"/>
+<circle cx="276" cy="555" r="10" fill="#fff"/><path d="M276 549 v6 h5" stroke="#374151" stroke-width="2" fill="none"/><rect x="222" y="590" width="24" height="20" rx="2" fill="#8EC5F0"/><rect x="306" y="590" width="24" height="20" rx="2" fill="#8EC5F0"/>
+<text x="276" y="606" text-anchor="middle" ${F} font-size="13" fill="#B53A2E" letter-spacing="1.5">SCHOOL</text><rect x="262" y="618" width="28" height="42" rx="3" fill="#B5683C"/>
+<rect x="352" y="528" width="4" height="132" fill="#9AA3AE"/><g class="flag"><path d="M356 530h34l-7 10 7 10h-34z" fill="#2563EB"/><path d="M356 540h34l-7 10h-27z" fill="#DC2626" opacity=".95"/></g>
+${person(226,630,30,'#F59E0B')}${person(240,634,26,'#16A34A')}${person(318,632,28,'#7C3AED')}</g>`;
+  let glass='';for(let c=0;c<5;c++)glass+=`<rect x="${368+c*22}" y="508" width="16" height="104" rx="2" fill="#8EC3E6" opacity=".85"/>`;
+  const jobs=`<g class="pp" style="animation-delay:.2s">${sh(421,662,70,7)}<rect x="360" y="498" width="122" height="162" rx="4" fill="#1F5F8B"/>${glass}<rect x="360" y="498" width="122" height="6" fill="#174A6E"/>
+<g class="sway" style="animation-duration:4s"><rect x="364" y="540" width="114" height="34" rx="7" fill="#F59E0B" stroke="#fff" stroke-width="2"/><text x="421" y="563" text-anchor="middle" ${F} font-size="17" fill="#fff" letter-spacing="1.5">NOW HIRING</text></g>
+<rect x="400" y="618" width="42" height="42" rx="3" fill="#BFE3FF"/><path d="M421 618 V660" stroke="#1F5F8B" stroke-width="2"/>
+${[[446,0],[460,-.4],[474,-.8]].map(([x,d])=>`<g class="bob" style="animation-duration:2.4s;animation-delay:${d}s">${person(x,626,34,['#16A34A','#E5484D','#0EA5E9'][Math.round(-d/.4)])}</g>`).join('')}</g>`;
+  const market=`<g class="pp" style="animation-delay:.3s">${sh(561,662,70,7)}<rect x="500" y="596" width="122" height="64" fill="#FFF4DC"/><path d="M492 602 Q561 552 630 602Z" fill="#16A34A"/><text x="561" y="592" text-anchor="middle" ${F} font-size="14" fill="#fff" letter-spacing="2">MARKET</text>
+${[0,1,2].map(i=>`<rect x="${506+i*38}" y="606" width="34" height="10" fill="${['#E5484D','#F59E0B','#2563EB'][i]}"/><rect x="${506+i*38}" y="630" width="34" height="30" fill="#C98A4B"/>${[0,1,2].map(j=>`<circle cx="${513+i*38+j*10}" cy="626" r="4.5" fill="${['#F97316','#84CC16','#E5484D','#FACC15'][(i+j)%4]}"/>`).join('')}`).join('')}
+${person(536,630,30,'#DB2777')}${person(588,632,28,'#0F766E')}</g>`;
+  const factory=`<g class="pp" style="animation-delay:.4s">${sh(721,662,90,8)}${[0,1,2].map(k=>`<circle cx="661" cy="492" r="${12+k*4}" fill="#fff" class="puff" style="animation-delay:${-k*1.4}s"/>`).join('')}
+<rect x="650" y="496" width="22" height="90" fill="#9CA3AF"/><rect x="650" y="512" width="22" height="7" fill="#E5484D"/>
+<rect x="640" y="580" width="164" height="80" fill="#E9DDD4"/>${[0,1,2,3].map(i=>`<path d="M${640+i*41} 580 L${640+i*41} 550 L${681+i*41} 580Z" fill="${i%2?'#B91C1C':'#DC2626'}"/><path d="M${644+i*41} 556 L${676+i*41} 578" stroke="#1E3A8A" stroke-width="5" opacity=".8"/>`).join('')}
+<rect x="652" y="598" width="34" height="24" rx="2" fill="#9DC9EE"/><rect x="696" y="598" width="34" height="24" rx="2" fill="#9DC9EE"/><rect x="744" y="610" width="48" height="50" fill="#6B7280"/>${[0,1,2,3].map(k=>`<path d="M744 ${618+k*10} H792" stroke="#9CA3AF" stroke-width="2"/>`).join('')}
+<text x="690" y="646" text-anchor="middle" ${F} font-size="12" fill="#7F1D1D" letter-spacing="1.5">MADE IN PH</text></g>`;
+  const port=`<rect x="806" y="640" width="160" height="24" fill="#8B95A3"/><rect x="806" y="640" width="160" height="4" fill="#A3ADBA"/>
+${[[900,616,'#E5484D'],[930,616,'#2563EB'],[900,600,'#16A34A'],[930,600,'#F59E0B'],[870,616,'#7C3AED']].map(([x,y,c])=>`<use href="#s-cont" x="${x}" y="${y}" width="30" height="13" style="color:${c}"/>`).join('')}
+<path d="M826 640 L834 520 M876 640 L868 520" stroke="#2563EB" stroke-width="6"/><path d="M826 600 H876" stroke="#2563EB" stroke-width="4"/><rect x="796" y="512" width="164" height="10" fill="#2563EB"/><path d="M851 512 L851 486 L960 512" stroke="#1E40AF" stroke-width="3" fill="none"/><rect x="842" y="522" width="18" height="12" fill="#1E3A8A"/>
+<clipPath id="pcC"><rect x="790" y="522" width="50" height="200"/></clipPath><g clip-path="url(#pcC)"><g class="lift2" style="animation-duration:6.5s"><path d="M812 470 V612" stroke="#374151" stroke-width="2"/><use href="#s-cont" x="798" y="612" width="30" height="13" style="color:#F59E0B"/></g></g>`;
+  const ctower=`<g transform="translate(276 0)"><path d="M-16 520 L0 360 L16 520 M-10 470 H10 M-6 420 H6" stroke="#7B8594" stroke-width="3.5" fill="none"/><rect x="-4" y="356" width="8" height="14" fill="#E5484D"/><g class="ring"><path d="M-26 352 a32 32 0 0 1 52 0" stroke="#EA580C" stroke-width="3.5" fill="none"/></g><g class="ring" style="animation-delay:-1.2s"><path d="M-38 344 a46 46 0 0 1 76 0" stroke="#EA580C" stroke-width="3" fill="none"/></g></g>`;
+
+  /* ---------- elevated train ---------- */
+  const rail=`${[40,150,260,370,480,590,700,810,920].map(x=>`<rect x="${x}" y="714" width="14" height="58" fill="#A0AEC0"/><rect x="${x-6}" y="712" width="26" height="8" rx="2" fill="#8794A8"/>`).join('')}<rect x="-10" y="700" width="980" height="16" fill="#94A3B8"/><rect x="-10" y="698" width="980" height="4" fill="#64748B"/>
+<g><g>${[0,1,2,3].map(i=>`<rect x="${i*92}" y="-30" width="88" height="30" rx="${i==3?14:7}" fill="#F8FAFC"/><rect x="${i*92}" y="-12" width="88" height="5" fill="#16A34A"/>${[0,1,2,3,4].map(w=>`<rect x="${i*92+8+w*15}" y="-25" width="10" height="9" rx="2" fill="#7DD3FC"/>`).join('')}`).join('')}<circle cx="364" cy="-8" r="3" fill="#FFE08A"/></g><animateMotion dur="11s" repeatCount="indefinite" path="M-420 698 H1100"/></g>`;
+
+  /* ---------- front row: shops, plaza, city hall ---------- */
+  const shop=(x,w,label,accent,body,inner)=>`<g class="pp" style="animation-delay:.5s">${sh(x+w/2,882,w/2,6)}<rect x="${x}" y="788" width="${w}" height="92" fill="${body}"/><rect x="${x-3}" y="780" width="${w+6}" height="12" rx="3" fill="${accent}"/><rect x="${x+10}" y="796" width="${w-20}" height="22" rx="5" fill="#fff"/><text x="${x+w/2}" y="813" text-anchor="middle" ${F} font-size="15" fill="${accent}" letter-spacing="1.5">${label}</text>${inner}</g>`;
+  const awn=(x,w,c)=>[...Array(Math.round(w/16))].map((_,i)=>`<rect x="${x+i*16}" y="826" width="16" height="14" fill="${i%2?'#fff':c}"/>`).join('')+[...Array(Math.round(w/16))].map((_,i)=>`<circle cx="${x+8+i*16}" cy="840" r="8" fill="${i%2?'#fff':c}"/>`).join('');
+  const shops=shop(10,100,'BANK','#1E40AF','#E6EEF7',`<path d="M14 830 L60 818 L106 830Z" fill="#C7D5EA"/>${[22,42,62,82].map(x=>`<rect x="${x}" y="832" width="8" height="40" fill="#fff" stroke="#C7D5EA"/>`).join('')}<rect x="88" y="846" width="18" height="30" rx="3" fill="#334155"/><rect x="91" y="850" width="12" height="9" rx="1.5" fill="#67E8F9" class="blink" style="animation-duration:1.8s"/>`)
+   +shop(112,96,'BOTIKA','#16A34A','#E9F7EE',`${awn(112,96,'#16A34A')}<rect x="124" y="850" width="34" height="26" rx="2" fill="#9DC9EE"/><rect x="170" y="848" width="28" height="32" rx="2" fill="#7A4E2C"/><g transform="translate(141 863)"><rect x="-3" y="-9" width="6" height="18" fill="#16A34A"/><rect x="-9" y="-3" width="18" height="6" fill="#16A34A"/></g>`)
+   +shop(210,100,'CAFÉ','#B45309','#FFF1E6',`${awn(210,100,'#B45309')}<rect x="222" y="850" width="40" height="26" rx="2" fill="#9DC9EE"/><rect x="272" y="848" width="28" height="32" rx="2" fill="#7A4E2C"/><g class="blink" style="animation-duration:2.2s">${icon('wifi',248,758,22,'#B45309',2.6)}</g>`)
+   +shop(312,104,'STORE','#DC2626','#FFF7D6',`${awn(312,104,'#DC2626')}<rect x="322" y="850" width="84" height="22" rx="2" fill="#7A4E2C"/>${[0,1,2,3,4,5].map(i=>`<rect x="${328+i*13}" y="854" width="9" height="12" rx="2" fill="${['#F59E0B','#16A34A','#2563EB','#E5484D','#FACC15','#7C3AED'][i]}"/>`).join('')}`);
+  const plaza=`${tree(424,742,42)}${tree(588,736,46)}<g>${sh(520,880,56,7)}<ellipse cx="520" cy="868" rx="50" ry="12" fill="#B9C3CF"/><ellipse cx="520" cy="864" rx="44" ry="9" fill="#6EC1E4"/><rect x="514" y="822" width="12" height="42" rx="3" fill="#B9C3CF"/><ellipse cx="520" cy="822" rx="18" ry="5" fill="#B9C3CF"/>
+${[[-14,0],[0,-.5],[14,-1]].map(([dx,d])=>`<circle cx="${520+dx}" cy="862" r="3.4" fill="#7FD0F2" class="drop" style="animation-duration:1.3s;animation-delay:${d}s"/>`).join('')}<path d="M520 818 C506 802 494 806 488 822 M520 818 C534 802 546 806 552 822" stroke="#7FD0F2" stroke-width="3" fill="none" stroke-linecap="round" class="flows"/></g>
+<rect x="452" y="862" width="30" height="5" rx="2" fill="#8B5E34"/><rect x="455" y="867" width="3" height="10" fill="#8B5E34"/><rect x="476" y="867" width="3" height="10" fill="#8B5E34"/>
+${person(456,834,30,'#2563EB')}<g>${person(566,846,32,'#F59E0B')}<path d="M579 850 V812" stroke="#94A3B8" stroke-width="1.5"/><g class="flt" style="animation-duration:3s"><ellipse cx="579" cy="804" rx="9" ry="11" fill="#E5484D"/></g></g>`;
+  const hall=`<g class="pp" style="animation-delay:.6s">${sh(686,882,62,7)}<rect x="632" y="808" width="108" height="72" fill="#F8FAFC"/><path d="M624 810 L686 782 L748 810Z" fill="#E2E8F0"/><path d="M664 782 A22 22 0 0 1 708 782Z" fill="#94A3B8"/><rect x="684" y="746" width="3" height="18" fill="#64748B"/><g class="flag"><path d="M687 746h20l-4 6 4 6h-20z" fill="#2563EB"/></g>
+${[642,660,678,696,714].map(x=>`<rect x="${x}" y="818" width="8" height="52" fill="#fff" stroke="#CBD5E1"/>`).join('')}<rect x="628" y="870" width="116" height="10" fill="#CBD5E1"/><text x="686" y="806" text-anchor="middle" ${F} font-size="12" fill="#475569" letter-spacing="1.5">CITY HALL</text></g>`;
+
+  /* ---------- sea, ship, bridge ---------- */
+  const sea=`<path d="M820 664 H966 V1086 H690 C720 980 760 880 790 790 C800 740 806 700 820 664Z" fill="#4FB3D9"/><path d="M830 700 C870 694 910 706 960 698 M800 820 C850 812 900 826 960 818 M760 1010 C820 1002 880 1016 960 1008" stroke="#fff" stroke-width="3" fill="none" opacity=".5" class="flow"/>`;
+  const ship=`<g transform="translate(884 790)"><g class="bob" style="animation-duration:4.4s"><path d="M-76 0 H76 L62 24 H-66Z" fill="#1F3B73"/><rect x="-76" y="-4" width="152" height="6" fill="#E5484D"/>${[[-66,'#F59E0B'],[-38,'#16A34A'],[-10,'#2563EB'],[-66,'#E5484D',1],[-38,'#7C3AED',1]].map(([x,c,up])=>`<use href="#s-cont" x="${x}" y="${up?-34:-18}" width="27" height="14" style="color:${c}"/>`).join('')}<rect x="30" y="-34" width="26" height="30" rx="3" fill="#F8FAFC"/><rect x="34" y="-28" width="18" height="6" rx="1" fill="#7DD3FC"/><rect x="40" y="-46" width="6" height="12" fill="#E5484D"/></g></g>`;
+  const rd='M-200 916 C300 908 600 924 1160 912', rd2='M1160 954 C600 968 300 950 -260 960';
+  const road=`<path d="M-20 888 C300 880 600 896 980 884 V962 C600 976 300 958 -20 966Z" fill="#4B5563"/><path d="M-20 888 C300 880 600 896 980 884" stroke="#9CA3AF" stroke-width="4" fill="none"/><path d="M-20 928 C300 920 600 936 980 924" stroke="#FDE68A" stroke-width="4" fill="none" class="flow"/>`;
+  const bridge=`<path d="M876 884 V780 M896 884 V780" stroke="#E5484D" stroke-width="7"/><path d="M872 790 H900" stroke="#E5484D" stroke-width="6"/>${[790,816,842,862].map(x=>`<path d="M878 ${x==862?796:792} L${x} 886" stroke="#F8FAFC" stroke-width="1.6"/>`).join('')}${[910,930,952,972].map(x=>`<path d="M894 794 L${x} 886" stroke="#F8FAFC" stroke-width="1.6"/>`).join('')}${[800,860,920].map(x=>`<rect x="${x}" y="962" width="12" height="40" fill="#8794A8"/>`).join('')}`;
+  const bus=`<g><g transform="translate(-66 -48)"><rect x="0" y="2" width="132" height="40" rx="9" fill="#2563EB"/><rect x="0" y="2" width="16" height="26" rx="6" fill="#BFE3FF"/>${[22,44,66,88,110].map(x=>`<rect x="${x}" y="8" width="16" height="14" rx="2.5" fill="#BFE3FF"/>`).join('')}<rect x="0" y="28" width="132" height="4" fill="#FACC15"/><circle cx="4" cy="34" r="3" fill="#FFE08A"/>
+<g class="whl"><circle cx="28" cy="44" r="8.5" fill="#2F3A4A"/><circle cx="28" cy="44" r="3.2" fill="#cfd6dd"/><path d="M28 36v16" stroke="#cfd6dd" stroke-width="2"/></g><g class="whl"><circle cx="104" cy="44" r="8.5" fill="#2F3A4A"/><circle cx="104" cy="44" r="3.2" fill="#cfd6dd"/><path d="M104 36v16" stroke="#cfd6dd" stroke-width="2"/></g></g><animateMotion dur="14s" repeatCount="indefinite" path="${rd2}"/></g>`;
+  const trike=`<g><g transform="translate(50 -60) scale(-1 1)"><rect x="6" y="14" width="44" height="30" rx="6" fill="#16A34A"/><path d="M2 14 H54 L50 4 H8Z" fill="#166534"/><rect x="12" y="20" width="16" height="12" rx="2" fill="#BFE3FF"/><rect x="50" y="30" width="46" height="10" rx="5" fill="#E5484D"/>${person(58,0,40,'#F59E0B')}<path d="M88 30 l8 -12" stroke="#374151" stroke-width="3"/>
+<g class="whl"><circle cx="24" cy="50" r="9" fill="#2F3A4A"/><circle cx="24" cy="50" r="3.4" fill="#cfd6dd"/><path d="M24 42v16" stroke="#cfd6dd" stroke-width="2"/></g><g class="whl"><circle cx="64" cy="50" r="9" fill="#2F3A4A"/><circle cx="64" cy="50" r="3.4" fill="#cfd6dd"/></g><g class="whl"><circle cx="92" cy="50" r="9" fill="#2F3A4A"/><circle cx="92" cy="50" r="3.4" fill="#cfd6dd"/></g></g><animateMotion dur="16s" begin="-8s" repeatCount="indefinite" path="${rd2}"/></g>`;
+  const car=(c,dur,beg)=>`<g><use href="#s-car" x="-35" y="-34" width="70" height="34" style="color:${c}"/><animateMotion dur="${dur}s" begin="${beg}s" repeatCount="indefinite" path="${rd}"/></g>`;
+
+  /* ---------- foreground ---------- */
+  const lamps=[150,370,600].map((x,i)=>`<path d="M${x} 1004 V912 q0 -10 12 -10 h10" stroke="#55606E" stroke-width="4" fill="none" stroke-linecap="round"/><rect x="${x+18}" y="898" width="18" height="7" rx="3" fill="#374151"/><g class="glow" style="animation-delay:${-i*.8}s"><ellipse cx="${x+27}" cy="910" rx="13" ry="7" fill="#FFE27A" opacity=".85"/></g>`).join('');
+  const walkers=[[0,'#E5484D',18,0],[1,'#2563EB',22,-9],[2,'#7C3AED',20,-4]].map(([k,c,d,b])=>`<g><g class="bob" style="animation-duration:.8s">${person(-12,-56,56,c)}</g><animateMotion dur="${d}s" begin="${b}s" repeatCount="indefinite" path="${k==1?'M720 1040 H-60':'M-60 1040 H720'}"/></g>`).join('');
+  const bike=`<g><g transform="translate(-30 -62)"><circle cx="10" cy="50" r="11" fill="none" stroke="#374151" stroke-width="3"/><circle cx="50" cy="50" r="11" fill="none" stroke="#374151" stroke-width="3"/><path d="M10 50 L24 30 L44 30 L50 50 M24 30 L30 50 L44 30" stroke="#16A34A" stroke-width="3" fill="none"/>${person(20,-4,46,'#0EA5E9')}</g><animateMotion dur="12s" begin="-3s" repeatCount="indefinite" path="M-80 1050 H760"/></g>`;
+  const flowers=[60,96,300,330,520,556].map((x,i)=>`<circle cx="${x}" cy="${1060-(i%2)*6}" r="6" fill="${['#F472B6','#FACC15','#F97316'][i%3]}"/><circle cx="${x+12}" cy="${1064}" r="5" fill="${['#FACC15','#F472B6','#fff'][i%3]}"/>`).join('');
+  const drone=`<g><g class="flt" style="animation-duration:2.6s"><path d="M-24 -4 H24" stroke="#475569" stroke-width="3.5" stroke-linecap="round"/><rect x="-11" y="-9" width="22" height="12" rx="5" fill="#F8FAFC" stroke="#475569" stroke-width="2"/>${rotor(-24,-9,11,'#94A3B8',.22)}${rotor(24,-9,11,'#94A3B8',.22)}<path d="M0 3 V11" stroke="#475569" stroke-width="2"/><use href="#s-box" x="-10" y="11" width="20" height="17"/></g><animateMotion dur="18s" begin="-6s" repeatCount="indefinite" path="M1000 330 C700 300 420 380 -60 340"/></g>`;
+
+  return SV(`${sun(640,132,52)}${clouds([[96,1.05,60,-8,.95],[176,.72,72,-38,.85],[40,.55,84,-60,.7]])}${birds(262,36,-14)}
 <g><g fill="#fff"><path d="M-30 0 Q0 -8 30 0 Q0 8 -30 0Z"/><path d="M-6 -2 L-18 -24 L-8 -24 L10 -2Z M-6 2 L-18 24 L-8 24 L10 2Z"/></g><animateMotion dur="16s" repeatCount="indefinite" path="M-80 190 C300 110 640 200 1060 120" rotate="auto"/></g>
-<path d="M0 540 C160 450 330 500 480 486 C640 470 780 410 960 460 V1080 H0Z" fill="#A9D8B4"/>${turbine(80,420,506,30,3.4)}${turbine(190,404,488,26,2.8)}${terr}
-${puffs}<rect x="652" y="440" width="30" height="120" fill="#9CA3AF"/>
-<g class="pp"><rect x="560" y="520" width="200" height="110" fill="#F1DED7"/>${[560,610,660,710].map((x,i)=>`<path d="M${x} 520 L${x} 486 L${x+50} 520Z" fill="${i%2?'#B91C1C':'#DC2626'}"/>`).join('')}<rect x="580" y="548" width="40" height="30" rx="3" fill="#9DC9EE"/><rect x="640" y="548" width="40" height="30" rx="3" fill="#9DC9EE"/><rect x="700" y="560" width="40" height="70" fill="#7F1D1D"/></g>
-<g transform="translate(860 0)"><rect x="-5" y="380" width="10" height="200" fill="#7B8594"/><path d="M-26 580 L0 380 L26 580" stroke="#7B8594" stroke-width="4" fill="none"/><g class="ring"><path d="M-34 372 a44 44 0 0 1 68 0" stroke="#EA580C" stroke-width="4" fill="none"/></g></g>
-<path d="M0 690 C300 650 620 692 960 662 V1080 H0Z" fill="#8ACB78"/>
-<g class="pp">${sh(215,700,110,10)}<rect x="120" y="600" width="190" height="100" rx="5" fill="#FCE9CF"/><path d="M106 606 L215 545 L324 606Z" fill="#D9483B"/><rect x="140" y="630" width="36" height="30" rx="3" fill="#8EC5F0"/><rect x="254" y="630" width="36" height="30" rx="3" fill="#8EC5F0"/><rect x="196" y="642" width="38" height="58" rx="3" fill="#B5683C"/><rect x="328" y="540" width="4" height="160" fill="#9AA3AE"/><g class="flag"><path d="M332 542h40l-8 11 8 11h-40z" fill="#2563EB"/></g></g>
-<g class="pp" style="animation-delay:.3s">${sh(470,782,90,9)}<rect x="400" y="700" width="140" height="82" fill="#C98A4B"/><path d="M388 704 L470 664 L552 704Z" fill="#8C4B2A"/>${[0,1,2,3,4,5].map(i=>`<rect x="${398+i*24}" y="712" width="24" height="18" fill="${i%2?'#fff':'#F59E0B'}"/>`).join('')}<rect x="412" y="736" width="116" height="30" fill="#3B2A1E"/></g>
-<path d="M960 760 C860 780 780 840 760 1080 H960Z" fill="#6EC1E4"/><path d="M900 800 C840 830 800 900 790 1000" stroke="#fff" stroke-width="3" fill="none" opacity=".6" class="flow"/>
-<g transform="translate(880 830)"><g class="bob"><path d="M-46 0 H46 L34 22 H-36Z" fill="#1F3B73"/><use href="#s-cont" x="-36" y="-18" width="34" height="16" style="color:#F59E0B"/><use href="#s-cont" x="0" y="-18" width="34" height="16" style="color:#16A34A"/></g></g>
-${tree(40,640,52)}${tree(330,610,40)}<use href="#s-palm" x="560" y="590" width="80" height="134"/><use href="#s-palm" x="18" y="700" width="70" height="116"/>
-<path d="M-200 870 C200 836 600 890 1160 846 V940 C600 984 200 930 -200 964Z" fill="#4B5563"/><path d="${rd}" stroke="#FDE68A" stroke-width="5" fill="none" class="flow"/>
-<g><g transform="translate(-75 -82)">${JEEP}</g><animateMotion dur="12s" repeatCount="indefinite" path="${rd}" rotate="auto"/></g>
-<g><g transform="translate(50 -64) scale(-1 1)"><rect x="6" y="14" width="44" height="30" rx="6" fill="#2563EB"/><path d="M2 14 H54 L50 4 H8Z" fill="#1E40AF"/><rect x="12" y="20" width="16" height="12" rx="2" fill="#BFE3FF"/><rect x="50" y="30" width="46" height="10" rx="5" fill="#E5484D"/>${person(58,0,40,'#F59E0B')}<path d="M88 30 l8 -12" stroke="#374151" stroke-width="3"/>
-<g class="whl"><circle cx="24" cy="50" r="9" fill="#2F3A4A"/><circle cx="24" cy="50" r="3.4" fill="#cfd6dd"/><path d="M24 42v16" stroke="#cfd6dd" stroke-width="2"/></g><g class="whl"><circle cx="64" cy="50" r="9" fill="#2F3A4A"/><circle cx="64" cy="50" r="3.4" fill="#cfd6dd"/></g><g class="whl"><circle cx="92" cy="50" r="9" fill="#2F3A4A"/><circle cx="92" cy="50" r="3.4" fill="#cfd6dd"/></g></g>
-<animateMotion dur="15s" begin="-5s" repeatCount="indefinite" path="M1160 902 C600 944 200 890 -200 928"/></g>
-<path d="M0 1000 C300 970 620 1010 960 980 V1080 H0Z" fill="#7BC28A"/>`,'0 0 960 1080');
+<path d="M0 470 C120 424 250 446 360 440 C520 430 640 388 780 404 C860 412 920 430 960 424 V1080 H0Z" fill="#CBE7D0"/>${turbine(52,368,452,26,3.4)}${turbine(118,360,444,22,2.8)}${homes}
+${cbd}${frame}${crane}${ctower}
+<path d="M0 600 C200 590 500 606 966 596 V1080 H0Z" fill="#B5DDB6"/>
+${hospital}${school}${jobs}${market}${factory}${port}
+<path d="M0 768 C250 756 500 774 966 762 V1080 H0Z" fill="#A3D7A0"/>
+${sea}${rail}
+${shops}${plaza}${hall}
+${ship}${drone}
+${road}${bridge}
+<g><g transform="translate(-58 -64) scale(.8)">${JEEP}</g><animateMotion dur="12s" repeatCount="indefinite" path="${rd}"/></g>${car('#E5484D',10,-4)}${car('#F8FAFC',13,-9)}${bus}${trike}
+<path d="M0 972 C240 962 480 978 728 966 L700 1086 H0Z" fill="#7BC28A"/>${lamps}${tree(20,946,54)}${tree(236,950,50)}${tree(454,948,52)}<use href="#s-palm" x="640" y="930" width="70" height="116"/>${flowers}
+${walkers}${bike}
+<g transform="translate(830 1040)"><g class="bob" style="animation-duration:3.4s"><path d="M-40 0 H40 L30 16 H-30Z" fill="#F59E0B"/><path d="M-52 6 H52" stroke="#8B5E34" stroke-width="3"/><path d="M0 0 V-44" stroke="#8B5E34" stroke-width="3"/><path d="M2 -42 L30 -6 H2Z" fill="#fff"/></g></g>`,'0 0 960 1080');
 }
 
 /* ---------- DEFINE: growth vs development ---------- */
