@@ -615,6 +615,9 @@ body.pv .ctrl{display:none}
 .morph .mi .mglyph svg{width:58%;height:58%;stroke-width:2}
 .sv .lift2{animation:lift2 6s ease-in-out infinite;transform-box:fill-box}
 @keyframes lift2{0%,100%{transform:translateY(0)}45%,55%{transform:translateY(-40px)}}
+
+.pc.half .pf{background:#E3EAE6;color:#8B9690;box-shadow:none}
+.pc.half .pf svg{font-size:34px}
 </style></head><body>
 <svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
 <defs>
@@ -1275,9 +1278,12 @@ const PRESENTERS=[
   {n:'Vincent Jan A. Nicer',pos:'Bureau of Equipment',org:'Department of Public Works and Highways',img:'nicer'},
   {n:'Jose Antonio S. David',pos:'Planning and Design Division',org:'DPWH Negros Island Region',img:'david'},
   {n:'Jerald M. Bongon',pos:'Structural/Civil Engineer',org:'Asian-Filipino Engineering Designs and Construction',img:'bongon'},
-  null,
-  {n:'Kathleene Palmejar',pos:'Dredging Department',org:'San Miguel Aerocity Inc.',img:'palmejar'}
+  {n:'Bacor'},
+  {n:'Kathleene Palmejar',pos:'Dredging Department',org:'San Miguel Aerocity Inc.',img:'palmejar'},
+  {n:'Manrique'}
 ];
+/* who reports each engine (cover order = engine order) */
+const REPORTERS=PRESENTERS.map(p=>p?p.n:'');
 
 /* ---------- scene helpers ---------- */
 const F='font-family="Barlow Condensed,Arial Narrow,Arial" font-weight="800"';
@@ -1745,7 +1751,7 @@ const INK=k=>'#fff', TTX=k=>TCOL[k][0];
 /* ---------- reporters ---------- */
 let NAMES=Array(7).fill('');
 try{const n=JSON.parse(localStorage.getItem('devecon-names')||'null');if(Array.isArray(n))NAMES=n.concat(Array(7).fill('')).slice(0,7)}catch(e){}
-const repName=i=>(NAMES[i]&&String(NAMES[i]).trim())?String(NAMES[i]).trim():'Reporter '+(i+1);
+const repName=i=>(NAMES[i]&&String(NAMES[i]).trim())?String(NAMES[i]).trim():(typeof REPORTERS!=='undefined'&&REPORTERS[i])||'Reporter '+(i+1);
 
 /* ---------- steps ---------- */
 const STEPS=[{s:'title'},{s:'define'},{s:'history'},{s:'nutshell'},{s:'hub',after:-1}];
@@ -1785,8 +1791,9 @@ $('#titleScene').innerHTML=sceneTown();
 $('#endScene').innerHTML=sceneTown();
 const chip=(t,i,k)=>`<button class="cx" data-t="${i}" data-topic="${i}" style="--i:${k}"><span class="ico">${I(t.ic)}</span>${TN[i]}</button>`;
 $('#pres').innerHTML=Array.from({length:7},(_,k)=>{const p=PRESENTERS[k];
-  return p?`<div class="pc cx" style="--i:${k+4}"><span class="pf"><img src="${PHOTO[p.img]||''}" alt="${esc(p.n)}"></span><span class="tx"><b>${esc(p.n)}</b><span>${esc(p.pos)}</span><small>${esc(p.org)}</small></span></div>`
-   :`<div class="pc tbd cx" style="--i:${k+4}"><span class="pf">${I('user')}</span><span class="tx"><b>Presenter ${k+1}</b><small>Name and position to follow</small></span></div>`}).join('');
+  if(p&&p.img)return `<div class="pc cx" style="--i:${k+4}"><span class="pf"><img src="${PHOTO[p.img]||''}" alt="${esc(p.n)}"></span><span class="tx"><b>${esc(p.n)}</b><span>${esc(p.pos)}</span><small>${esc(p.org)}</small></span></div>`;
+  if(p)return `<div class="pc half cx" style="--i:${k+4}"><span class="pf">${I('user')}</span><span class="tx"><b>${esc(p.n)}</b><small>Photo and position to follow</small></span></div>`;
+  return `<div class="pc tbd cx" style="--i:${k+4}"><span class="pf">${I('user')}</span><span class="tx"><b>Presenter ${k+1}</b><small>Name and position to follow</small></span></div>`}).join('');
 $('#recap').innerHTML=T.map((t,i)=>chip(t,i,i+3)).join('');
 
 /* ---------- define ---------- */
@@ -2166,7 +2173,7 @@ setInterval(tick,1000);
 $('#pvPlay').onclick=()=>{if(tm.run){tm.acc=el_();tm.run=false}else{tm.t0=Date.now();tm.run=true}$('#pvui').classList.toggle('paused',!tm.run);$('#pvPlay use').setAttribute('href',tm.run?'#i-pause':'#i-play');tick()};
 $('#pvReset').onclick=()=>{tm.acc=0;tm.t0=Date.now();secStart=0;secId=STEPS[cur].sid;tick()};
 $('#pvPrev').onclick=prev;$('#pvNext').onclick=next;$('#pvExit').onclick=pvOff;$('#pvOpen').onclick=openScreen;
-$('#pvNames').onclick=()=>{$('#pvFields').innerHTML=T.map((t,i)=>`<label>${i+1}. ${TN[i]}<input data-n="${i}" value="${esc(NAMES[i]||'')}" placeholder="Reporter ${i+1}" maxlength="40"></label>`).join('');$('#pvModal').classList.add('on');setTimeout(()=>$('#pvFields input').focus(),50)};
+$('#pvNames').onclick=()=>{$('#pvFields').innerHTML=T.map((t,i)=>`<label>${i+1}. ${TN[i]}<input data-n="${i}" value="${esc(NAMES[i]||'')}" placeholder="${esc(repName(i))}" maxlength="40"></label>`).join('');$('#pvModal').classList.add('on');setTimeout(()=>$('#pvFields input').focus(),50)};
 $('#pvCancel').onclick=()=>$('#pvModal').classList.remove('on');
 $('#pvForm').addEventListener('submit',e=>{e.preventDefault();const n=$$('#pvFields input').map(x=>x.value.trim());applyNames(n);send({k:'names',names:n});$('#pvModal').classList.remove('on')});
 
