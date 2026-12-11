@@ -626,6 +626,17 @@ img.face{display:block;width:100%;height:100%;border-radius:50%;object-fit:cover
 .rep:has(i.f){padding:4px 16px 4px 4px}
 .pcap .hint img.face{width:30px;height:30px;flex:none;border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.15)}
 .pv-sec .pvface{width:52px;height:52px;border-radius:50%;object-fit:cover;border:3px solid #fff;box-shadow:0 4px 10px rgba(0,0,0,.18);flex:none}
+
+/* two reporters on one engine */
+.faces{display:flex;align-items:center}
+.faces img.face{border:2px solid #fff;flex:none}
+.faces img.face+img.face{margin-left:-12px}
+.tile .go .rp.f2{width:auto;height:44px;padding:2px 3px;border-radius:999px}
+.tile .go .rp.f2 img.face{width:40px;height:40px}
+.rep i.f2{width:auto;height:42px;padding:2px 3px;border-radius:999px}
+.rep i.f2 img.face{width:38px;height:38px}
+.pcap .hint .faces img.face{width:30px;height:30px}
+.pv-sec .pvface+.pvface{margin-left:-20px}
 </style></head><body>
 <svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
 <defs>
@@ -1290,8 +1301,16 @@ const PRESENTERS=[
   {n:'Kathleene Palmejar',pos:'Dredging Department',org:'San Miguel Aerocity Inc.',img:'palmejar'},
   {n:'Junel J. Manrique',pos:'Dredging Department',org:'San Miguel Aerocity Inc.',img:'manrique'}
 ];
-/* who reports each engine (cover order = engine order) */
-const REPORTERS=PRESENTERS.map(p=>p?p.n:'');
+/* who reports each engine: positions in PRESENTERS above (empty = still to be decided) */
+const ENGINE_REP=[
+  [],      // 1 Human capital & education: to be decided
+  [0,1],   // 2 Infrastructure: Salas + Nicer
+  [2],     // 3 Agriculture: David
+  [3],     // 4 Industry: Bongon
+  [4],     // 5 Technology: Bacor
+  [5],     // 6 Entrepreneurship: Palmejar
+  [6]      // 7 Foreign investment & trade: Manrique
+];
 
 /* ---------- scene helpers ---------- */
 const F='font-family="Barlow Condensed,Arial Narrow,Arial" font-weight="800"';
@@ -1759,10 +1778,16 @@ const INK=k=>'#fff', TTX=k=>TCOL[k][0];
 /* ---------- reporters ---------- */
 let NAMES=Array(7).fill('');
 try{const n=JSON.parse(localStorage.getItem('devecon-names')||'null');if(Array.isArray(n))NAMES=n.concat(Array(7).fill('')).slice(0,7)}catch(e){}
-const repPhoto=i=>{const p=PRESENTERS[i],nm=NAMES[i]&&String(NAMES[i]).trim();return p&&p.img&&PHOTO[p.img]&&(!nm||nm===p.n)?PHOTO[p.img]:''};
-const repFace=i=>{const u=repPhoto(i);return u?`<img class="face" src="${u}" alt="">`:I('user')};
-const faceCls=i=>repPhoto(i)?'f':'';
-const repName=i=>(NAMES[i]&&String(NAMES[i]).trim())?String(NAMES[i]).trim():(typeof REPORTERS!=='undefined'&&REPORTERS[i])||'Reporter '+(i+1);
+const surname=n=>n.trim().split(/\s+/).pop();
+const engRep=i=>((typeof ENGINE_REP!=='undefined'&&ENGINE_REP[i])||[]).map(k=>PRESENTERS[k]).filter(Boolean);
+const defName=i=>{const r=engRep(i);return !r.length?'':r.length===1?r[0].n:r.map(p=>surname(p.n)).join(' & ')};
+const typed=i=>NAMES[i]&&String(NAMES[i]).trim();
+const hasRep=i=>!!(typed(i)||defName(i));
+const repName=i=>typed(i)||defName(i)||'Reporter to follow';
+const repPhotos=i=>{const t=typed(i);if(t&&t!==defName(i))return [];return engRep(i).map(p=>p.img&&PHOTO[p.img]).filter(Boolean)};
+const repPhoto=i=>repPhotos(i)[0]||'';
+const repFace=i=>{const u=repPhotos(i);return !u.length?I('user'):u.length===1?`<img class="face" src="${u[0]}" alt="">`:`<span class="faces">${u.map(x=>`<img class="face" src="${x}" alt="">`).join('')}</span>`};
+const faceCls=i=>{const n=repPhotos(i).length;return n>1?'f f2':n?'f':''};
 
 /* ---------- steps ---------- */
 const STEPS=[{s:'title'},{s:'define'},{s:'history'},{s:'nutshell'},{s:'hub',after:-1}];
@@ -1785,7 +1810,7 @@ function info(st){
 }
 function noteFor(st){
   if(st.s==='topic')return T[st.t].notes[st.p];
-  if(st.s==='hub')return st.after<0?NOTE.hub0:st.after<6?`That was ${T[st.after].plain}. Thank you, ${repName(st.after)}! Next up: ${T[st.after+1].plain}, presented by ${repName(st.after+1)}. Tap its card or press next.`:'That completes all seven engines. Next, let us see how they work together.';
+  if(st.s==='hub')return st.after<0?NOTE.hub0:st.after<6?`That was ${T[st.after].plain}. Thank you${hasRep(st.after)?', '+repName(st.after):''}! Next up: ${T[st.after+1].plain}${hasRep(st.after+1)?', presented by '+repName(st.after+1):''}. Tap its card or press next.`:'That completes all seven engines. Next, let us see how they work together.';
   return NOTE[st.s];
 }
 function cueFor(st){
@@ -1866,7 +1891,7 @@ function updHub(st){
   const nx=st.after+1;
   $$('#tiles .tile[data-topic]').forEach(b=>{const i=+b.dataset.topic;b.classList.toggle('done',visited.has(i));b.classList.toggle('next',i===nx)});
   const c=$('#nextchip');
-  if(nx<=6){c.dataset.t=nx;c.innerHTML=`<span class="ico lg">${I(T[nx].ic)}</span><span><small>${nx?'Up next':'Let’s start with'} · ${esc(repName(nx))}</small><b>${TN[nx]}</b></span>${I('arrow')}`;c.onclick=()=>go(stepOf(nx,0))}
+  if(nx<=6){c.dataset.t=nx;c.innerHTML=`<span class="ico lg">${I(T[nx].ic)}</span><span><small>${nx?'Up next':'Let’s start with'}${hasRep(nx)?' · '+esc(repName(nx)):''}</small><b>${TN[nx]}</b></span>${I('arrow')}`;c.onclick=()=>go(stepOf(nx,0))}
   else{c.dataset.t=7;c.innerHTML=`<span class="ico lg o">${I('cycle')}</span><span><small>All seven done</small><b>Putting it all together</b></span>${I('arrow')}`;c.onclick=()=>go(SYNTH)}
 }
 
@@ -2178,7 +2203,7 @@ function tick(){
   else{pace.className='ok';pace.textContent='On time'}
   const sid=st.sid,bud=SECBUD[sid],used=t-secStart,box=$('#pvSec');
   const ti=sid[0]==='t'?+sid.slice(1):-1;box.dataset.t=ti<0?7:ti;
-  box.innerHTML=`<div class="row"><span class="ico s">${I(ti<0?'users':T[ti].ic)}</span>${ti>=0&&repPhoto(ti)?`<img class="pvface" src="${repPhoto(ti)}" alt="">`:''}<div class="who2"><small>${ti<0?(sid==='open'?'Opening':'Closing')+' · whole group':'Engine '+(ti+1)+' · now speaking'}</small>${ti<0?'Group':esc(repName(ti))}</div></div><div class="pv-bar ${used>bud?'over':''}"><i style="width:${Math.min(100,used/bud*100)}%"></i></div><div class="pv-st"><span>${fmt(used)} used</span><span>${fmt(bud)} planned</span></div>`;
+  box.innerHTML=`<div class="row"><span class="ico s">${I(ti<0?'users':T[ti].ic)}</span>${ti>=0?repPhotos(ti).map(u=>`<img class="pvface" src="${u}" alt="">`).join(''):''}<div class="who2"><small>${ti<0?(sid==='open'?'Opening':'Closing')+' · whole group':'Engine '+(ti+1)+' · now speaking'}</small>${ti<0?'Group':esc(repName(ti))}</div></div><div class="pv-bar ${used>bud?'over':''}"><i style="width:${Math.min(100,used/bud*100)}%"></i></div><div class="pv-st"><span>${fmt(used)} used</span><span>${fmt(bud)} planned</span></div>`;
 }
 setInterval(tick,1000);
 $('#pvPlay').onclick=()=>{if(tm.run){tm.acc=el_();tm.run=false}else{tm.t0=Date.now();tm.run=true}$('#pvui').classList.toggle('paused',!tm.run);$('#pvPlay use').setAttribute('href',tm.run?'#i-pause':'#i-play');tick()};
