@@ -890,6 +890,9 @@ img.face{display:block;width:100%;height:100%;border-radius:50%;object-fit:cover
 .mm .chips span{font-size:17px;padding:8px 14px}
 .mm .mr{margin-top:auto;padding-top:14px;font-size:19px;font-weight:600;border-top:1px solid rgba(255,255,255,.3)}
 .mm{display:flex;flex-direction:column}
+.thb{display:flex;gap:10px;flex:none}
+.backb.dpb{background:var(--tg);color:#fff;border-color:transparent}
+.dk-dots i{cursor:pointer}
 </style></head><body>
 <svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
 <defs>
@@ -2104,53 +2107,53 @@ ${tree(40,600,56)}
 const SCENES=[sceneHC,sceneInf,sceneAgr,sceneInd,sceneTec,sceneEnt,sceneTrd];
 
 /* ---------- deep-dive slides (full width) ---------- */
-/* after = the topic page they follow (0 = What is it?, 2 = Why it matters, 3 = PH snapshot) */
+/* after = the topic page they follow (4 = Road ahead, so they sit right before Infrastructure) */
 const DEEP={0:[
-{after:0,ic:'layers',k:'Four kinds of capital',r:'cap4',
+{after:4,ic:'layers',k:'Four kinds of capital',r:'cap4',
  eb:'Which wealth matters most?',h:'A nation’s biggest asset is its <em>people</em>',
  sub:'Land, money and machines matter — but <b>people decide how well they are used</b>.',
  cue:'Go left to right on the four cards, then compare Country A and Country B.',
  note:'Economists talk about four kinds of capital, meaning four kinds of wealth a country can use. Physical capital is what we build: roads, bridges, ports, factories and machines. Financial capital is money we can invest. Natural capital is what nature gives us: land, minerals, forests and water. Human capital is the knowledge, skills and health of the people who plan, build, run and fix all the others. Picture two countries. Country A has roads, resources and big budgets, but too few engineers, scientists and capable managers, so it cannot get full value from what it spends. Country B has few resources but strong people, so it still builds high-value industries. That is the story of Japan, South Korea and Singapore. One caution: people alone are not enough. Institutions, infrastructure, technology, markets and good governance decide whether those skills get used.'},
-{after:0,ic:'users',k:'Six parts of human capital',r:'parts',
+{after:4,ic:'users',k:'Six parts of human capital',r:'parts',
  eb:'What is it made of?',h:'Six parts, <em>three builders</em>',
  sub:'Human capital is more than a diploma. These are its six parts — and <b>what builds each one</b>.',
  cue:'Point at each column’s header first: education, training, health.',
  note:'Human capital has six parts, and each one is built mainly in one of three places — the same three zones in our picture. Education builds knowledge, meaning what people know, and innovation, meaning the ability to come up with new ideas. Training and experience build skills, meaning what people can actually do; experience, meaning what we learn by doing the job; and attitude, which economists call socio-emotional skills: discipline, teamwork, perseverance and accountability. Health builds the body and mind that make all the others usable. The parts overlap. Innovation, for example, needs knowledge, skills and experience together. Put all three builders to work and you get a healthier, more knowledgeable and more productive population.'},
-{after:0,ic:'wrench',k:'Knowing vs doing',r:'know',
+{after:4,ic:'wrench',k:'Knowing vs doing',r:'know',
  eb:'Quality, not just years',h:'Knowing is not the same as <em>doing</em>',
  sub:'Can a fresh civil engineering graduate design a flood control system? <b>Not automatically.</b>',
  cue:'Left card, then right card — then the three boxes below.',
  note:'Here is an important difference: knowing something is not the same as being able to apply it. Take a new civil engineering graduate. He has the degree, and he knows structural engineering, hydraulics and materials. But can he design a flood control system that works, manage a big project, judge construction risks, solve surprises on site and decide well on a tight budget? Not automatically. That is why we separate two ideas. Attainment means how many years of school you finished and what diplomas you earned. Quality means what you can actually do. Both matter. In the same way, twelve years in school is not always twelve years of learning, so the World Bank and the OECD now test what students actually learn instead of only counting years. Economists combine several measures: literacy, numeracy, years of schooling, test scores, skills tests, labor productivity and life expectancy.'},
-{after:2,ic:'link',k:'People make the engines work',r:'comp',
+{after:4,ic:'link',k:'People make the engines work',r:'comp',
  eb:'Human capital and the other engines',h:'Machines need <em>skilled hands</em>',
  sub:'Physical capital and human capital are <b>complements</b>: each makes the other more productive.',
  cue:'Read the truck-and-driver line first, then one example per engine.',
  note:'Economists say physical capital and human capital are complements, meaning they work best together. A truck without a driver goes nowhere; a driver without a truck just walks. Look at three of our engines. Infrastructure: the government can spend billions on roads, drainage and flood control, but without engineers, planners, project managers, procurement specialists, hydrologists and maintenance crews, those projects will not fully pay off. Agriculture: rich land farmed the old way gives low yields; extension workers — government advisers who teach farmers new methods — plus training and technology raise them. Industry: factories need engineers, technicians, scientists and skilled operators, which is why countries that industrialized invested in science, math and vocational training. Add a third kind of capital, institutional capital — good rules and good governance — and you get real development.'},
-{after:2,ic:'trend',k:'Stages and the right mix',r:'stage',
+{after:4,ic:'trend',k:'Stages and the right mix',r:'stage',
  eb:'How human capital changes an economy',h:'Three stages — and the <em>right mix</em>',
  sub:'As people’s skills grow, the whole economy can climb from farms to factories to high technology.',
  cue:'Climb the three steps, then point at the mismatch box.',
  note:'Human capital can change the whole structure of an economy. Stage one: low human capital — low productivity, little technical know-how, mostly low-skill jobs and traditional work. Stage two: developing human capital — more children finish basic and high school, vocational and technical skills spread, productivity rises, and factories and services grow. Stage three: advanced human capital — strong science and technology, research and development, which means inventing and improving products, and high-value industries. This is not automatic; it also takes institutions, investment, industrial policy and access to markets. And more diplomas alone are not the answer. A country needs the right mix, from basic education to vocational training, college, research and lifelong reskilling. Otherwise we get a skills mismatch: thousands of business graduates, but too few electrical engineers, farm scientists, technicians and science teachers.'},
-{after:2,ic:'heart',k:'Health is human capital',r:'health',
+{after:4,ic:'heart',k:'Health is human capital',r:'health',
  eb:'Health',h:'A sick worker cannot use his <em>skills</em>',
  sub:'Health means more than hospitals: it is <b>everything that keeps people able to learn and work</b>.',
  cue:'Compare Worker A and Worker B, then run down the seven parts of health.',
  note:'Health is the second big investment in human capital, next to education. Imagine two workers with the same diploma, the same skills and the same experience. Worker A has health care, good food and regular checkups. Worker B is often sick, poorly fed and cannot get treatment. Worker B will be absent more often, have less strength, find it harder to focus, produce less and stop working earlier. So an educated but unhealthy population cannot reach its full potential. And health is more than hospitals. It includes curative care, which means treating illness; preventive care such as vaccines and checkups; care for mothers and children; nutrition; clean water and sanitation; mental health; and safety at work. Hospitals and clinics are only one part of this system.'},
-{after:2,ic:'drop',k:'Health investments',r:'invest',
+{after:4,ic:'drop',k:'Health investments',r:'invest',
  eb:'Investing in health',h:'Some infrastructure also <em>builds people</em>',
  sub:'A water treatment plant is physical capital — but <b>its real product is healthier, more productive people</b>.',
  cue:'Four investments first, then walk the early-childhood timeline left to right.',
  note:'Where does a government invest in health? Hospitals give treatment, emergency and specialist care. Rural health units bring prevention and basic care closer to the barangay. Water supply and sanitation cut waterborne diseases. Feeding and nutrition programs help children grow and learn. Notice something: a water treatment plant is infrastructure, physical capital, but what it really produces is healthier and more productive people. So some infrastructure is also an investment in human capital. Development economists pay special attention to the first years of life, called early childhood development: the mother’s health in pregnancy, vaccines and infant care, good food, treating illness early, and early learning and play. Malnutrition in these years can harm brain growth and school results for life. That is why health and education budgets are investments, not just expenses.'},
-{after:2,ic:'spark',k:'The big picture',r:'big',
+{after:4,ic:'spark',k:'The big picture',r:'big',
  eb:'Two ways to see people',h:'People are not just <em>workers</em>',
  sub:'Amartya Sen (Nobel Prize, 1998): development should widen people’s <b>freedom to live the lives they value</b>.',
  cue:'Table on the left, then follow the arrows on the right from top to bottom.',
  note:'One more idea. Human capital theory looks at people mainly as producers. The economist Amartya Sen, with his capability approach, reminds us that people are also the reason for development. Under the human capital view, education is an investment; under the human development view, it also lets people think for themselves and take part in society. Health keeps workers productive, but a healthy life is worth having on its own. Literacy gets you a better job, but it also lets you get information, know your rights and make wise decisions. The two views complete each other. Here is the whole idea in one chain: invest in education, health, nutrition, training and experience; that builds knowledge, skills, health and experience; that raises productivity and innovation; that drives growth and structural transformation, meaning the shift from farming to industry and services; and finally, better lives. For further reading: Schultz, Becker, Sen, and the World Bank’s 2019 World Development Report.'},
-{after:3,ic:'pin',k:'Philippine issues',r:'phis',
+{after:4,ic:'pin',k:'Philippine issues',r:'phis',
  eb:'The Philippine case',h:'More diplomas, but not yet <em>more productivity</em>',
  sub:'We have built schools and colleges. <b>Why hasn’t it fully paid off?</b>',
  cue:'Five cards, left to right — stop on the two big numbers.',
- note:'The Philippines has spent a lot on education and produces many college graduates, but diplomas do not automatically turn into productivity. Five issues stand out. First, quality: students must actually learn reading, math, science and critical thinking — we will see the numbers on the next slide. Second, skills mismatch: courses do not always match what industries need, such as engineering, manufacturing, digital technology and agriculture. Third, underemployment: people who have work but want more hours or more work. In October 2026 the PSA counted 6.15 million underemployed Filipinos, or 12.3 percent of workers. Related to this, many graduates hold jobs below their skills. Fourth, brain drain: skilled workers leaving for jobs abroad. The PSA counted 2.05 million overseas Filipino workers from April to September 2025. We lose some returns on their education, but remittances, networks and know-how also flow back. Fifth, unequal access: poorer children get less good schooling, food and health care, so inequality passes to the next generation. The lesson: human capital policy is not just education policy.'}
+ note:'The Philippines has spent a lot on education and produces many college graduates, but diplomas do not automatically turn into productivity. Five issues stand out. First, quality: students must actually learn reading, math, science and critical thinking — we saw the numbers on the road-ahead slide. Second, skills mismatch: courses do not always match what industries need, such as engineering, manufacturing, digital technology and agriculture. Third, underemployment: people who have work but want more hours or more work. In October 2026 the PSA counted 6.15 million underemployed Filipinos, or 12.3 percent of workers. Related to this, many graduates hold jobs below their skills. Fourth, brain drain: skilled workers leaving for jobs abroad. The PSA counted 2.05 million overseas Filipino workers from April to September 2025. We lose some returns on their education, but remittances, networks and know-how also flow back. Fifth, unequal access: poorer children get less good schooling, food and health care, so inequality passes to the next generation. The lesson: human capital policy is not just education policy.'}
 ]};
 
 /* ---------- renderers ---------- */
@@ -2279,7 +2282,7 @@ big(){
    <div class="rd rise d7"><span class="rl">${dI('book')}Read more</span>${rd.map(x=>`<span class="bk"><b>${x[0]}</b>${x[1]}</span>`).join('')}</div></div>`;
 },
 phis(){
-  const c=[['book','Quality','Are students really learning?','They must gain reading, math, science and critical thinking.','','','Numbers on the next slide'],
+  const c=[['book','Quality','Are students really learning?','They must gain reading, math, science and critical thinking.','','','Numbers: see Road ahead'],
            ['link','Skills mismatch','Courses don’t match the jobs','Schools must follow what the economy needs: engineering, manufacturing, digital tech, agriculture.'],
            ['brief','Underemployment','Working — but wanting more','Has a job but wants more hours or more work. Many graduates also hold jobs below their skills.','6.15M','12.3% of workers · Oct 2026 (PSA)'],
            ['plane','Brain drain','Skilled people leave','We lose some returns on their schooling — but remittances, networks and know-how flow back.','2.05M','OFWs · Apr–Sep 2025 (PSA)'],
@@ -2474,7 +2477,7 @@ function renderTopic(i){
   </div>
   <header class="hdr">${HDR(`${I(t.ic)}Engine <em>${i+1}</em> of 7`)}</header>
   <div class="rc">
-    <div class="thd"><div class="eyebrow rise d1">Engine ${i+1} of 7 &nbsp;<span class="rep">${repChip(i,0)}</span></div><button class="backb pop d3">${I('grid')}Overview</button></div><h2 class="rise d2" style="font-size:${HL<=26?58:HL<=36?50:46}px">${t.name}</h2>
+    <div class="thd"><div class="eyebrow rise d1">Engine ${i+1} of 7 &nbsp;<span class="rep">${repChip(i,0)}</span></div><div class="thb">${deepFor(i).length?`<button class="backb dpb pop d3">${I('layers')}Deep dives · ${deepFor(i).length}</button>`:''}<button class="backb pop d3">${I('grid')}Overview</button></div></div><h2 class="rise d2" style="font-size:${HL<=26?58:HL<=36?50:46}px">${t.name}</h2>
     <div class="tabs rise d3${pagesFor(i).length>4?' t5':''}">${pagesFor(i).map((p,k)=>`<button class="tab" data-p="${k}"><span class="ti">${I(p.ic)}</span>${p.k}</button>`).join('')}</div>
     <div class="pgs">
       <div class="pg" data-p="0"><div class="box dbox rz" style="--i:0">${WV}<small>In plain words</small><p>${t.def.p}</p></div>
@@ -2493,7 +2496,7 @@ function renderTopic(i){
     </div>
   </div>`;
   $$('.tab',el).forEach(b=>b.addEventListener('click',()=>go(stepOf(i,+b.dataset.p))));
-  $('.backb',el).addEventListener('click',()=>go(hubAfter(i)));
+  $$('.backb',el).forEach(b=>b.addEventListener('click',()=>go(b.classList.contains('dpb')?STEPS.findIndex(x=>x.s==='deep'&&x.t===i):hubAfter(i))));
   $$('.hs',el).forEach(b=>b.addEventListener('click',e=>{e.stopPropagation();const j=+b.dataset.j;setHot(HOT===j?-1:j)}));
   $('#co .x').addEventListener('click',()=>setHot(-1));
 }
@@ -2547,7 +2550,8 @@ function renderDeep(st,swap,back){const el=$('#s-deep'),w=$('#deepW');el.dataset
   const tg=$('#s-deep .hdr .tag');if(tg)tg.innerHTML=`${I(T[st.t].ic)}Engine ${st.t+1} · <em>Deep dive</em>`;
   const n=document.createElement('div');n.className='dk';n.innerHTML=deepHTML(st);
   if(swap){$$('.dk',w).forEach(o=>{o.classList.toggle('bk',!!back);o.classList.add('out');setTimeout(()=>o.remove(),700)});n.classList.add('in');n.classList.toggle('bk',!!back);w.appendChild(n);void n.offsetWidth;n.classList.remove('in')}
-  else{w.innerHTML='';w.appendChild(n)}}
+  else{w.innerHTML='';w.appendChild(n)}
+  $$('.dk-dots i',n).forEach((d,k)=>d.addEventListener('click',()=>go(STEPS.findIndex(x=>x.s==='deep'&&x.t===st.t&&x.d===k))))}
 function showSlide(name){const idx=ORDER.indexOf(name);ORDER.forEach((n,k)=>{const el=$('#s-'+n);el.classList.toggle('active',k===idx);el.classList.toggle('past',k<idx)});if(name!=='hub')setTimeout(clearNoanim,900)}
 function clearNoanim(){const h=$('#s-hub');if(!h.classList.contains('active'))h.classList.remove('noanim')}
 function rect(el){const r=el.getBoundingClientRect(),s=stage.getBoundingClientRect();return{x:(r.left-s.left)/S,y:(r.top-s.top)/S,w:r.width/S,h:r.height/S}}
