@@ -971,13 +971,13 @@ const T=[
     ],
     src:'Sources: World Bank learning-poverty brief and PLUS-D release (Apr 2026); EDCOM 2 Final Report “Turning Point” (Jan 2026) via PIDS and Manila Bulletin; DOST-FNRI 2025 Updating Survey via Philstar (Jun 2026); RA 12028; PISA 2025 results via Inquirer (Sep 2026).'},
   hot:[
-    [17,72,'School','Basic education (DepEd): reading, math and science are the base of every skill.'],
-    [60,66,'TESDA training center','Skills training (TESDA): short hands-on courses in welding, auto mechanics, plumbing and heavy equipment, with a National Certificate (NC II) that leads straight to jobs.'],
-    [69,46,'College','Higher education (CHED): engineers, nurses, teachers and scientists.'],
-    [13,40,'Clinic','Health is human capital too: a well-fed, healthy child learns and works better.']
+    [35,47,'Schools','Basic education (DepEd): reading, math and science are the base of every skill.'],
+    [54,76,'TESDA and technical skills','Skills training (TESDA): short hands-on courses in welding, electrical, auto mechanics, plumbing and heavy equipment, with a National Certificate (NC II) that leads straight to jobs.'],
+    [86,41,'Colleges and universities','Higher education (CHED): engineers, nurses, teachers and scientists.'],
+    [28,52,'Hospitals and clinics','Health is human capital too: hospitals, clinics and botikas keep people well, and a healthy, well-fed child learns and works better.']
   ],
   notes:[
-    'Our first engine is human capital — the knowledge, skills and health that people carry. Think of it as an invisible toolbox. Three key words: human capital; productivity, which is how much a worker produces in an hour; and TVET, the hands-on job training that TESDA provides. Tap the pins in the picture: school, the TESDA training center, college and clinic all build human capital. At the TESDA yard, trainees learn welding, auto mechanics, plumbing and heavy equipment.',
+    'Our first engine is human capital — the knowledge, skills and health that people carry. Think of it as an invisible toolbox. Three key words: human capital; productivity, which is how much a worker produces in an hour; and TVET, the hands-on job training that TESDA provides. The picture has three zones. On top, education: schools, colleges and universities. Below, technical skills: TESDA, where trainees learn welding, electrical work, auto mechanics, plumbing and heavy equipment. On the left, health: hospitals, clinics and botikas. All three build human capital.',
     'The idea is newer than you might think. In 1960 Theodore Schultz, and in 1964 Gary Becker, argued that schooling and health are investments, not just expenses — both won Nobel Prizes. In the Philippines, CHED and TESDA were created in 1994, K to 12 came in 2013, and in 2018 the World Bank began measuring human capital country by country.',
     'Why does it matter? It is a cycle: learn, earn, produce more, reinvest. Skilled workers get better jobs, firms become more productive, and higher incomes and taxes pay for better schools. One warning: years in school only count if students actually learn.',
     'Here is the Philippine picture. According to the World Bank, a Filipino child born in 2020 will be only 52 percent as productive as she could be with full education and health. The newer HCI+ index in 2026 gives us 175 out of 325, below our region’s average. DepEd, CHED and TESDA lead this work.',
@@ -1341,7 +1341,7 @@ const PRESENTERS=[
 ];
 /* who reports each engine: positions in PRESENTERS above (empty = still to be decided) */
 const ENGINE_REP=[
-  [],      // 1 Human capital & education: to be decided
+  [1],     // 1 Human capital & education: Nicer
   [0,1],   // 2 Infrastructure: Salas + Nicer
   [2],     // 3 Agriculture: David
   [3],     // 4 Industry: Bongon
@@ -1350,9 +1350,7 @@ const ENGINE_REP=[
   [6]      // 7 Foreign investment & trade: Manrique
 ];
 /* page-level reporters: 'engine:page' (both counted from 0) → PRESENTERS positions */
-const PAGE_REP={
-  '0:4':[1]  // Human capital p5 "Road ahead": Nicer
-};
+const PAGE_REP={};
 
 /* ---------- scene helpers ---------- */
 const F='font-family="Barlow Condensed,Arial Narrow,Arial" font-weight="800"';
@@ -1391,61 +1389,86 @@ const worker=(x,y,h,c,hat)=>{const k=h/92;return person(x,y,h,c)+(hat?`<path d="
 const chip=(x,y,w,t,c)=>`<rect x="${x}" y="${y}" width="${w}" height="16" rx="8" fill="#fff" stroke="${c||'#BFD3F5'}" stroke-width="1.5"/><text x="${x+w/2}" y="${y+12}" text-anchor="middle" ${F} font-size="11" letter-spacing="1" fill="#1E40AF">${t}</text>`;
 /* ---------- 1 · HUMAN CAPITAL ---------- */
 function sceneHC(){
-  const road='M70 1000 C110 900 150 830 240 795 S420 765 470 722 S610 640 700 545';
-  return SV(`${sun(745,175,50)}${clouds([[120,1,52,-6,.95],[215,.7,66,-34,.8],[70,.55,74,-52,.7]])}${birds(260,36,-12)}
-<path d="M0 560 C120 470 260 500 380 520 C520 545 600 440 760 430 C820 428 860 450 880 460 V1000 H0Z" fill="#A9D8B4"/>
-<path d="M500 610 C590 480 760 440 880 450 V1000 H500Z" fill="#8FCB9C"/>
-<path d="M0 700 C180 650 380 690 560 660 C700 640 800 650 880 640 V1000 H0Z" fill="#7BC28A"/>
+  const walk='M291 900 V618 H900';
+  const zpill=(cx,y,w,t,c)=>`<rect x="${cx-w/2}" y="${y+3}" width="${w}" height="26" rx="13" fill="rgba(0,0,0,.12)"/><rect x="${cx-w/2}" y="${y}" width="${w}" height="26" rx="13" fill="${c}"/><text x="${cx}" y="${y+18}" text-anchor="middle" ${F} font-size="13.5" letter-spacing="1.6" fill="#fff">${t}</text>`;
+  const zpad=(x,y,w,h,c)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="22" fill="${c}" opacity=".93"/><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="22" fill="none" stroke="#fff" stroke-width="2.5" stroke-dasharray="9 7" opacity=".9"/>`;
+  return SV(`${sun(745,175,50)}${clouds([[120,1,52,-6,.95],[215,.7,66,-34,.8],[70,.55,74,-52,.7]])}${birds(250,36,-12)}
+<path d="M0 372 C160 340 320 362 460 352 C620 340 760 328 880 340 V1000 H0Z" fill="#A9D8B4"/>
+<path d="M0 600 C200 580 420 602 620 590 C760 584 820 588 880 584 V1000 H0Z" fill="#8FCB9C"/>
+<path d="M0 762 C240 744 520 772 880 752 V1000 H0Z" fill="#7BC28A"/>
 <path d="M0 830 C220 790 520 840 880 800 V1000 H0Z" fill="#69B479"/>
+${tree(8,322,34)}${tree(244,330,30)}${tree(470,296,36)}${tree(640,290,34)}${tree(846,300,30)}
 <path d="M-30 864 C200 850 420 868 920 852" stroke="#E2CFA3" stroke-width="30" fill="none"/><path d="M-30 864 C200 850 420 868 920 852" stroke="#F6E8C6" stroke-width="22" fill="none"/>
-<path d="${road}" stroke="#E2CFA3" stroke-width="56" fill="none" stroke-linecap="round"/>
-<path d="${road}" stroke="#F6E8C6" stroke-width="44" fill="none" stroke-linecap="round"/>
-<path d="${road}" stroke="#fff" stroke-width="4" fill="none" class="flow" opacity=".9"/>
-${tree(14,560,58)}${tree(560,575,52)}${tree(342,520,44)}${tree(838,566,40)}
-<g class="pp" style="animation-delay:.6s">${sh(115,507,72,8,.1)}<rect x="55" y="425" width="120" height="82" rx="6" fill="#fff"/><rect x="50" y="413" width="130" height="18" rx="5" fill="#DDE6F0"/><rect x="72" y="452" width="26" height="24" rx="3" fill="#8EC5F0"/><rect x="134" y="452" width="26" height="24" rx="3" fill="#8EC5F0"/><rect x="103" y="465" width="26" height="42" rx="3" fill="#B5683C"/>
-<g class="glow"><rect x="110" y="429" width="10" height="26" rx="2" fill="#E5484D"/><rect x="102" y="437" width="26" height="10" rx="2" fill="#E5484D"/></g></g>
-<g class="pp" style="animation-delay:.2s">${sh(220,742,128,12)}<rect x="110" y="610" width="220" height="132" rx="6" fill="#FCE9CF"/><rect x="110" y="610" width="220" height="16" fill="#F2D3AA"/>
-<path d="M94 618 L220 538 L346 618Z" fill="#D9483B"/><path d="M94 618 L220 538 L226 542 L106 620Z" fill="#EE7A6E"/>
-<rect x="130" y="646" width="46" height="40" rx="4" fill="#8EC5F0"/><rect x="264" y="646" width="46" height="40" rx="4" fill="#8EC5F0"/><path d="M153 646v40M130 666h46M287 646v40M264 666h46" stroke="#fff" stroke-width="3"/>
-<rect x="198" y="662" width="44" height="80" rx="4" fill="#B5683C"/><circle cx="234" cy="704" r="3" fill="#F6D28B"/>
-<circle cx="220" cy="590" r="16" fill="#fff" stroke="#B53A2E" stroke-width="3"/><path d="M220 581v9l6 4" stroke="#333" stroke-width="2.5" fill="none" stroke-linecap="round"/>
-<rect x="344" y="556" width="4" height="186" fill="#9AA3AE"/><g class="flag"><path d="M348 558h46l-9 13 9 13h-46z" fill="#2563EB"/></g>
-<text x="220" y="637" text-anchor="middle" ${F} font-size="17" fill="#B53A2E" letter-spacing="3">SCHOOL</text></g>
-<g class="pp" style="animation-delay:.35s">${sh(460,690,96,10)}<rect x="380" y="574" width="160" height="116" rx="6" fill="#DCE7F5"/><path d="M370 580 L460 538 L550 580Z" fill="#3B5B8C"/>
-<rect x="400" y="616" width="72" height="74" rx="4" fill="#1F2937"/><rect x="400" y="616" width="72" height="30" rx="4" fill="#5E7FA8"/><path d="M400 626h72M400 636h72" stroke="#7F9DC2" stroke-width="3"/>
-<g class="blink" style="animation-duration:.5s"><ellipse cx="446" cy="680" rx="26" ry="14" fill="#FDE68A" opacity=".28"/></g>
-${worker(418,652,38,'#0EA5E9')}<rect x="424" y="655" width="10" height="8" rx="2" fill="#111827"/><path d="M434 673 L446 674" stroke="#94A3B8" stroke-width="3" stroke-linecap="round"/>
-<rect x="440" y="676" width="28" height="5" rx="2" fill="#94A3B8"/><rect x="444" y="681" width="4" height="9" fill="#64748B"/><rect x="460" y="681" width="4" height="9" fill="#64748B"/>
-<g class="glow" style="animation-duration:.4s"><circle cx="447" cy="674" r="5" fill="#FFF7CC"/></g>${[[452,668,0],[456,673,-.4],[441,666,-.8],[458,678,-1.2],[449,662,-1.6]].map(([x,y,d])=>`<circle cx="${x}" cy="${y}" r="1.8" fill="#FBBF24" class="twk" style="animation-duration:.8s;animation-delay:${d}s"/>`).join('')}
-<rect x="488" y="616" width="36" height="32" rx="3" fill="#8EC5F0"/><text x="460" y="600" text-anchor="middle" ${F} font-size="17" fill="#3B5B8C" letter-spacing="3">TESDA</text><text x="460" y="612" text-anchor="middle" ${F} font-size="9" fill="#3B5B8C" letter-spacing="1.2">TRAINING CENTER</text>
-<g transform="translate(460 524)"><g class="spin" style="animation-duration:7s"><path d="${gp(10,17,26)}" fill="#F59E0B"/></g><circle r="8" fill="#fff"/></g></g>
-<g class="pp" style="animation-delay:.5s">${sh(730,524,132,11)}<rect x="618" y="502" width="224" height="20" rx="3" fill="#D6CFC3"/><rect x="630" y="424" width="200" height="80" fill="#F4EFE6"/>
-${[648,688,728,768,808].map(x=>`<rect x="${x-8}" y="428" width="16" height="74" rx="3" fill="#fff"/><rect x="${x+3}" y="428" width="5" height="74" fill="#E6DFD2"/>`).join('')}
-<path d="M610 426 L730 362 L850 426Z" fill="#1E40AF"/><path d="M610 426 L730 362 L736 366 L624 428Z" fill="#3B63D6"/><rect x="610" y="420" width="240" height="10" fill="#17348C"/><circle cx="730" cy="401" r="11" fill="#FFD24D"/>
-<text x="730" y="460" text-anchor="middle" ${F} font-size="15" fill="#1E40AF" letter-spacing="3" opacity=".8">COLLEGE</text></g>
-<g transform="translate(730 300)"><g class="flt"><path d="M-44 0 L0 -20 L44 0 L0 20Z" fill="#1F2937"/><path d="M-24 9v15c14 11 34 11 48 0v-15" fill="#374151"/><path d="M44 0v24" stroke="#FFD24D" stroke-width="3"/><circle cx="44" cy="27" r="4.5" fill="#FFD24D"/></g></g>
-<g transform="translate(196 470)"><g class="flt" style="animation-delay:-1.5s"><path d="M0 0h30a8 8 0 0 1 8 8v34a6 6 0 0 0-6-6H0z" fill="#fff"/><path d="M76 0H46a8 8 0 0 0-8 8v34a6 6 0 0 1 6-6h32z" fill="#EEF3FF"/><path d="M7 11h22M7 19h22M7 27h16M47 11h22M47 19h22M47 27h16" stroke="#9DB4E8" stroke-width="3" stroke-linecap="round"/></g></g>
-<g transform="translate(575 450)"><g class="flt" style="animation-delay:-3s"><g class="glow"><circle r="34" fill="#FFE27A" opacity=".35"/></g><circle r="22" fill="#FFE27A"/><path d="M-6 6q6-12 12 0" stroke="#F59E0B" stroke-width="3" fill="none"/><rect x="-9" y="20" width="18" height="12" rx="3" fill="#9AA3AE"/></g></g>
-<g transform="translate(330 500)"><g class="flt" style="animation-delay:-.8s"><rect x="-26" y="-30" width="52" height="60" rx="6" fill="#fff"/><text x="0" y="12" text-anchor="middle" ${F} font-size="34" fill="#16A34A">A+</text></g></g>
-<g><g><use href="#s-person" x="-15" y="-70" width="30" height="70" style="color:#F59E0B"/><rect x="-17" y="-46" width="9" height="17" rx="3" fill="#2563EB"/></g>
-<animateMotion dur="18s" repeatCount="indefinite" path="${road}"/><animateTransform attributeName="transform" type="scale" values="1.3;.6" dur="18s" repeatCount="indefinite" additive="sum"/></g>
-<g transform="translate(206 368)"><g class="flt" style="animation-delay:-2.2s"><rect x="-46" y="-20" width="92" height="40" rx="12" fill="#fff"/><path d="M-38 2 H-18 L-12 -10 L-4 14 L4 -14 L10 2 H38" stroke="#FDE2E2" stroke-width="3" fill="none"/><path d="M-38 2 H-18 L-12 -10 L-4 14 L4 -14 L10 2 H38" stroke="#E5484D" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round" pathLength="100" class="ecg"/></g></g>
-<g class="pp" style="animation-delay:.8s"><path d="M26 826 L38 770 M84 826 L72 770" stroke="#8B5E34" stroke-width="5" stroke-linecap="round"/><rect x="12" y="752" width="86" height="56" rx="5" fill="#2F5D50" stroke="#8B5E34" stroke-width="5"/>
-<path d="M24 794 l7 -18 l7 18 M27 787 h8 M47 776 v18 M47 776 q11 0 0 9 q12 0 0 9 M82 778 q-12 -3 -12 7 q0 10 12 7" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round" pathLength="100" class="write"/>
-${person(100,774,70,'#0EA5E9')}<path d="M104 806 L96 790" stroke="#0EA5E9" stroke-width="5" stroke-linecap="round"/></g>
-${[['ABC',384,0],['1+1',428,-1.7],['π',470,-3.4]].map(([t,x,d])=>`<g class="up" style="animation-delay:${d}s"><rect x="${x-22}" y="456" width="44" height="26" rx="8" fill="#fff" stroke="#BFD3F5" stroke-width="2"/><text x="${x}" y="475" text-anchor="middle" ${F} font-size="17" fill="#1E40AF">${t}</text></g>`).join('')}
-<g>${person(772,548,68,'#1F2937')}<rect x="796" y="548" width="5.5" height="28" rx="2.7" fill="#1F2937"/><circle cx="798.7" cy="547" r="4" fill="#F1C19A"/><path d="M780 575 h14 v8 h-14z" fill="#FFD24D"/>
-<g transform="translate(790 530)"><g class="toss"><path d="M-15 0 L0 -7 L15 0 L0 7Z" fill="#111827"/><path d="M-8 3 v6 c5 4 11 4 16 0 v-6" fill="#374151"/><path d="M15 0 v9" stroke="#FFD24D" stroke-width="2"/><circle cx="15" cy="10" r="2.4" fill="#FFD24D"/></g></g></g>
-<g><g transform="translate(-58 -54)"><rect x="4" y="6" width="110" height="38" rx="9" fill="#FACC15"/><rect x="4" y="31" width="110" height="5" fill="#1F2937" opacity=".7"/><rect x="94" y="12" width="18" height="16" rx="3" fill="#BFE3FF"/>
-${[12,32,52,72].map(x=>`<rect x="${x}" y="12" width="15" height="13" rx="2.5" fill="#BFE3FF"/>`).join('')}<circle cx="113" cy="38" r="3" fill="#FFE08A"/><rect x="2" y="16" width="5" height="10" rx="2" fill="#E5484D"/>
-<g class="whl"><circle cx="28" cy="46" r="8.5" fill="#2F3A4A"/><circle cx="28" cy="46" r="3.2" fill="#cfd6dd"/><path d="M28 38v16" stroke="#cfd6dd" stroke-width="2"/></g><g class="whl"><circle cx="92" cy="46" r="8.5" fill="#2F3A4A"/><circle cx="92" cy="46" r="3.2" fill="#cfd6dd"/><path d="M92 38v16" stroke="#cfd6dd" stroke-width="2"/></g></g>
-<animateMotion dur="13s" repeatCount="indefinite" path="M-140 862 C200 848 420 866 1000 850"/><animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;.2;.27;.9;1" dur="13s" repeatCount="indefinite"/></g>
-<g class="pp" style="animation-delay:.9s"><rect x="292" y="128" width="266" height="78" rx="16" fill="#fff" opacity=".96"/><text x="312" y="160" ${F} font-size="18" letter-spacing="2" fill="#1E40AF">SKILLS → PRODUCTIVITY</text><rect x="312" y="174" width="226" height="16" rx="8" fill="#E3EAFB"/><rect x="312" y="174" width="226" height="16" rx="8" fill="#2563EB" class="meter"/></g>
-<g class="pp" style="animation-delay:.7s">
-${sh(746,836,134,8,.1)}<rect x="618" y="664" width="256" height="172" rx="14" fill="#DCE2EA"/><rect x="618" y="664" width="256" height="10" rx="5" fill="#C9D1DC"/>
+<path d="M291 872 V618 H900" stroke="#E2CFA3" stroke-width="30" fill="none" stroke-linejoin="round"/><path d="M291 872 V618 H900" stroke="#F6E8C6" stroke-width="22" fill="none" stroke-linejoin="round"/><path d="M291 872 V618 H900" stroke="#fff" stroke-width="3" fill="none" class="flow" opacity=".9"/>
+
+<!-- ===== HEALTH ===== -->
+<g class="pp" style="animation-delay:.15s">${zpad(14,380,258,456,'#FFE4E6')}${zpill(143,390,104,'HEALTH','#E5484D')}</g>
+<g class="pp" style="animation-delay:.3s">${sh(145,584,118,10)}<rect x="44" y="446" width="202" height="136" rx="6" fill="#fff"/><rect x="44" y="446" width="202" height="12" rx="4" fill="#E6ECF3"/>
+<rect x="84" y="462" width="122" height="22" rx="4" fill="#E5484D"/><text x="145" y="479" text-anchor="middle" ${F} font-size="15" letter-spacing="2.5" fill="#fff">HOSPITAL</text>
+${[56,88,120,152,184,216].map(x=>`<rect x="${x}" y="494" width="20" height="18" rx="3" fill="#8EC5F0"/><rect x="${x}" y="520" width="20" height="18" rx="3" fill="#8EC5F0"/>`).join('')}
+<rect x="112" y="548" width="66" height="8" rx="3" fill="#E5484D"/><rect x="122" y="556" width="46" height="26" fill="#BFE3FF"/><path d="M145 556v26" stroke="#fff" stroke-width="2"/>
+<g class="glow"><circle cx="222" cy="432" r="14" fill="#fff" stroke="#E5484D" stroke-width="3"/><rect x="218.5" y="424" width="7" height="16" rx="1.5" fill="#E5484D"/><rect x="214" y="428.5" width="16" height="7" rx="1.5" fill="#E5484D"/></g>
+<rect x="186" y="560" width="62" height="22" rx="4" fill="#fff" stroke="#CBD5E1" stroke-width="1.5"/><path d="M234 560 h8 l6 9 v13 h-14z" fill="#fff" stroke="#CBD5E1" stroke-width="1.5"/><rect x="237" y="563" width="7" height="6" rx="1" fill="#BFE3FF"/>
+<rect x="186" y="571" width="48" height="4" fill="#E5484D"/><rect x="204" y="563" width="4" height="10" fill="#E5484D"/><rect x="201" y="566" width="10" height="4" fill="#E5484D"/>
+<g class="blink" style="animation-duration:.7s"><rect x="200" y="553" width="8" height="7" rx="2" fill="#EF4444"/></g><g class="blink" style="animation-duration:.7s;animation-delay:-.35s"><rect x="210" y="553" width="8" height="7" rx="2" fill="#3B82F6"/></g>
+${[198,236].map(x=>`<circle cx="${x}" cy="583" r="6" fill="#2F3A4A"/><circle cx="${x}" cy="583" r="2.4" fill="#cfd6dd"/>`).join('')}</g>
+<g class="pp" style="animation-delay:.45s">${sh(82,708,52,6)}<rect x="36" y="640" width="92" height="66" rx="4" fill="#fff"/><path d="M28 644 L82 608 L136 644Z" fill="#14B8A6"/><path d="M28 644 L82 608 L86 611 L38 645Z" fill="#2DD4BF"/>
+<circle cx="82" cy="630" r="9" fill="#fff"/><rect x="79.5" y="624" width="5" height="12" rx="1" fill="#E5484D"/><rect x="76" y="627.5" width="12" height="5" rx="1" fill="#E5484D"/>
+<text x="82" y="659" text-anchor="middle" ${F} font-size="13" letter-spacing="2" fill="#0F766E">CLINIC</text><rect x="46" y="668" width="24" height="18" rx="3" fill="#8EC5F0"/><rect x="88" y="668" width="26" height="38" rx="3" fill="#B5683C"/></g>
+<g class="pp" style="animation-delay:.55s">${sh(205,708,54,6)}<rect x="156" y="640" width="98" height="66" rx="4" fill="#FFFBEB"/>
+${[0,1,2,3,4,5,6].map(k=>`<rect x="${150+k*15.7}" y="636" width="15.7" height="14" fill="${k%2?'#fff':'#16A34A'}"/>`).join('')}<path d="M150 650 h110" stroke="#15803D" stroke-width="2"/>
+<rect x="170" y="612" width="70" height="22" rx="4" fill="#16A34A"/><text x="205" y="628" text-anchor="middle" ${F} font-size="13" letter-spacing="2" fill="#fff">BOTIKA</text>
+<rect x="164" y="660" width="40" height="26" rx="3" fill="#BFE3FF"/><rect x="168" y="676" width="8" height="10" rx="1" fill="#F472B6"/><rect x="180" y="672" width="8" height="14" rx="1" fill="#60A5FA"/><rect x="192" y="678" width="8" height="8" rx="1" fill="#FACC15"/><rect x="214" y="664" width="28" height="42" rx="3" fill="#B5683C"/></g>
+<g class="pp" style="animation-delay:.7s">${person(34,764,66,'#E2E8F0')}<path d="M44 790 q7 16 14 0" stroke="#334155" stroke-width="2.2" fill="none"/><circle cx="51" cy="804" r="2.6" fill="#334155"/>
+${person(110,770,60,'#38BDF8')}<rect x="117" y="768" width="14" height="5" rx="2" fill="#fff"/><rect x="123" y="767" width="2" height="7" fill="#E5484D"/><rect x="120.5" y="769.5" width="7" height="2" fill="#E5484D"/>
+<path d="M133 801 L149 799" stroke="#94A3B8" stroke-width="3" stroke-linecap="round"/><path d="M149 799 l5 -.6" stroke="#475569" stroke-width="1.4"/>
+${person(150,792,38,'#FACC15')}${person(172,766,64,'#A855F7')}<path d="M174 794 L166 800" stroke="#A855F7" stroke-width="5" stroke-linecap="round"/>
+${tree(222,746,36)}</g>
+<g class="up" style="animation-delay:-1s"><path d="M82 592 c-6 -9 -18 -3 -12 7 l12 10 l12 -10 c6 -10 -6 -16 -12 -7z" fill="#E5484D"/></g>
+<g transform="translate(150 318)"><g class="flt" style="animation-delay:-2.2s"><rect x="-46" y="-20" width="92" height="40" rx="12" fill="#fff"/><path d="M-38 2 H-18 L-12 -10 L-4 14 L4 -14 L10 2 H38" stroke="#FDE2E2" stroke-width="3" fill="none"/><path d="M-38 2 H-18 L-12 -10 L-4 14 L4 -14 L10 2 H38" stroke="#E5484D" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round" pathLength="100" class="ecg"/></g></g>
+
+<!-- ===== EDUCATION ===== -->
+<g class="pp" style="animation-delay:.2s">${zpad(310,380,566,222,'#DBEAFE')}${zpill(593,390,120,'EDUCATION','#2563EB')}</g>
+<g class="pp" style="animation-delay:.35s">${sh(398,590,74,8)}<rect x="330" y="500" width="138" height="88" rx="5" fill="#FCE9CF"/><path d="M316 506 L399 452 L482 506Z" fill="#D9483B"/><path d="M316 506 L399 452 L405 456 L328 508Z" fill="#EE7A6E"/>
+<circle cx="399" cy="484" r="12" fill="#fff" stroke="#B53A2E" stroke-width="2.5"/><path d="M399 477v7l5 3" stroke="#333" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+<rect x="358" y="508" width="82" height="17" rx="3" fill="#fff"/><text x="399" y="521" text-anchor="middle" ${F} font-size="13" letter-spacing="2.5" fill="#B53A2E">SCHOOL</text>
+<rect x="340" y="532" width="34" height="26" rx="3" fill="#8EC5F0"/><rect x="424" y="532" width="34" height="26" rx="3" fill="#8EC5F0"/><path d="M357 532v26M340 545h34M441 532v26M424 545h34" stroke="#fff" stroke-width="2.5"/>
+<rect x="386" y="550" width="26" height="38" rx="3" fill="#B5683C"/><circle cx="406" cy="570" r="2.2" fill="#F6D28B"/>
+<rect x="476" y="470" width="3.5" height="118" fill="#9AA3AE"/><g class="flag"><path d="M479.5 472h34l-7 10 7 10h-34z" fill="#2563EB"/></g>
+${person(340,560,32,'#0EA5E9')}<rect x="338" y="573" width="6" height="11" rx="2" fill="#E5484D"/></g>
+<g class="pp" style="animation-delay:.45s">${sh(567,590,76,8)}<rect x="500" y="474" width="134" height="114" rx="4" fill="#E8EEF8"/><rect x="494" y="460" width="146" height="20" rx="4" fill="#2563EB"/><text x="567" y="475" text-anchor="middle" ${F} font-size="14" letter-spacing="3" fill="#fff">COLLEGE</text>
+${[512,542,572,602].map(x=>`<rect x="${x}" y="490" width="20" height="20" rx="3" fill="#8EC5F0"/><rect x="${x}" y="520" width="20" height="20" rx="3" fill="#8EC5F0"/>`).join('')}<rect x="550" y="552" width="34" height="36" rx="3" fill="#BFE3FF"/><path d="M567 552v36" stroke="#fff" stroke-width="2"/>
+${person(520,550,38,'#16A34A')}${person(604,552,36,'#F97316')}</g>
+<g class="pp" style="animation-delay:.55s">${sh(761,592,112,9)}<rect x="652" y="576" width="218" height="14" rx="3" fill="#D6CFC3"/><rect x="664" y="504" width="194" height="74" fill="#F4EFE6"/>
+<rect x="664" y="504" width="194" height="18" fill="#EDE6D8"/><text x="761" y="518" text-anchor="middle" ${F} font-size="13.5" letter-spacing="3" fill="#1E40AF">UNIVERSITY</text>
+${[682,716,750,784,818].map(x=>`<rect x="${x}" y="524" width="16" height="52" rx="3" fill="#fff"/><rect x="${x+11}" y="524" width="5" height="52" fill="#E6DFD2"/>`).join('')}
+<path d="M650 500 L761 446 L872 500Z" fill="#1E40AF"/><path d="M650 500 L761 446 L767 450 L664 502Z" fill="#3B63D6"/><rect x="650" y="496" width="222" height="9" fill="#17348C"/><circle cx="761" cy="479" r="11" fill="#FFD24D"/></g>
+<g>${person(836,546,60,'#1F2937')}<rect x="857" y="546" width="5" height="25" rx="2.5" fill="#1F2937"/><circle cx="859.5" cy="545" r="3.6" fill="#F1C19A"/><path d="M842 571 h13 v7 h-13z" fill="#FFD24D"/>
+<g transform="translate(852 530)"><g class="toss"><path d="M-14 0 L0 -6.5 L14 0 L0 6.5Z" fill="#111827"/><path d="M-7.5 3 v5.5 c4.5 3.5 10.5 3.5 15 0 v-5.5" fill="#374151"/><path d="M14 0 v8" stroke="#FFD24D" stroke-width="2"/><circle cx="14" cy="9" r="2.2" fill="#FFD24D"/></g></g></g>
+<g transform="translate(790 292)"><g class="flt"><path d="M-40 0 L0 -18 L40 0 L0 18Z" fill="#1F2937"/><path d="M-22 8v14c13 10 31 10 44 0v-14" fill="#374151"/><path d="M40 0v22" stroke="#FFD24D" stroke-width="3"/><circle cx="40" cy="25" r="4" fill="#FFD24D"/></g></g>
+${[['ABC',358,0],['1+1',404,-1.7],['π',448,-3.4]].map(([t,x,d])=>`<g class="up" style="animation-delay:${d}s"><rect x="${x-22}" y="416" width="44" height="26" rx="8" fill="#fff" stroke="#BFD3F5" stroke-width="2"/><text x="${x}" y="435" text-anchor="middle" ${F} font-size="17" fill="#1E40AF">${t}</text></g>`).join('')}
+<g transform="translate(500 424)"><g class="flt" style="animation-delay:-.8s"><rect x="-22" y="-26" width="44" height="52" rx="6" fill="#fff"/><text x="0" y="11" text-anchor="middle" ${F} font-size="30" fill="#16A34A">A+</text></g></g>
+
+<!-- ===== TECHNICAL SKILLS ===== -->
+<g class="pp" style="animation-delay:.25s">${zpad(310,642,566,198,'#FFEDD5')}${zpill(546,652,126,'TECHNICAL SKILLS','#EA580C')}</g>
+<g class="pp" style="animation-delay:.4s">${sh(400,830,90,8)}<rect x="330" y="724" width="140" height="104" rx="5" fill="#DCE7F5"/><path d="M318 730 L400 686 L482 730Z" fill="#3B5B8C"/><path d="M318 730 L400 686 L405 689 L330 732Z" fill="#5677A8"/>
+<text x="400" y="750" text-anchor="middle" ${F} font-size="17" fill="#3B5B8C" letter-spacing="3">TESDA</text><text x="400" y="762" text-anchor="middle" ${F} font-size="9" fill="#3B5B8C" letter-spacing="1.2">TRAINING CENTER</text>
+<rect x="342" y="768" width="72" height="60" rx="3" fill="#1F2937"/><rect x="342" y="768" width="72" height="24" rx="3" fill="#5E7FA8"/><path d="M342 776h72M342 784h72" stroke="#7F9DC2" stroke-width="2.5"/>
+<g class="blink" style="animation-duration:.5s"><ellipse cx="390" cy="818" rx="24" ry="11" fill="#FDE68A" opacity=".28"/></g>
+${worker(352,792,36,'#0EA5E9')}<rect x="356" y="795" width="10" height="7" rx="2" fill="#111827"/><path d="M366 810 L384 812" stroke="#94A3B8" stroke-width="3" stroke-linecap="round"/>
+<rect x="380" y="814" width="28" height="5" rx="2" fill="#94A3B8"/><rect x="384" y="819" width="4" height="9" fill="#64748B"/><rect x="400" y="819" width="4" height="9" fill="#64748B"/>
+<g class="glow" style="animation-duration:.4s"><circle cx="386" cy="812" r="4.5" fill="#FFF7CC"/></g>${[[391,806,0],[395,811,-.4],[381,804,-.8],[397,816,-1.2],[388,800,-1.6]].map(([x,y,d])=>`<circle cx="${x}" cy="${y}" r="1.8" fill="#FBBF24" class="twk" style="animation-duration:.8s;animation-delay:${d}s"/>`).join('')}
+<rect x="426" y="770" width="34" height="30" rx="3" fill="#8EC5F0"/>
+<g transform="translate(400 674)"><g class="spin" style="animation-duration:7s"><path d="${gp(10,15,23)}" fill="#F59E0B"/></g><circle r="7" fill="#fff"/></g></g>
+<g transform="translate(456 664)"><g class="flt" style="animation-delay:-1.4s"><rect x="-24" y="-12" width="48" height="24" rx="7" fill="#fff" stroke="#86EFAC" stroke-width="2"/><text x="0" y="5" text-anchor="middle" ${F} font-size="14" fill="#16A34A">NC II ✓</text></g></g>
+<g class="pp" style="animation-delay:.6s">${chip(490,688,70,'ELECTRICAL')}
+<path d="M552 708 C530 726 500 728 482 734" stroke="#334155" stroke-width="1.6" fill="none"/>
+<rect x="569" y="696" width="7" height="138" rx="2" fill="#8B5E34"/><rect x="548" y="704" width="48" height="5" rx="2" fill="#6B4423"/><circle cx="552" cy="702" r="3" fill="#E5E7EB"/><circle cx="592" cy="702" r="3" fill="#E5E7EB"/>
+<path d="M576 720 h18 v6" stroke="#475569" stroke-width="3" fill="none"/><g class="blink" style="animation-duration:1.6s"><circle cx="594" cy="734" r="11" fill="#FDE68A" opacity=".45"/></g><circle cx="594" cy="732" r="6" fill="#FDE047"/>
+<path d="M526 834 L556 716 M538 834 L568 716" stroke="#94A3B8" stroke-width="3.5"/>${[0,1,2,3,4,5].map(k=>{const t=(k+1)/7;return `<path d="M${(526+30*t).toFixed(1)} ${(834-118*t).toFixed(1)} h12" stroke="#94A3B8" stroke-width="3"/>`}).join('')}
+${worker(538,728,48,'#8B5CF6','#FACC15')}<g class="swing" style="animation-duration:1.3s"><path d="M560 752 L570 740" stroke="#F59E0B" stroke-width="3" stroke-linecap="round"/></g></g>
+<g class="pp" style="animation-delay:.75s"><rect x="618" y="664" width="256" height="172" rx="14" fill="#DCE2EA"/><rect x="618" y="664" width="256" height="10" rx="5" fill="#C9D1DC"/>
 <path d="M628 754 H866" stroke="#F5B400" stroke-width="3" stroke-dasharray="10 8"/>
-<rect x="682" y="652" width="4" height="16" fill="#64748B"/><rect x="796" y="652" width="4" height="16" fill="#64748B"/>
-<rect x="668" y="634" width="146" height="26" rx="7" fill="#fff" stroke="#1E40AF" stroke-width="2"/><text x="741" y="652" text-anchor="middle" ${F} font-size="13" letter-spacing="1.5" fill="#1E40AF">TESDA TRAINING YARD</text>
 <!-- plumbing -->
 ${chip(628,676,66,'PLUMBING')}
 <path d="M640 750 V700 H708 V726" stroke="#64748B" stroke-width="9" fill="none" stroke-linejoin="round"/><path d="M640 750 V700 H708 V726" stroke="#A7B4C6" stroke-width="5" fill="none" stroke-linejoin="round"/>
@@ -1469,7 +1492,14 @@ ${chip(774,764,96,'HEAVY EQUIPMENT')}
 <path d="M672 794 l-6 18 q-10 0 -14 -8 l4 -12z" fill="#4B5563"/></g>
 ${worker(846,784,48,'#16A34A','#FACC15')}<rect x="837" y="808" width="10" height="13" rx="1.5" fill="#fff" stroke="#94A3B8" stroke-width="1.2"/>
 </g>
-<g class="up" style="animation-delay:-2.4s"><rect x="826" y="636" width="48" height="24" rx="7" fill="#fff" stroke="#86EFAC" stroke-width="2"/><text x="850" y="653" text-anchor="middle" ${F} font-size="14" fill="#16A34A">NC II ✓</text></g>`);
+
+<!-- walker + bus -->
+<g><g><use href="#s-person" x="-11" y="-50" width="22" height="50" style="color:#F59E0B"/><rect x="-12" y="-33" width="7" height="12" rx="2.5" fill="#2563EB"/></g><animateMotion dur="16s" repeatCount="indefinite" path="${walk}"/></g>
+<g><g transform="translate(-58 -54)"><rect x="4" y="6" width="110" height="38" rx="9" fill="#FACC15"/><rect x="4" y="31" width="110" height="5" fill="#1F2937" opacity=".7"/><rect x="94" y="12" width="18" height="16" rx="3" fill="#BFE3FF"/>
+${[12,32,52,72].map(x=>`<rect x="${x}" y="12" width="15" height="13" rx="2.5" fill="#BFE3FF"/>`).join('')}<circle cx="113" cy="38" r="3" fill="#FFE08A"/><rect x="2" y="16" width="5" height="10" rx="2" fill="#E5484D"/>
+<g class="whl"><circle cx="28" cy="46" r="8.5" fill="#2F3A4A"/><circle cx="28" cy="46" r="3.2" fill="#cfd6dd"/><path d="M28 38v16" stroke="#cfd6dd" stroke-width="2"/></g><g class="whl"><circle cx="92" cy="46" r="8.5" fill="#2F3A4A"/><circle cx="92" cy="46" r="3.2" fill="#cfd6dd"/><path d="M92 38v16" stroke="#cfd6dd" stroke-width="2"/></g></g>
+<animateMotion dur="13s" repeatCount="indefinite" path="M-140 862 C200 848 420 866 1000 850"/><animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;.2;.27;.9;1" dur="13s" repeatCount="indefinite"/></g>
+<g class="pp" style="animation-delay:.9s"><rect x="292" y="128" width="266" height="78" rx="16" fill="#fff" opacity=".96"/><text x="312" y="160" ${F} font-size="18" letter-spacing="2" fill="#1E40AF">SKILLS → PRODUCTIVITY</text><rect x="312" y="174" width="226" height="16" rx="8" fill="#E3EAFB"/><rect x="312" y="174" width="226" height="16" rx="8" fill="#2563EB" class="meter"/></g>`);
 }
 
 /* ---------- 2 · INFRASTRUCTURE ---------- */
