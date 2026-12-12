@@ -661,6 +661,235 @@ img.face{display:block;width:100%;height:100%;border-radius:50%;object-fit:cover
 .sv .dig{animation:dig 4.2s ease-in-out infinite;transform-box:view-box;transform-origin:742px 796px}
 @keyframes drip{0%{opacity:0;transform:translateY(0)}15%{opacity:1}80%{opacity:1;transform:translateY(10px)}100%{opacity:0;transform:translateY(10px)}}
 .sv .drip{animation:drip 1.8s ease-in infinite;transform-box:fill-box;opacity:0}
+
+/* ===== deep-dive slides (full width) ===== */
+#s-deep .fc.dkw{top:146px;bottom:88px}
+.dk{position:absolute;inset:0;display:flex;flex-direction:column;transition:opacity .55s var(--ease),transform .75s var(--ease)}
+.dk.in{opacity:0;transform:translateX(80px)}.dk.out{opacity:0;transform:translateX(-80px);pointer-events:none}
+.dk.in.bk{transform:translateX(-80px)}.dk.out.bk{transform:translateX(80px)}
+.dk-top{display:flex;align-items:flex-end;justify-content:space-between;gap:30px}
+.dk-top h2{font-size:56px}
+.dk-dots{display:flex;gap:8px;padding-bottom:12px;flex:none}
+.dk-dots i{width:12px;height:12px;border-radius:6px;background:#D8E0EE;transition:all .5s var(--ease)}
+.dk-dots i.pa{background:#9DB4E8}.dk-dots i.on{width:40px;background:var(--tg)}
+.dk .sub{margin-top:8px;font-size:22px}
+.dk .sub .q{display:inline-flex;align-items:center;gap:8px;font-style:normal;font-family:var(--cond);font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:17px;color:#fff;background:var(--tg);padding:5px 14px 5px 10px;border-radius:999px;margin-right:8px;vertical-align:3px}
+.dk .sub .q svg{font-size:18px}
+.dk-body{flex:1;min-height:0;margin-top:18px;display:flex;flex-direction:column;gap:16px}
+.dk ul{list-style:none;margin:0;padding:0}
+.dk li{display:flex;gap:10px;align-items:flex-start;font-size:19px;line-height:1.35;color:var(--ink);margin-top:8px}
+.dk .li{flex:none;width:26px;height:26px;border-radius:8px;display:grid;place-items:center;background:var(--tsoft);color:var(--tc);margin-top:1px}.dk .li svg{font-size:15px}
+.dk li.ok .li{background:#DCFCE7;color:#15803D}.dk li.no .li{background:#FEE2E2;color:#B91C1C}.dk li.q .li{background:#FFEDD5;color:#C2410C}
+.dk .box li{color:#fff}.dk .box li.ok .li{background:rgba(255,255,255,.2);color:#fff}
+.dk .chips{display:flex;flex-wrap:wrap;gap:8px}.dk .chips span{font-size:15.5px;font-weight:600;padding:6px 12px;border-radius:999px;background:var(--tsoft);color:var(--tc)}
+.dk .box .chips span{background:rgba(255,255,255,.18);color:#fff}
+.dk .box p,.dk .box b{color:#fff}
+.dk .srcl{margin-top:0;font-size:14px}
+
+/* four capitals */
+.g-cap4 .cap4{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.k4{padding:20px 22px;display:flex;flex-direction:column;gap:5px;position:relative}
+.k4 .ico{margin-bottom:6px}
+.k4 b{font-family:var(--cond);font-size:30px;font-weight:700;text-transform:uppercase;color:var(--g1);line-height:1}
+.k4 p{font-size:18.5px;color:var(--ink);font-weight:600;line-height:1.3}
+.k4 .ex{font-size:16px;color:var(--muted);line-height:1.4}
+.k4.hk .ex{color:var(--hl)}
+.k4 .star{position:absolute;top:18px;right:18px;display:flex;gap:6px;align-items:center;font-family:var(--cond);font-weight:700;letter-spacing:.1em;text-transform:uppercase;font-size:15px;background:var(--grad-o);color:#fff;padding:6px 12px;border-radius:999px;box-shadow:0 6px 14px rgba(0,0,0,.25)}
+.k4 .star svg{font-size:16px}
+.g-cap4 .ab{display:grid;grid-template-columns:1fr 64px 1fr;gap:14px;align-items:stretch;flex:1;min-height:0}
+.cmp{display:flex;gap:20px;padding:18px;align-items:center}
+.cmp .dk-ill{width:220px;height:170px;flex:none;border-radius:16px;box-shadow:0 6px 16px rgba(5,42,33,.12)}
+.cmp small{font-family:var(--cond);font-weight:700;letter-spacing:.16em;text-transform:uppercase;font-size:16px;color:var(--gold-2)}
+.cmp b{display:block;font-family:var(--cond);font-size:28px;font-weight:700;text-transform:uppercase;color:var(--g1);line-height:1.05;margin-top:2px}
+.cmp.b small{color:var(--hl)}
+.cmp li{font-size:17px;margin-top:7px}
+.cmp .res{display:flex;gap:8px;align-items:center;margin-top:10px;font-weight:700;font-size:18px;color:#B91C1C}
+.cmp.b .res{color:var(--hl)!important}
+.flags{display:flex;gap:8px;margin-top:10px}.flags span{font-family:var(--cond);font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:15px;background:#fff;color:var(--tc);padding:5px 12px;border-radius:999px}
+.vsx{align-self:center;justify-self:center;width:62px;height:62px;border-radius:50%;background:var(--grad-o);color:#fff;display:grid;place-items:center;font-family:var(--cond);font-weight:800;font-size:25px;box-shadow:var(--shadow)}
+.cav{display:flex;gap:16px;align-items:center;padding:14px 22px}.cav p{font-size:19px;color:var(--ink)}.cav b{color:var(--g1)}
+
+/* six parts */
+.g-parts .pcols{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1.2fr 1fr;gap:18px}
+.pcol{display:flex;flex-direction:column;gap:12px;min-height:0}
+.phd{display:flex;gap:14px;align-items:center;padding:14px 18px;border-radius:16px;color:#fff;box-shadow:var(--shadow)}
+.pcol.edu .phd{background:linear-gradient(120deg,#0B1F5C,#2563EB)}.pcol.trn .phd{background:linear-gradient(120deg,#9A3412,#EA580C)}.pcol.hlt .phd{background:linear-gradient(120deg,#991B1B,#E5484D)}
+.pcol.trn .phd .ico{color:#C2410C}.pcol.hlt .phd .ico{color:#DC2626}
+.phd b{display:block;font-family:var(--cond);font-size:28px;font-weight:700;text-transform:uppercase;line-height:1}
+.phd small{font-size:15px;opacity:.92}
+.pt{flex:1;display:flex;gap:14px;padding:14px 18px;align-items:flex-start}
+.pt .n{flex:none;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-family:var(--cond);font-weight:800;font-size:24px;color:#fff;background:linear-gradient(120deg,#0B1F5C,#2563EB);box-shadow:0 6px 12px rgba(0,0,0,.18)}
+.pcol.trn .pt .n{background:linear-gradient(120deg,#9A3412,#EA580C)}.pcol.hlt .pt .n{background:linear-gradient(120deg,#991B1B,#E5484D)}
+.pt b{display:flex;gap:8px;align-items:center;font-family:var(--cond);font-size:25px;font-weight:700;text-transform:uppercase;color:var(--g1);line-height:1}
+.pt b svg{font-size:20px;color:#2563EB}.pcol.trn .pt b svg{color:#EA580C}.pcol.hlt .pt b svg{color:#E5484D}
+.pt p{font-size:17.5px;color:var(--ink);font-weight:600;line-height:1.3;margin-top:5px}
+.pt small{display:block;font-size:15.5px;color:var(--muted);line-height:1.35;margin-top:4px}
+.ecgc{flex-direction:column;align-items:stretch;gap:8px}.ecgc svg{width:100%;height:62px}.ecgc p{font-weight:500;margin:0}.ecgc p b{display:inline;font-size:inherit;font-family:inherit;text-transform:none;color:var(--g1)}
+.ovl{display:grid;grid-template-columns:1fr 46px 1.1fr;gap:12px;align-items:center}
+.ovl>div{display:flex;gap:14px;align-items:center;padding:14px 20px}.ovl p{font-size:19px;line-height:1.35}.ovl .card p{color:var(--ink)}.ovl .card b{color:var(--g1)}
+.ovl .arr{display:grid;place-items:center;color:var(--gold-2);font-size:30px}
+
+/* knowing vs doing */
+.g-know .krow{display:grid;grid-template-columns:1fr 520px 1fr;gap:20px;align-items:stretch}
+.kc{padding:20px 24px}.kh{display:flex;gap:14px;align-items:center;margin-bottom:4px}
+.kh b{font-family:var(--cond);font-size:30px;font-weight:700;text-transform:uppercase;color:var(--g1)}.kh b em{font-style:normal;color:var(--gold-2)}
+.dk-ill2{width:520px;height:300px;display:block;border-radius:20px;box-shadow:var(--shadow)}
+.g-know .k3{display:grid;grid-template-columns:1fr 1fr 1.25fr;gap:18px;flex:1;min-height:0}
+.kq{display:flex;gap:16px;padding:20px 22px;align-items:flex-start}
+.kq b{display:block;font-family:var(--cond);font-size:26px;font-weight:700;text-transform:uppercase;line-height:1.05;margin-bottom:8px}
+.kq p{font-size:18.5px;line-height:1.42}.kq p em{font-style:normal;font-weight:700;color:var(--hl)}
+.kq.ms b{color:var(--g1)}
+
+/* complements */
+.an{display:flex;gap:14px;align-items:center;padding:12px 20px}.an p{font-size:19.5px;color:var(--ink)}.an b{color:var(--g1)}
+.e3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;flex:1;min-height:0}
+.ec{display:flex;flex-direction:column;overflow:hidden;padding:0}
+.ec .eh{display:flex;gap:14px;align-items:center;padding:14px 18px;background:var(--tg);color:#fff}
+.ec .eh small{font-family:var(--cond);font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:15px;opacity:.88}
+.ec .eh b{display:block;font-family:var(--cond);font-size:30px;font-weight:700;text-transform:uppercase;line-height:1}
+.ec .eb{padding:14px 18px 16px;display:flex;flex-direction:column;gap:10px;flex:1}
+.ec .eb>small{font-family:var(--cond);font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:15px;color:var(--muted)}
+.ec p{display:flex;gap:10px;font-size:17px;line-height:1.35;color:var(--ink)}.ec p svg{flex:none;font-size:20px;margin-top:1px}
+.ec .wo svg{color:#DC2626}.ec .wi svg{color:#16A34A}.ec .wo{margin-top:auto}
+.eq{display:flex;align-items:center;gap:12px}
+.eq>div{flex:1;display:flex;gap:12px;align-items:center;padding:12px 16px}
+.eq b{display:block;font-family:var(--cond);font-size:22px;font-weight:700;text-transform:uppercase;line-height:1;color:var(--g1)}
+.eq small{font-size:15px;color:var(--muted)}.eq .box small{color:rgba(255,255,255,.88)}
+.eq .op{font-family:var(--cond);font-weight:800;font-size:40px;color:var(--gold-2)}
+.dk .fn{font-size:14.5px;color:var(--muted);font-style:italic;margin-top:-6px}
+
+/* stages + mix */
+.g-stage .stairs{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:22px;align-items:start}
+.stl{position:absolute;left:0;top:10px;width:100%;height:300px;pointer-events:none}
+.stg{padding:16px 20px;position:relative;z-index:1}
+.stg.s0{margin-top:96px}.stg.s1{margin-top:48px}
+.sh{display:flex;gap:12px;align-items:center;margin-bottom:2px}
+.sh small{font-family:var(--cond);font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:15px;color:var(--gold-2)}
+.sh b{display:block;font-family:var(--cond);font-size:26px;font-weight:700;text-transform:uppercase;line-height:1;color:var(--g1)}
+.stg li{font-size:17.5px;margin-top:5px}
+.cv{position:absolute;left:0;top:4px;width:31%;display:flex;gap:8px;align-items:flex-start;font-size:16px;line-height:1.35;color:var(--muted);font-style:italic;z-index:1}
+.cv svg{flex:none;color:var(--gold-2);font-size:20px;margin-top:1px}
+.mix{display:grid;grid-template-columns:1.55fr 1fr;gap:18px;flex:1;min-height:0}
+.lvw{display:flex;flex-direction:column;gap:10px}
+.lt b{font-family:var(--cond);font-size:28px;font-weight:700;text-transform:uppercase;color:var(--g1)}.lt b em{font-style:normal;color:var(--gold-2)}
+.lv{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;flex:1}
+.lv .card{display:flex;gap:12px;align-items:center;padding:12px 14px}
+.lv b{display:block;font-family:var(--cond);font-size:21px;font-weight:700;text-transform:uppercase;line-height:1;color:var(--g1)}.lv small{font-size:15px;color:var(--muted);line-height:1.3}
+.mm{padding:18px 22px;background:var(--grad-o)!important}
+.mh{display:flex;gap:12px;align-items:center}.mh b{font-family:var(--cond);font-size:30px;font-weight:700;text-transform:uppercase}
+.mm .ico.w{color:#C2410C}.mm p{font-size:18px;margin:10px 0 8px}
+
+/* health */
+.dk-body.g-health{display:grid;grid-template-columns:1fr 1.05fr;gap:22px}
+.wab{display:flex;flex-direction:column;gap:12px;min-height:0}
+.wab .tag{align-self:center;display:inline-flex;gap:10px;align-items:center;font-family:var(--cond);font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:18px;color:var(--tc);background:var(--tsoft);padding:8px 16px;border-radius:999px}
+.w2{display:grid;grid-template-columns:1fr 1fr;gap:16px;flex:1;min-height:0}
+.wc{padding:14px 16px;display:flex;flex-direction:column}
+.wc .wk{width:100%;height:auto;max-height:200px;border-radius:14px}
+.wc>b{font-family:var(--cond);font-size:28px;font-weight:700;text-transform:uppercase;margin-top:8px;line-height:1}
+.wc.ok>b{color:#15803D}.wc.no>b{color:#B91C1C}
+.wc .in{font-size:16.5px;color:var(--muted);line-height:1.35;margin-top:4px}
+.wc li{font-size:17px;margin-top:6px}
+.big{display:flex;gap:16px;align-items:center;padding:16px 22px}.big p{font-size:22px;line-height:1.3}
+.h7{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-content:start}
+.ht{grid-column:1/-1}.ht b{display:block;font-family:var(--cond);font-size:30px;font-weight:700;text-transform:uppercase;color:var(--g1);line-height:1}.ht small{font-size:16px;color:var(--muted)}
+.hr{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;padding:12px 14px;align-items:center}
+.hr b{font-family:var(--cond);font-size:21px;font-weight:700;text-transform:uppercase;color:var(--g1);display:block;line-height:1.05}
+.hr small{font-size:14.5px;color:var(--muted);line-height:1.3;display:block}
+.hr em{grid-column:1/-1;font-style:normal;font-weight:700;font-size:15.5px;color:var(--tc);display:flex;gap:6px;align-items:center}
+.hr.hn small{color:rgba(255,255,255,.88)}
+
+/* health investments */
+.i4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.iv{padding:18px 20px;display:flex;flex-direction:column;gap:6px;position:relative}
+.iv b{font-family:var(--cond);font-size:25px;font-weight:700;text-transform:uppercase;color:var(--g1);line-height:1.05;margin-top:6px}
+.iv p{font-size:17px;color:var(--ink);line-height:1.35}
+.iv.hi{border:2px solid #FDBA74;box-shadow:0 14px 30px rgba(234,88,12,.18)}
+.iv .rb{position:absolute;top:14px;right:14px;display:flex;gap:6px;align-items:center;font-family:var(--cond);font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:13.5px;background:var(--grad-o);color:#fff;padding:5px 10px;border-radius:999px}
+.wtp{display:flex;gap:16px;align-items:center;padding:16px 22px}.wtp p{font-size:20px;line-height:1.35}
+.ecd{flex:1;min-height:0;padding:14px 22px;display:flex;flex-direction:column}
+.et b{font-family:var(--cond);font-size:26px;font-weight:700;text-transform:uppercase;color:var(--g1)}.et small{margin-left:12px;font-family:var(--cond);font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:15px;color:var(--gold-2)}
+.tlx{position:relative;flex:1;min-height:180px;display:grid;grid-template-columns:repeat(5,1fr)}
+.tlx .ln{position:absolute;left:4%;right:4%;top:50%;height:6px;margin-top:-3px;border-radius:3px;background:#E3EAFB;overflow:hidden}
+.tlx .ln i{position:absolute;inset:0;background:var(--tg);transform-origin:0 50%;animation:lnGrow 1.6s .6s var(--ease) backwards}
+@keyframes lnGrow{from{transform:scaleX(0)}}
+.nd{position:relative;display:grid;grid-template-rows:1fr 1fr}
+.nd .dot{position:absolute;left:50%;top:50%;width:20px;height:20px;margin:-10px 0 0 -10px;border-radius:50%;background:#fff;border:4px solid #2563EB;z-index:1;box-shadow:0 0 0 5px rgba(37,99,235,.14)}
+.nc{display:flex;flex-direction:column;align-items:center;text-align:center;gap:3px}
+.nd.up .nc{grid-row:1;justify-content:flex-end;padding-bottom:20px}.nd.dn .nc{grid-row:2;justify-content:flex-start;padding-top:20px}
+.nc b{font-family:var(--cond);font-size:21px;font-weight:700;text-transform:uppercase;color:var(--g1);line-height:1;margin-top:4px}
+.nc small{font-size:15px;color:var(--muted);line-height:1.3}
+.warn{display:flex;gap:8px;align-items:center;font-size:16.5px;color:#B45309;font-weight:600}
+.tagl{text-align:center;font-family:var(--cond);font-size:26px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--g1)}.tagl b{color:var(--gold-2)}
+
+/* big picture */
+.dk-body.g-big{display:grid;grid-template-columns:1.12fr 1fr;grid-template-rows:1fr auto;gap:16px 22px}
+.cmpT{padding:16px 20px;display:flex;flex-direction:column}
+.cmpT .th,.cmpT .tr{display:grid;grid-template-columns:140px 1fr 1fr;gap:12px;align-items:center}
+.cmpT .th span{display:flex;gap:8px;align-items:center;justify-content:center;font-family:var(--cond);font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:18px;color:#fff;padding:9px 10px;border-radius:12px;box-shadow:0 6px 14px rgba(0,0,0,.15)}
+.cmpT .th span:first-child{box-shadow:none}
+.cmpT .p1{background:var(--tg)}.cmpT .p2{background:var(--grad-o)}
+.cmpT .tr{padding:11px 0;border-bottom:1px solid var(--line)}
+.cmpT .tr b{font-family:var(--cond);font-size:19px;font-weight:700;text-transform:uppercase;color:var(--gold-2);letter-spacing:.04em}
+.cmpT .tr span{font-size:16.5px;line-height:1.3;color:var(--ink)}
+.cmpT .tr span:last-child{color:#9A3412;font-weight:600}
+.cpl{margin-top:auto;padding-top:10px;display:flex;gap:8px;align-items:center;font-size:18px;color:var(--ink)}.cpl svg{color:var(--tc)}
+.fw{display:flex;flex-direction:column}
+.fs{display:flex;gap:12px;align-items:center;padding:10px 16px}
+.fs b{display:block;font-family:var(--cond);font-size:22px;font-weight:700;text-transform:uppercase;line-height:1;color:var(--g1)}
+.fs small{font-size:15px;color:var(--muted)}
+.fw .box small{color:rgba(255,255,255,.9)}
+.fw .gld{background:linear-gradient(120deg,#9A4A00,#D97706 60%,#F59E0B)!important}
+.fw .gld .ico.w{color:#B45309}
+.fa{align-self:center;width:4px;height:16px;background:repeating-linear-gradient(180deg,#9DB4E8 0 4px,transparent 4px 8px);animation:stem2 .9s linear infinite}
+.fq{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.fq span{text-align:center;font-family:var(--cond);font-weight:700;text-transform:uppercase;font-size:18px;padding:9px 6px;border-radius:12px;background:var(--tsoft);color:var(--tc);box-shadow:0 4px 10px rgba(5,42,33,.08)}
+.rd{grid-column:1/-1;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.rd .rl{display:flex;gap:8px;align-items:center;font-family:var(--cond);font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:17px;color:var(--gold-2);margin-right:4px}
+.rd .bk{font-size:15.5px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 14px;box-shadow:0 4px 10px rgba(5,42,33,.06);color:var(--ink)}.rd .bk b{color:var(--tc);margin-right:6px}
+
+/* PH issues */
+.i5{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;flex:1;min-height:0}
+.is{padding:18px;display:flex;flex-direction:column;gap:6px}
+.is .ih{display:flex;justify-content:space-between;align-items:center}
+.is .ih small{font-family:var(--cond);font-weight:800;font-size:36px;color:#D8E2F6;line-height:1}
+.is>b{font-family:var(--cond);font-size:28px;font-weight:700;text-transform:uppercase;color:var(--g1);line-height:1;margin-top:8px}
+.is>em{font-style:normal;font-weight:700;font-size:17px;color:var(--gold-2);line-height:1.3}
+.is p{font-size:17px;line-height:1.42;color:var(--ink);margin-top:4px}
+.is .bn{font-family:var(--cond);font-weight:800;font-size:66px;line-height:.95;color:#1E40AF;margin:6px 0 0}
+.is .bn small{display:block;font-family:Inter,system-ui,sans-serif;font-size:14.5px;font-weight:600;color:var(--muted);line-height:1.3;margin-top:4px}
+.is .nx{margin-top:auto;display:flex;gap:6px;align-items:center;font-weight:700;font-size:15.5px;color:var(--tc)}
+.is.num{background:linear-gradient(180deg,#fff 0%,#F1F6FF 100%)}
+.pol{display:flex;gap:16px;align-items:center;padding:16px 22px}.pol p{font-size:21px}
+
+/* polish */
+.k4 p{font-size:20px}.k4 .ex{font-size:17px}
+.g-know .krow{flex:1;min-height:0;grid-template-columns:1fr 600px 1fr}
+.g-know .krow>div:nth-child(2){display:flex;min-height:0}
+.dk-ill2{width:100%;height:100%;box-shadow:none;filter:drop-shadow(0 12px 22px rgba(5,42,33,.18))}
+.g-know .k3{flex:none}
+.kc li{font-size:20.5px;margin-top:12px}
+.kq p{font-size:19.5px}
+.ec .eb{gap:12px}
+.ec .chips span{font-size:17.5px;padding:8px 14px}
+.ec p{font-size:18px;padding:12px 14px;border-radius:12px}
+.ec .wo{background:#FEF2F2;margin-top:auto}.ec .wi{background:#F0FDF4}
+.wc .wk{flex:1 1 0;min-height:0;width:100%;height:auto;max-height:none;display:block}
+.h7{grid-template-rows:auto repeat(4,1fr);align-content:stretch}
+.hr{padding:14px 16px}.hr b{font-size:23px}.hr small{font-size:15.5px}.hr em{font-size:16.5px}
+.cmpT .tr{flex:1}.cmpT .tr span{font-size:18px}.cmpT .tr b{font-size:20px}
+.fw{justify-content:space-between}
+.fa{flex:1;min-height:12px;height:auto}
+.fs{padding:14px 18px}.fs b{font-size:25px}.fs small{font-size:16.5px}
+.fq span{font-size:20px;padding:12px 6px}
+.is p{font-size:18px}
+.isv{width:100%;height:auto;margin-top:auto;border-radius:14px;display:block}
+.is .nx{margin-top:10px}
+.lv b{font-size:22px}.lv small{font-size:15.5px}
+.wc .wk{flex:none;height:300px;width:100%}
+.mm .chips span{font-size:17px;padding:8px 14px}
+.mm .mr{margin-top:auto;padding-top:14px;font-size:19px;font-weight:600;border-top:1px solid rgba(255,255,255,.3)}
+.mm{display:flex;flex-direction:column}
 </style></head><body>
 <svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
 <defs>
@@ -830,6 +1059,7 @@ img.face{display:block;width:100%;height:100%;border-radius:50%;object-fit:cover
 
   <!-- 6 · TOPIC (rendered per engine) -->
   <section class="slide split" id="s-topic"></section>
+  <section class="slide" id="s-deep" data-t="0"><header class="hdr" data-tag="Deep dive"></header><div class="fc dkw" id="deepW"></div></section>
 
   <!-- 7 · SYNTHESIS -->
   <section class="slide split" id="s-synth">
@@ -948,7 +1178,8 @@ const T=[
     ['trend','Produce more','Firms become more productive and competitive.'],
     ['cycle','Reinvest','Higher incomes and taxes pay for better schools and health.']
   ],
-  watch:'Years in school only pay off if students actually learn — reading, math and science are the foundation.',
+  watchL:'Who gains?',
+  watch:'Education pays twice: the graduate earns more (the <b>private return</b>), and society gains too (the <b>social return</b>) — one scientist’s invention can help thousands of firms; one good teacher can lift a whole generation.',
   ph:{v:'52%',lab:'Human Capital Index 2020',cap:'A Filipino child born in 2020 will be only 52% as productive as an adult as she could be with complete education and full health.',
     facts:[
       ['0.52','HCI score (World Bank, 2020) — down from 0.55 measured in 2018.'],
@@ -979,7 +1210,7 @@ const T=[
   notes:[
     'Our first engine is human capital — the knowledge, skills and health that people carry. Think of it as an invisible toolbox. Three key words: human capital; productivity, which is how much a worker produces in an hour; and TVET, the hands-on job training that TESDA provides. The picture has three zones. On top, education: schools, colleges and universities. Below, technical skills: TESDA, where trainees learn welding, electrical work, auto mechanics, plumbing and heavy equipment. On the left, health: hospitals, clinics and botikas. All three build human capital.',
     'The idea is newer than you might think. In 1960 Theodore Schultz, and in 1964 Gary Becker, argued that schooling and health are investments, not just expenses — both won Nobel Prizes. In the Philippines, CHED and TESDA were created in 1994, K to 12 came in 2013, and in 2018 the World Bank began measuring human capital country by country.',
-    'Why does it matter? It is a cycle: learn, earn, produce more, reinvest. Skilled workers get better jobs, firms become more productive, and higher incomes and taxes pay for better schools. One warning: years in school only count if students actually learn.',
+    'Why does it matter? It is a cycle: learn, earn, produce more, reinvest. Skilled workers get better jobs, firms become more productive, and higher incomes and taxes pay for better schools. And education pays twice. The graduate earns more — economists call that the private return. Society gains too — the social return: one scientist’s invention can help thousands of businesses, and one good teacher can lift a whole generation.',
     'Here is the Philippine picture. According to the World Bank, a Filipino child born in 2020 will be only 52 percent as productive as she could be with full education and health. The newer HCI+ index in 2026 gives us 175 out of 325, below our region’s average. DepEd, CHED and TESDA lead this work.',
     'One more slide: the road ahead. First, the problem. Learning poverty — being unable to read and understand a simple text by age 10 — affects 9 in 10 Filipino ten-year-olds, says the World Bank. EDCOM 2’s final report found only 0.4 percent of Grade 12 learners are proficient, meaning they reach the expected skill level. And one in four children under five is stunted, which hurts learning before school even begins. Now the response: the ARAL law gives free tutorials; EDCOM 2’s ten-year NatPlan aims for 95 percent of Grade 3 pupils reading at grade level and education spending of 5.5 percent of GDP; and the World Bank is lending 600 million dollars to improve teaching. And there is early good news: in PISA 2025 we posted our best scores yet, up 16 to 20 points.'
   ]},
@@ -1303,6 +1534,8 @@ const LESSONS=[
 const REFS=[
   ['chart','World Bank — Human Capital Index 2020: Philippines brief','Human Capital Project, Oct 2020'],
   ['doc','“Philippines lags Vietnam, regional peers in World Bank’s HCI”','Manila Bulletin, 29 Jun 2026'],
+  ['chart','PSA Labor Force Survey, October 2026 (6.15M underemployed, 12.3%)','Manila Bulletin, 9 Dec 2026'],
+  ['plane','PSA Survey on Overseas Filipinos 2025 (2.05M OFWs)','Context.ph, 13 Oct 2026'],
   ['doc','“Record-high ₱1.556 trillion for Build Better More in 2026”','Manila Bulletin, 13 Aug 2025'],
   ['landmark','PPPs in the Philippines’ Infrastructure Flagship Projects','Bangko Sentral ng Pilipinas, Q1 2026'],
   ['wheat','DA FY 2027 Budget Presentation (PSA data)','Department of Agriculture, 2026'],
@@ -1312,11 +1545,11 @@ const REFS=[
   ['store','2023 Philippine MSME Statistics','DTI, from the PSA List of Establishments'],
   ['globe','“FDI net inflows slump to five-year low in 2025”','BusinessWorld / Philstar, Mar 2026'],
   ['book','Smith (1776), Ricardo (1817), Lewis (1954), Rostow (1960)','Classic works of development economics'],
-  ['book','Schultz (1961), Becker (1964), Solow (1956), Romer (1990), Sen (1999)','Human capital, growth and freedom']
+  ['book','Schultz (1961), Becker (1964), Solow (1956), Romer (1990), Sen (1999)','Human capital, growth and freedom · World Bank WDR 2019']
 ];
 
 /* timing plan (seconds) — 42 minutes + 3 minutes buffer */
-const SEC={title:40,define:80,history:110,nutshell:70,hub0:30,page:70,hub:10,synth:100,refs:10,end:50};
+const SEC={title:40,define:80,history:110,nutshell:70,hub0:30,page:70,deep:50,hub:10,synth:100,refs:10,end:50};
 
 const NOTE={
   title:'Good day! Our report is on developmental economics — the study of how countries move from poverty to prosperity. We will cover seven topics, which we call the seven engines of development, one reporter per engine. Every picture on the left side is interactive, so feel free to tap it.',
@@ -1870,6 +2103,202 @@ ${tree(40,600,56)}
 
 const SCENES=[sceneHC,sceneInf,sceneAgr,sceneInd,sceneTec,sceneEnt,sceneTrd];
 
+/* ---------- deep-dive slides (full width) ---------- */
+/* after = the topic page they follow (0 = What is it?, 2 = Why it matters, 3 = PH snapshot) */
+const DEEP={0:[
+{after:0,ic:'layers',k:'Four kinds of capital',r:'cap4',
+ eb:'Which wealth matters most?',h:'A nation’s biggest asset is its <em>people</em>',
+ sub:'Land, money and machines matter — but <b>people decide how well they are used</b>.',
+ cue:'Go left to right on the four cards, then compare Country A and Country B.',
+ note:'Economists talk about four kinds of capital, meaning four kinds of wealth a country can use. Physical capital is what we build: roads, bridges, ports, factories and machines. Financial capital is money we can invest. Natural capital is what nature gives us: land, minerals, forests and water. Human capital is the knowledge, skills and health of the people who plan, build, run and fix all the others. Picture two countries. Country A has roads, resources and big budgets, but too few engineers, scientists and capable managers, so it cannot get full value from what it spends. Country B has few resources but strong people, so it still builds high-value industries. That is the story of Japan, South Korea and Singapore. One caution: people alone are not enough. Institutions, infrastructure, technology, markets and good governance decide whether those skills get used.'},
+{after:0,ic:'users',k:'Six parts of human capital',r:'parts',
+ eb:'What is it made of?',h:'Six parts, <em>three builders</em>',
+ sub:'Human capital is more than a diploma. These are its six parts — and <b>what builds each one</b>.',
+ cue:'Point at each column’s header first: education, training, health.',
+ note:'Human capital has six parts, and each one is built mainly in one of three places — the same three zones in our picture. Education builds knowledge, meaning what people know, and innovation, meaning the ability to come up with new ideas. Training and experience build skills, meaning what people can actually do; experience, meaning what we learn by doing the job; and attitude, which economists call socio-emotional skills: discipline, teamwork, perseverance and accountability. Health builds the body and mind that make all the others usable. The parts overlap. Innovation, for example, needs knowledge, skills and experience together. Put all three builders to work and you get a healthier, more knowledgeable and more productive population.'},
+{after:0,ic:'wrench',k:'Knowing vs doing',r:'know',
+ eb:'Quality, not just years',h:'Knowing is not the same as <em>doing</em>',
+ sub:'Can a fresh civil engineering graduate design a flood control system? <b>Not automatically.</b>',
+ cue:'Left card, then right card — then the three boxes below.',
+ note:'Here is an important difference: knowing something is not the same as being able to apply it. Take a new civil engineering graduate. He has the degree, and he knows structural engineering, hydraulics and materials. But can he design a flood control system that works, manage a big project, judge construction risks, solve surprises on site and decide well on a tight budget? Not automatically. That is why we separate two ideas. Attainment means how many years of school you finished and what diplomas you earned. Quality means what you can actually do. Both matter. In the same way, twelve years in school is not always twelve years of learning, so the World Bank and the OECD now test what students actually learn instead of only counting years. Economists combine several measures: literacy, numeracy, years of schooling, test scores, skills tests, labor productivity and life expectancy.'},
+{after:2,ic:'link',k:'People make the engines work',r:'comp',
+ eb:'Human capital and the other engines',h:'Machines need <em>skilled hands</em>',
+ sub:'Physical capital and human capital are <b>complements</b>: each makes the other more productive.',
+ cue:'Read the truck-and-driver line first, then one example per engine.',
+ note:'Economists say physical capital and human capital are complements, meaning they work best together. A truck without a driver goes nowhere; a driver without a truck just walks. Look at three of our engines. Infrastructure: the government can spend billions on roads, drainage and flood control, but without engineers, planners, project managers, procurement specialists, hydrologists and maintenance crews, those projects will not fully pay off. Agriculture: rich land farmed the old way gives low yields; extension workers — government advisers who teach farmers new methods — plus training and technology raise them. Industry: factories need engineers, technicians, scientists and skilled operators, which is why countries that industrialized invested in science, math and vocational training. Add a third kind of capital, institutional capital — good rules and good governance — and you get real development.'},
+{after:2,ic:'trend',k:'Stages and the right mix',r:'stage',
+ eb:'How human capital changes an economy',h:'Three stages — and the <em>right mix</em>',
+ sub:'As people’s skills grow, the whole economy can climb from farms to factories to high technology.',
+ cue:'Climb the three steps, then point at the mismatch box.',
+ note:'Human capital can change the whole structure of an economy. Stage one: low human capital — low productivity, little technical know-how, mostly low-skill jobs and traditional work. Stage two: developing human capital — more children finish basic and high school, vocational and technical skills spread, productivity rises, and factories and services grow. Stage three: advanced human capital — strong science and technology, research and development, which means inventing and improving products, and high-value industries. This is not automatic; it also takes institutions, investment, industrial policy and access to markets. And more diplomas alone are not the answer. A country needs the right mix, from basic education to vocational training, college, research and lifelong reskilling. Otherwise we get a skills mismatch: thousands of business graduates, but too few electrical engineers, farm scientists, technicians and science teachers.'},
+{after:2,ic:'heart',k:'Health is human capital',r:'health',
+ eb:'Health',h:'A sick worker cannot use his <em>skills</em>',
+ sub:'Health means more than hospitals: it is <b>everything that keeps people able to learn and work</b>.',
+ cue:'Compare Worker A and Worker B, then run down the seven parts of health.',
+ note:'Health is the second big investment in human capital, next to education. Imagine two workers with the same diploma, the same skills and the same experience. Worker A has health care, good food and regular checkups. Worker B is often sick, poorly fed and cannot get treatment. Worker B will be absent more often, have less strength, find it harder to focus, produce less and stop working earlier. So an educated but unhealthy population cannot reach its full potential. And health is more than hospitals. It includes curative care, which means treating illness; preventive care such as vaccines and checkups; care for mothers and children; nutrition; clean water and sanitation; mental health; and safety at work. Hospitals and clinics are only one part of this system.'},
+{after:2,ic:'drop',k:'Health investments',r:'invest',
+ eb:'Investing in health',h:'Some infrastructure also <em>builds people</em>',
+ sub:'A water treatment plant is physical capital — but <b>its real product is healthier, more productive people</b>.',
+ cue:'Four investments first, then walk the early-childhood timeline left to right.',
+ note:'Where does a government invest in health? Hospitals give treatment, emergency and specialist care. Rural health units bring prevention and basic care closer to the barangay. Water supply and sanitation cut waterborne diseases. Feeding and nutrition programs help children grow and learn. Notice something: a water treatment plant is infrastructure, physical capital, but what it really produces is healthier and more productive people. So some infrastructure is also an investment in human capital. Development economists pay special attention to the first years of life, called early childhood development: the mother’s health in pregnancy, vaccines and infant care, good food, treating illness early, and early learning and play. Malnutrition in these years can harm brain growth and school results for life. That is why health and education budgets are investments, not just expenses.'},
+{after:2,ic:'spark',k:'The big picture',r:'big',
+ eb:'Two ways to see people',h:'People are not just <em>workers</em>',
+ sub:'Amartya Sen (Nobel Prize, 1998): development should widen people’s <b>freedom to live the lives they value</b>.',
+ cue:'Table on the left, then follow the arrows on the right from top to bottom.',
+ note:'One more idea. Human capital theory looks at people mainly as producers. The economist Amartya Sen, with his capability approach, reminds us that people are also the reason for development. Under the human capital view, education is an investment; under the human development view, it also lets people think for themselves and take part in society. Health keeps workers productive, but a healthy life is worth having on its own. Literacy gets you a better job, but it also lets you get information, know your rights and make wise decisions. The two views complete each other. Here is the whole idea in one chain: invest in education, health, nutrition, training and experience; that builds knowledge, skills, health and experience; that raises productivity and innovation; that drives growth and structural transformation, meaning the shift from farming to industry and services; and finally, better lives. For further reading: Schultz, Becker, Sen, and the World Bank’s 2019 World Development Report.'},
+{after:3,ic:'pin',k:'Philippine issues',r:'phis',
+ eb:'The Philippine case',h:'More diplomas, but not yet <em>more productivity</em>',
+ sub:'We have built schools and colleges. <b>Why hasn’t it fully paid off?</b>',
+ cue:'Five cards, left to right — stop on the two big numbers.',
+ note:'The Philippines has spent a lot on education and produces many college graduates, but diplomas do not automatically turn into productivity. Five issues stand out. First, quality: students must actually learn reading, math, science and critical thinking — we will see the numbers on the next slide. Second, skills mismatch: courses do not always match what industries need, such as engineering, manufacturing, digital technology and agriculture. Third, underemployment: people who have work but want more hours or more work. In October 2026 the PSA counted 6.15 million underemployed Filipinos, or 12.3 percent of workers. Related to this, many graduates hold jobs below their skills. Fourth, brain drain: skilled workers leaving for jobs abroad. The PSA counted 2.05 million overseas Filipino workers from April to September 2025. We lose some returns on their education, but remittances, networks and know-how also flow back. Fifth, unequal access: poorer children get less good schooling, food and health care, so inequality passes to the next generation. The lesson: human capital policy is not just education policy.'}
+]};
+
+/* ---------- renderers ---------- */
+const dI=id=>`<svg class="i"><use href="#i-${id}"/></svg>`;
+const dkLi=(ic,t,c)=>`<li class="${c||''}"><span class="li">${dI(ic)}</span><span>${t}</span></li>`;
+const dkPerson=(x,y,h,c)=>`<use href="#s-person" x="${x}" y="${y}" width="${h*.435}" height="${h}" style="color:${c}"/>`;
+const dkCap=(x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s||1})"><path d="M-14 0 L0 -6.5 L14 0 L0 6.5Z" fill="#111827"/><path d="M-7.5 3 v5.5 c4.5 3.5 10.5 3.5 15 0 v-5.5" fill="#374151"/><path d="M14 0 v8" stroke="#FFD24D" stroke-width="2"/></g>`;
+const dkHat=(x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s||1})"><path d="M-12 2 a12 11 0 0 1 24 0z" fill="#FACC15"/><rect x="-15" y="0" width="30" height="4" rx="2" fill="#FACC15"/></g>`;
+
+const DR={
+cap4(){
+  const c=[['building','Physical capital','Things we build','Roads · bridges · ports · factories · machines'],
+           ['coins','Financial capital','Money we can invest','Savings · loans · government budgets'],
+           ['sprout','Natural capital','What nature gives us','Land · minerals · forests · water']];
+  const svgA=`<svg viewBox="0 0 220 170" class="dk-ill"><rect width="220" height="170" rx="16" fill="#EEF2F7"/><path d="M0 120 Q110 100 220 118 V170 H0Z" fill="#CBD5C0"/><path d="M0 150 Q110 132 220 146" stroke="#9CA3AF" stroke-width="16" fill="none"/><path d="M0 150 Q110 132 220 146" stroke="#fff" stroke-width="2" stroke-dasharray="8 8" fill="none"/>
+    <path d="M20 118 l18 -40 l18 40z" fill="#8B7355"/><path d="M44 118 l14 -28 l14 28z" fill="#A08664"/><rect x="150" y="62" width="10" height="58" fill="#64748B"/><path d="M135 62 h40 l-6 -14 h-28z" fill="#475569"/>
+    <g transform="translate(92 96)"><rect x="0" y="10" width="38" height="16" rx="3" fill="#F5B400"/><rect x="22" y="0" width="14" height="12" rx="2" fill="#F5B400"/><rect x="-2" y="26" width="42" height="7" rx="3.5" fill="#374151"/><path d="M4 10 L-14 -8 L-22 6" stroke="#E5A300" stroke-width="4" fill="none"/></g>
+    <g transform="translate(176 92)"><rect x="-2" y="0" width="4" height="26" fill="#64748B"/><rect x="-30" y="-24" width="60" height="26" rx="4" fill="#fff" stroke="#E5484D" stroke-width="2"/><text x="0" y="-13" text-anchor="middle" font-family="Barlow Condensed,Arial Narrow" font-weight="800" font-size="10" fill="#E5484D">WANTED:</text><text x="0" y="-3" text-anchor="middle" font-family="Barlow Condensed,Arial Narrow" font-weight="800" font-size="10" fill="#E5484D">ENGINEERS</text></g>
+    <text x="16" y="28" font-family="Barlow Condensed,Arial Narrow" font-weight="800" font-size="16" fill="#475569" letter-spacing="1">IDLE MACHINES</text></svg>`;
+  const svgB=`<svg viewBox="0 0 220 170" class="dk-ill"><rect width="220" height="170" rx="16" fill="#DCE8FF"/><path d="M0 128 Q110 112 220 128 V170 H0Z" fill="#7DB3E8"/><path d="M30 130 Q110 84 190 130Z" fill="#8FCB9C"/>
+    <rect x="62" y="80" width="40" height="34" rx="3" fill="#fff"/><path d="M62 80 l10 -10 v10 l10 -10 v10 l10 -10 v10 h10" fill="#E2E8F0"/><rect x="96" y="56" width="7" height="26" fill="#94A3B8"/>
+    <rect x="112" y="66" width="44" height="48" rx="3" fill="#1E40AF"/>${[0,1,2].map(r=>[0,1,2].map(c=>`<rect x="${117+c*13}" y="${72+r*13}" width="8" height="8" rx="1.5" fill="#FDE68A" class="blink" style="animation-delay:${-(r+c)*.4}s"/>`).join('')).join('')}
+    ${dkPerson(70,96,30,'#2563EB')}${dkPerson(160,94,32,'#F97316')}${dkCap(166.5,96,.55)}<g transform="translate(40 40)"><g class="flt"><circle r="13" fill="#fff"/><path d="M-6 3 l4 -9 l4 6 l4 -4" stroke="#16A34A" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g></g></svg>`;
+  return `<div class="dk-body g-cap4">
+  <div class="cap4">${c.map((x,k)=>`<div class="card k4 rise d${k+3}"><span class="ico">${dI(x[0])}</span><b>${x[1]}</b><p>${x[2]}</p><div class="ex">${x[3]}</div></div>`).join('')}
+    <div class="box k4 hk rise d6"><span class="ico w">${dI('users')}</span><b>Human capital</b><p>What people know, can do — and how healthy they are</p><div class="ex">They plan, build, run, fix and improve all the others</div><span class="star">${dI('spark')}Runs the rest</span></div></div>
+  <div class="ab"><div class="card cmp rise d6">${svgA}<div><small>Country A</small><b>Rich in resources, short on skills</b><ul>${dkLi('check','Wide road networks and big budgets','ok')}${dkLi('check','Plenty of natural resources','ok')}${dkLi('x','Too few engineers, scientists, managers and capable institutions','no')}</ul><p class="res">${dI('arrow')}Cannot get full value from what it spends</p></div></div>
+    <div class="vsx rise d7">VS</div>
+    <div class="box cmp b rise d7">${svgB}<div><small>Country B</small><b>Few resources, strong people</b><ul>${dkLi('check','Educated, technically able workers and skilled managers','ok')}${dkLi('check','Strong science and technology; able to innovate','ok')}</ul><p class="res">${dI('arrow')}Builds high-value industries anyway</p><div class="flags"><span>Japan</span><span>South Korea</span><span>Singapore</span></div></div></div></div>
+  <div class="card cav rise d8"><span class="ico o s">${dI('shield')}</span><p><b>But people alone are not enough.</b> Institutions, infrastructure, technology, markets and good governance decide whether those skills are put to good use.</p></div></div>`;
+},
+parts(){
+  const col=[
+   ['edu','cap','Education','Schools · colleges · universities',[[1,'book','Knowledge','What people know and understand','Literacy, math, science, engineering, economics, technology'],[6,'bulb','Innovation','The ability to create new ideas and better solutions','Research, creativity, entrepreneurship, design thinking']]],
+   ['trn','wrench','Training & experience','TESDA · on-the-job · the workplace',[[2,'wrench','Skills','What people can actually do','Technical skills, problem-solving, communication, digital skills'],[4,'brief','Experience','What people learn by doing the work','Practical judgment, know-how of the office and the industry'],[5,'users','Attitude','How people work with others and face problems (socio-emotional skills)','Discipline, teamwork, adaptability, perseverance, accountability']]],
+   ['hlt','heart','Health','Hospitals · clinics · food · clean water',[[3,'heart','Health','The body and mind to learn and work','Nutrition, physical health, mental well-being, disease prevention, long life']]]
+  ];
+  return `<div class="dk-body g-parts"><div class="pcols">${col.map((c,ci)=>`<div class="pcol ${c[0]}">
+    <div class="phd rise d${ci+3}"><span class="ico w">${dI(c[1])}</span><div><b>${c[2]}</b><small>${c[3]}</small></div></div>
+    ${c[4].map((p,k)=>`<div class="card pt rise d${ci+4+k}"><span class="n">${p[0]}</span><div><b>${dI(p[1])}${p[2]}</b><p>${p[3]}</p><small>${p[4]}</small></div></div>`).join('')}
+    ${c[0]==='hlt'?`<div class="card pt ecgc rise d6"><svg viewBox="0 0 300 70"><path d="M0 38 H90 L104 14 L118 60 L132 8 L146 38 H300" stroke="#FDE2E2" stroke-width="5" fill="none"/><path d="M0 38 H90 L104 14 L118 60 L132 8 L146 38 H300" stroke="#E5484D" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round" pathLength="100" class="ecg"/></svg><p><b>Keeps the other five usable.</b> A sick or hungry person cannot learn, train or work well.</p></div>`:''}
+  </div>`).join('')}</div>
+  <div class="ovl rise d8"><div class="card"><span class="ico s o">${dI('link')}</span><p><b>The parts overlap.</b> Innovation, for example, needs knowledge, skills and experience together.</p></div><span class="arr">${dI('arrow')}</span><div class="box"><span class="ico s w">${dI('trend')}</span><p>Together: a <b>healthier, more knowledgeable and more productive</b> population</p></div></div></div>`;
+},
+know(){
+  const ill=`<svg viewBox="0 0 520 300" class="dk-ill2"><rect width="520" height="300" rx="20" fill="#EAF0FF"/>
+   <circle cx="110" cy="150" r="82" fill="#fff"/>${dkPerson(88,96,110,'#1F2937')}${dkCap(112,98,1.3)}<rect x="116" y="150" width="34" height="12" rx="5" fill="#fff" stroke="#E5E7EB"/><rect x="146" y="148" width="6" height="16" rx="3" fill="#E5484D"/>
+   <text x="110" y="262" text-anchor="middle" font-family="Barlow Condensed,Arial Narrow" font-weight="800" font-size="20" fill="#1E40AF" letter-spacing="2">KNOWS</text>
+   <path d="M205 150 H305" stroke="#94A3B8" stroke-width="5" stroke-dasharray="10 10" class="flow"/><path d="M300 138 l14 12 l-14 12" stroke="#94A3B8" stroke-width="5" fill="none" stroke-linecap="round"/>
+   <g transform="translate(255 112)"><g class="flt"><circle r="26" fill="#F59E0B"/><text y="11" text-anchor="middle" font-family="Barlow Condensed,Arial Narrow" font-weight="800" font-size="34" fill="#fff">?</text></g></g>
+   <circle cx="410" cy="150" r="82" fill="#fff"/><path d="M340 196 Q410 186 480 196 V214 H340Z" fill="#60A5FA"/><path d="M340 200 q12 -6 24 0 t24 0 t24 0 t24 0 t24 0 t24 0" stroke="#fff" stroke-width="2.5" fill="none" class="wave"/>
+   <path d="M352 196 L372 150 H448 L468 196Z" fill="#A8A29E"/><path d="M372 150 H448 V158 H372Z" fill="#78716C"/>${dkPerson(396,66,86,'#F97316')}${dkHat(414.7,78,1.05)}
+   <path d="M430 100 l20 -16" stroke="#475569" stroke-width="4" stroke-linecap="round"/><rect x="446" y="74" width="20" height="14" rx="2" fill="#fff" stroke="#94A3B8"/>
+   <text x="410" y="262" text-anchor="middle" font-family="Barlow Condensed,Arial Narrow" font-weight="800" font-size="20" fill="#EA580C" letter-spacing="2">CAN DO?</text></svg>`;
+  return `<div class="dk-body g-know"><div class="krow">
+   <div class="card kc rise d3"><div class="kh"><span class="ico">${dI('book')}</span><b>The graduate <em>has</em></b></div><ul>${dkLi('check','A civil engineering degree','ok')}${dkLi('check','Knowledge of structural engineering','ok')}${dkLi('check','Understanding of hydraulics and construction materials','ok')}</ul></div>
+   <div class="rise d4">${ill}</div>
+   <div class="card kc rise d5"><div class="kh"><span class="ico o">${dI('help')}</span><b>But <em>can he</em>…?</b></div><ul>${dkLi('help','Design a flood control system that works','q')}${dkLi('help','Manage a large infrastructure project','q')}${dkLi('help','Judge construction risks','q')}${dkLi('help','Solve surprises on site','q')}${dkLi('help','Decide well on a tight budget','q')}</ul></div></div>
+   <div class="k3">
+    <div class="box kq rise d6"><span class="ico w">${dI('trophy')}</span><div><b>Attainment vs quality</b><p><em>Attainment</em> = years finished and diplomas earned. <em>Quality</em> = what people can actually do. Both matter.</p></div></div>
+    <div class="box kq rise d7"><span class="ico w">${dI('book')}</span><div><b>Schooling vs learning</b><p>Twelve years in school is not always twelve years of learning — so the World Bank and OECD now <em>test what students learn</em>.</p></div></div>
+    <div class="card kq ms rise d8"><span class="ico">${dI('chart')}</span><div><b>How economists measure it</b><div class="chips">${['Literacy','Numeracy','Years of schooling','Test scores','Skills tests','Labor productivity','Life expectancy'].map(x=>`<span>${x}</span>`).join('')}</div></div></div>
+   </div></div>`;
+},
+comp(){
+  const e=[[1,'bridge','Infrastructure',['Engineers & planners','Skilled builders','Project managers','Procurement specialists','Hydrologists','Maintenance crews'],'Roads, drainage and flood control get built, but don’t fully pay off.','Projects are planned well, built right and kept working.'],
+           [2,'wheat','Agriculture',['Trained farmers','Extension workers*','Farm scientists','Machine operators'],'Old methods, low yields, little machinery, crops lost after harvest.','Training, extension services and new technology raise yields.'],
+           [3,'factory','Industry',['Engineers','Technicians','Scientists','Skilled operators','Industrial managers','R&D staff'],'Stuck in low-value farming and simple work.','Why industrialized countries invested in science, math and vocational training.']];
+  const q=[['building','Physical capital','things we build'],['users','Human capital','people’s skills and health'],['landmark','Institutional capital','good rules and governance']];
+  return `<div class="dk-body g-comp"><div class="card an rise d3"><span class="ico o s">${dI('truck')}</span><p><b>Complements</b> are things that work best together. A truck without a driver goes nowhere; a driver without a truck just walks.</p></div>
+   <div class="e3">${e.map((x,k)=>`<div class="card ec rise d${k+4}" data-t="${x[0]}"><div class="eh"><span class="ico w">${dI(x[1])}</span><div><small>Engine ${x[0]+1}</small><b>${x[2]}</b></div></div>
+     <div class="eb"><small>Needs these people</small><div class="chips">${x[3].map(n=>`<span>${n}</span>`).join('')}</div>
+     <p class="wo">${dI('x')}<span><b>Without them:</b> ${x[4]}</span></p><p class="wi">${dI('check')}<span><b>With them:</b> ${x[5]}</span></p></div></div>`).join('')}</div>
+   <div class="eq rise d7">${q.map((x,k)=>`${k?'<span class="op">+</span>':''}<div class="card"><span class="ico s">${dI(x[0])}</span><div><b>${x[1]}</b><small>${x[2]}</small></div></div>`).join('')}<span class="op">=</span><div class="box"><span class="ico s w">${dI('trend')}</span><div><b>Real development</b><small>billions spent that actually pay off</small></div></div></div>
+   <p class="fn rise d8">* Extension workers: government advisers who teach farmers new methods and technology.</p></div>`;
+},
+stage(){
+  const s=[['sprout','Stage 1','Low human capital',['Low productivity','Little technical know-how','Mostly low-skill jobs','Traditional activities']],
+           ['wrench','Stage 2','Developing human capital',['More finish basic and high school','Vocational and technical skills spread','Productivity rises','Factories and services grow']],
+           ['cpu','Stage 3','Advanced human capital',['Strong science and technology','Research and development (R&D)','High-value industries and services','Growth driven by new ideas']]];
+  const lv=[['book','Basic education','Reading, writing, numbers'],['flask','Secondary','Science and analytical skills'],['wrench','Tech-voc (TVET)','Hands-on job skills'],['cap','Higher education','Professional, advanced knowledge'],['bulb','Research (R&D)','New science and inventions'],['cycle','Continuing education','Reskilling for new technology']];
+  return `<div class="dk-body g-stage"><div class="stairs"><svg class="stl" viewBox="0 0 1680 300" preserveAspectRatio="none"><path d="M120 270 C500 250 900 170 1560 40" stroke="#BFD3F5" stroke-width="6" fill="none" stroke-dasharray="14 12" class="flow"/></svg>
+    ${s.map((x,k)=>`<div class="card stg s${k} rise d${k+3}"><div class="sh"><span class="ico ${k===2?'o':''}">${dI(x[0])}</span><div><small>${x[1]}</small><b>${x[2]}</b></div></div><ul>${x[3].map(t=>dkLi('check',t)).join('')}</ul></div>`).join('')}
+    <p class="cv rise d6">${dI('shield')}Not automatic — it also takes institutions, investment, industrial policy and access to markets.</p></div>
+   <div class="mix"><div class="lvw rise d6"><div class="lt"><b>Not just more diplomas — the <em>right mix</em></b></div><div class="lv">${lv.map(x=>`<div class="card"><span class="ico s">${dI(x[0])}</span><div><b>${x[1]}</b><small>${x[2]}</small></div></div>`).join('')}</div></div>
+    <div class="box mm rise d7"><div class="mh"><span class="ico w">${dI('scale')}</span><b>Skills mismatch</b></div><p>Thousands of business graduates — but too few:</p><div class="chips">${['Electrical engineers','Farm scientists','Skilled technicians','Industrial designers','Construction specialists','Researchers','Math & science teachers'].map(x=>`<span>${x}</span>`).join('')}</div><p class="mr">What schools turn out does not match what the economy needs.</p></div></div></div>`;
+},
+health(){
+  const d=[['heart','Curative care','Hospitals, clinics, medicines, surgery','Gets people back to work'],
+           ['shield','Preventive care','Vaccines, screening, checkups','Stops illness before it costs work days'],
+           ['users','Mother & child care','Prenatal care, safe childbirth, infant care','A healthy start in life'],
+           ['wheat','Nutrition','Enough food, vitamins and minerals','Body and brain growth'],
+           ['drop','Sanitation & hygiene','Clean water, sewers, waste collection','Less disease and fewer absences'],
+           ['bulb','Mental health','Counseling and mental health programs','Focus and good performance'],
+           ['hat','Occupational health','Workplace safety, health monitoring','Fewer injuries and work illnesses']];
+  const A=`<svg viewBox="0 0 200 150" class="wk"><rect width="200" height="150" rx="14" fill="#DCFCE7"/><circle cx="160" cy="34" r="16" fill="#FDE047"/><rect x="18" y="98" width="70" height="40" rx="4" fill="#CBD5E1"/><rect x="26" y="90" width="54" height="10" rx="3" fill="#94A3B8"/>${dkPerson(108,52,88,'#2563EB')}${dkHat(127,64,1)}<path d="M145 92 l12 -18" stroke="#2563EB" stroke-width="7" stroke-linecap="round"/><circle cx="158" cy="72" r="5" fill="#F1C19A"/></svg>`;
+  const B=`<svg viewBox="0 0 200 150" class="wk"><rect width="200" height="150" rx="14" fill="#FEE2E2"/><rect x="20" y="96" width="160" height="16" rx="5" fill="#94A3B8"/><rect x="22" y="80" width="150" height="20" rx="8" fill="#fff"/><rect x="26" y="70" width="40" height="22" rx="8" fill="#E0E7FF"/><circle cx="48" cy="72" r="14" fill="#F1C19A"/><path d="M36 70 a12 12 0 0 1 24 0 c-4 -4 -14 -5 -24 0z" fill="#2B2118"/><path d="M42 76 q6 -3 12 0" stroke="#9B4A2F" stroke-width="1.6" fill="none"/>
+   <path d="M60 78 l18 -6" stroke="#E5484D" stroke-width="3" stroke-linecap="round"/><rect x="62" y="84" width="104" height="14" rx="6" fill="#93C5FD"/><rect x="20" y="112" width="6" height="22" fill="#64748B"/><rect x="174" y="112" width="6" height="22" fill="#64748B"/>
+   <g transform="translate(150 40)"><rect x="-22" y="-20" width="44" height="40" rx="5" fill="#fff" stroke="#E5484D" stroke-width="2"/><rect x="-22" y="-20" width="44" height="10" rx="4" fill="#E5484D"/><path d="M-10 0 l20 12 M10 0 l-20 12" stroke="#E5484D" stroke-width="3" stroke-linecap="round"/></g>
+   <g transform="translate(100 46)"><g class="flt"><text font-family="Barlow Condensed,Arial Narrow" font-weight="800" font-size="20" fill="#E5484D">Z z</text></g></g></svg>`;
+  return `<div class="dk-body g-health"><div class="wab">
+    <div class="tag rise d3">${dI('scale')}Same diploma · same skills · same experience</div>
+    <div class="w2"><div class="card wc ok rise d3">${A}<b>Worker A</b><p class="in">Health care, good food, regular checkups</p><ul>${dkLi('check','Works fully, every day','ok')}${dkLi('check','Long, productive working life','ok')}</ul></div>
+      <div class="card wc no rise d4">${B}<b>Worker B</b><p class="in">Often sick, poorly fed, no access to care</p><ul>${dkLi('x','More absences, less strength','no')}${dkLi('x','Hard to focus, lower output','no')}${dkLi('x','Shorter working life','no')}</ul></div></div>
+    <div class="box big rise d5"><span class="ico w">${dI('heart')}</span><p>An <b>educated but unhealthy</b> population cannot reach its full potential.</p></div></div>
+   <div class="h7"><div class="ht rise d4"><b>Health is more than hospitals</b><small>Seven parts — and what each gives the economy</small></div>
+    ${d.map((x,k)=>`<div class="card hr rise d${Math.min(8,k+4)}"><span class="ico s ${k%2?'o':''}">${dI(x[0])}</span><div><b>${x[1]}</b><small>${x[2]}</small></div><em>${dI('arrow')}${x[3]}</em></div>`).join('')}<div class="box hr hn rise d8"><span class="ico s w">${dI('building')}</span><div><b>Only one part</b><small>Hospitals and clinics are one piece of a much larger system.</small></div></div></div></div>`;
+},
+invest(){
+  const v=[['building','Hospitals & facilities','Treatment, emergency and specialist care'],['home','Rural health units','Prevention and basic care close to the barangay'],['drop','Water & sanitation','Fewer waterborne diseases','Infrastructure that builds people'],['wheat','Nutrition & feeding','Child growth, learning and future productivity']];
+  const tl=[['heart','Pregnancy','Mother’s health'],['shield','Birth & infancy','Vaccines and infant care'],['wheat','Toddler years','Good food; treat illness early'],['book','Preschool','Early learning and play'],['trend','Adulthood','A stronger future workforce']];
+  return `<div class="dk-body g-invest"><div class="i4">${v.map((x,k)=>`<div class="card iv ${x[3]?'hi':''} rise d${k+3}">${x[3]?`<span class="rb">${dI('spark')}${x[3]}</span>`:''}<span class="ico ${k===2?'o':''}">${dI(x[0])}</span><b>${x[1]}</b><p>${x[2]}</p></div>`).join('')}</div>
+   <div class="box wtp rise d6"><span class="ico w">${dI('drop')}</span><p>A <b>water treatment plant</b> is physical capital. What it really produces is <b>healthier, more productive people</b> — so some infrastructure is also an investment in human capital.</p></div>
+   <div class="card ecd rise d7"><div class="et"><b>The first years decide a lot</b><small>Early childhood development</small></div>
+    <div class="tlx"><div class="ln"><i></i></div>${tl.map((x,k)=>`<div class="nd ${k%2?'dn':'up'}"><span class="dot"></span><div class="nc"><span class="ico s ${k===4?'o':''}">${dI(x[0])}</span><b>${x[1]}</b><small>${x[2]}</small></div></div>`).join('')}</div>
+    <p class="warn">${dI('help')}Malnutrition in these years can harm brain growth and school results for life.</p></div>
+   <p class="tagl rise d8">Health and education budgets are <b>investments</b>, not just expenses.</p></div>`;
+},
+big(){
+  const r=[['People are…','productive assets','the reason for development'],['The goal','more productivity','well-being and freedom to choose'],['Education','an economic investment','also lets people think for themselves and take part in society'],['Health','keeps workers productive','a healthy life is worth having on its own'],['Literacy','better jobs and pay','information, knowing your rights, wise decisions']];
+  const f=[['coins','Invest','Education · health · nutrition · training · experience','a'],['chips','Knowledge · Skills · Health · Experience'],['trend','More productive capacity','Higher productivity and innovation'],['factory','Growth and structural transformation','From farming to industry and services'],['heart','Better lives','Human development','g']];
+  const rd=[['Schultz','Investment in Human Capital (1961)'],['Becker','Human Capital (1964)'],['Sen','Development as Freedom (1999)'],['World Bank','WDR 2019: The Changing Nature of Work']];
+  return `<div class="dk-body g-big"><div class="card cmpT rise d3"><div class="th"><span></span><span class="p1">${dI('trend')}Human capital view</span><span class="p2">${dI('heart')}Human development view</span></div>
+    ${r.map(x=>`<div class="tr"><b>${x[0]}</b><span>${x[1]}</span><span>${x[2]}</span></div>`).join('')}<p class="cpl">${dI('link')}Not rivals — the two views <b>complete each other</b>.</p></div>
+   <div class="fw rise d5">${f.map((x,k)=>x[0]==='chips'?`<div class="fq">${x[1].split(' · ').map(n=>`<span>${n}</span>`).join('')}</div>`:`<div class="${x[3]==='a'?'box':x[3]==='g'?'box gld':'card'} fs"><span class="ico s ${x[3]?'w':''}">${dI(x[0])}</span><div><b>${x[1]}</b><small>${x[2]}</small></div></div>`).join('<span class="fa"></span>')}</div>
+   <div class="rd rise d7"><span class="rl">${dI('book')}Read more</span>${rd.map(x=>`<span class="bk"><b>${x[0]}</b>${x[1]}</span>`).join('')}</div></div>`;
+},
+phis(){
+  const c=[['book','Quality','Are students really learning?','They must gain reading, math, science and critical thinking.','','','Numbers on the next slide'],
+           ['link','Skills mismatch','Courses don’t match the jobs','Schools must follow what the economy needs: engineering, manufacturing, digital tech, agriculture.'],
+           ['brief','Underemployment','Working — but wanting more','Has a job but wants more hours or more work. Many graduates also hold jobs below their skills.','6.15M','12.3% of workers · Oct 2026 (PSA)'],
+           ['plane','Brain drain','Skilled people leave','We lose some returns on their schooling — but remittances, networks and know-how flow back.','2.05M','OFWs · Apr–Sep 2025 (PSA)'],
+           ['scale','Unequal access','The poor get less','Poorer children get less good schooling, food and care — so inequality passes to the next generation.']];
+  const ILL=[`<rect width="260" height="130" rx="14" fill="#EAF0FF"/><g transform="rotate(-6 100 66)"><rect x="56" y="14" width="92" height="104" rx="7" fill="#fff" stroke="#CBD5E1" stroke-width="2"/><path d="M70 36h62M70 52h62M70 68h40M70 84h52" stroke="#CBD5E1" stroke-width="5" stroke-linecap="round"/></g><g transform="translate(190 52)"><g class="flt"><circle r="26" fill="#F59E0B"/><text y="12" text-anchor="middle" font-family="Barlow Condensed,Arial Narrow" font-weight="800" font-size="36" fill="#fff">?</text></g></g><path d="M150 112 l52 -52 l9 9 l-52 52 l-12 3z" fill="#FACC15" stroke="#CA8A04" stroke-width="1.5"/>`,`<rect width="260" height="130" rx="14" fill="#FFF1E6"/><rect x="40" y="78" width="180" height="34" rx="8" fill="#C2410C" opacity=".85"/><circle cx="130" cy="95" r="14" fill="#7C2D12"/><g class="flt"><rect x="112" y="18" width="36" height="36" rx="5" fill="#2563EB"/><path d="M112 18 h36 v36 h-36z" fill="none" stroke="#1E3A8A" stroke-width="2"/></g><path d="M130 60 v10" stroke="#94A3B8" stroke-width="3" stroke-dasharray="3 3"/><text x="196" y="46" font-family="Barlow Condensed,Arial Narrow" font-weight="800" font-size="26" fill="#DC2626">✕</text>`,`<rect width="260" height="130" rx="14" fill="#EAF0FF"/><circle cx="64" cy="64" r="38" fill="#fff" stroke="#1E40AF" stroke-width="4"/><path d="M64 64 V36 M64 64 L84 72" stroke="#1E40AF" stroke-width="4" stroke-linecap="round"/><path d="M64 64 L64 26 A38 38 0 0 1 102 64Z" fill="#93C5FD" opacity=".6"/><rect x="118" y="52" width="12" height="26" rx="3" fill="#2563EB"/><rect x="134" y="52" width="12" height="26" rx="3" fill="#2563EB"/><rect x="150" y="52" width="12" height="26" rx="3" fill="#2563EB"/><rect x="166" y="52" width="12" height="26" rx="3" fill="#2563EB"/><rect x="182" y="52" width="12" height="26" rx="3" fill="#CBD5E1"/><rect x="198" y="52" width="12" height="26" rx="3" fill="#CBD5E1"/><rect x="214" y="52" width="12" height="26" rx="3" fill="#CBD5E1"/><rect x="230" y="52" width="12" height="26" rx="3" fill="#CBD5E1"/><text x="182" y="104" text-anchor="middle" font-family="Barlow Condensed,Arial Narrow" font-weight="800" font-size="18" fill="#1E40AF" letter-spacing="1">4 OF 8 HOURS</text>`,`<rect width="260" height="130" rx="14" fill="#FFF1E6"/><path d="M30 104 Q130 0 232 40" stroke="#F59E0B" stroke-width="3" stroke-dasharray="8 7" fill="none" class="flow"/><g transform="translate(214 36) rotate(20)"><path d="M-16 0 h28 l8 -4 v8 l-8 -4 M0 0 l-8 -12 h6 l10 12 l-10 12 h-6z" fill="#EA580C"/></g><path d="M232 96 Q140 130 40 100" stroke="#16A34A" stroke-width="3" stroke-dasharray="6 6" fill="none" class="flow"/><use href="#s-coin" x="150" y="104" width="20" height="20" class="bob" style="animation-delay:0s"/><use href="#s-coin" x="100" y="106" width="20" height="20" class="bob" style="animation-delay:-1s"/><use href="#s-coin" x="56" y="96" width="20" height="20" class="bob" style="animation-delay:-2s"/><rect x="14" y="80" width="40" height="40" rx="6" fill="#2563EB"/><text x="34" y="106" text-anchor="middle" font-family="Barlow Condensed,Arial Narrow" font-weight="800" font-size="16" fill="#fff">PH</text>`,`<rect width="260" height="130" rx="14" fill="#EAF0FF"/><rect x="127" y="40" width="6" height="74" fill="#64748B"/><rect x="100" y="110" width="60" height="8" rx="4" fill="#64748B"/><g transform="rotate(-12 130 42)"><rect x="40" y="38" width="180" height="6" rx="3" fill="#475569"/><path d="M50 44 l-18 34 h40z" fill="#93C5FD"/><path d="M210 44 l-18 34 h40z" fill="#FCA5A5"/><rect x="38" y="58" width="24" height="16" rx="2" fill="#2563EB"/><rect x="42" y="48" width="16" height="10" rx="2" fill="#16A34A"/><rect x="204" y="66" width="12" height="8" rx="2" fill="#DC2626"/></g><circle cx="130" cy="40" r="6" fill="#334155"/>`];
+  return `<div class="dk-body g-phis"><div class="i5">${c.map((x,k)=>`<div class="card is ${x[4]?'num':''} rise d${k+3}"><div class="ih"><span class="ico ${k%2?'o':''}">${dI(x[0])}</span><small>${String(k+1).padStart(2,'0')}</small></div><b>${x[1]}</b><em>${x[2]}</em>${x[4]?`<div class="bn">${x[4]}<small>${x[5]}</small></div>`:''}<p>${x[3]}</p><svg class="isv" viewBox="0 0 260 130">${ILL[k]}</svg>${x[6]?`<span class="nx">${dI('arrow')}${x[6]}</span>`:''}</div>`).join('')}</div>
+   <div class="box pol rise d8"><span class="ico w">${dI('layers')}</span><p>Human capital policy is <b>not just education policy</b>: it is education + health + nutrition + jobs + technology.</p></div>
+   <p class="srcl rise d8">Sources: PSA Labor Force Survey, October 2026 (via Manila Bulletin, 9 Dec 2026); PSA Survey on Overseas Filipinos 2025 (via Context.ph, 13 Oct 2026).</p></div>`;
+}
+};
+
+const deepOf=st=>DEEP[st.t][st.d];
+function deepHTML(st){
+  const D=deepOf(st),all=DEEP[st.t];
+  return `<div class="dk-top"><div><div class="eyebrow rise d1">Engine ${st.t+1} · ${T[st.t].short} · Deep dive ${st.d+1} of ${all.length}</div><h2 class="rise d2">${D.h}</h2></div>
+   <div class="dk-dots rise d2">${all.map((_,k)=>`<i class="${k===st.d?'on':k<st.d?'pa':''}"></i>`).join('')}</div></div>
+   <p class="sub rise d3"><span class="q">${dI('help')}${D.eb}</span> ${D.sub}</p>${DR[D.r]()}`;
+}
+
 {
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
 const I=(id,c)=>`<svg class="i${c?' '+c:''}"><use href="#i-${id}"/></svg>`;
@@ -1913,29 +2342,33 @@ const thanksName=i=>{const n=[];if(hasRep(i))n.push(repName(i));pgExtras(i).forE
 /* ---------- steps ---------- */
 const STEPS=[{s:'title'},{s:'define'},{s:'history'},{s:'nutshell'},{s:'hub',after:-1}];
 const ROADPG={k:'Road ahead',ic:'target'},pagesFor=t=>T[t]&&T[t].road?PAGES.concat([ROADPG]):PAGES;
-T.forEach((t,i)=>{for(let p=0;p<pagesFor(i).length;p++)STEPS.push({s:'topic',t:i,p});STEPS.push({s:'hub',after:i})});
+const deepFor=i=>(typeof DEEP!=='undefined'&&DEEP[i])||[];
+T.forEach((t,i)=>{for(let p=0;p<pagesFor(i).length;p++){STEPS.push({s:'topic',t:i,p});deepFor(i).forEach((D,d)=>{if(D.after===p)STEPS.push({s:'deep',t:i,d})})}STEPS.push({s:'hub',after:i})});
 STEPS.push({s:'synth'},{s:'refs'},{s:'end'});
 const N=STEPS.length;
 const stepOf=(t,p)=>STEPS.findIndex(x=>x.s==='topic'&&x.t===t&&x.p===(p||0));
 const hubAfter=a=>STEPS.findIndex(x=>x.s==='hub'&&x.after===a);
 const SYNTH=STEPS.findIndex(x=>x.s==='synth');
 let acc=0;
-STEPS.forEach((st,i)=>{st.sec=st.s==='topic'?SEC.page:st.s==='hub'?(st.after<0?SEC.hub0:SEC.hub):SEC[st.s];st.cum=acc;acc+=st.sec;
-  st.sid=st.s==='topic'?'t'+st.t:(st.s==='hub'&&st.after>=0&&st.after<6)?'t'+st.after:(i<=4?'open':'close')});
+STEPS.forEach((st,i)=>{st.sec=st.s==='deep'?SEC.deep:st.s==='topic'?SEC.page:st.s==='hub'?(st.after<0?SEC.hub0:SEC.hub):SEC[st.s];st.cum=acc;acc+=st.sec;
+  st.sid=(st.s==='topic'||st.s==='deep')?'t'+st.t:(st.s==='hub'&&st.after>=0&&st.after<6)?'t'+st.after:(i<=4?'open':'close')});
 const SECBUD={};STEPS.forEach(st=>SECBUD[st.sid]=(SECBUD[st.sid]||0)+st.sec);
 
 function info(st){
   if(st.s==='topic')return{t:st.t,ic:T[st.t].ic,small:`Engine ${st.t+1} · ${pagesFor(st.t)[st.p].k}`,title:T[st.t].plain};
+  if(st.s==='deep'){const D=DEEP[st.t][st.d];return{t:st.t,ic:D.ic,small:`Engine ${st.t+1} · Deep dive ${st.d+1}`,title:D.k}}
   if(st.s==='hub')return{t:7,ic:'grid',small:'Overview board',title:st.after<0?'The seven engines':st.after<6?'Next: '+TN[st.after+1]:'All seven done'};
   const m={title:['spark','Title','Seven Engines of a Growing Nation'],define:['help','The basics','What is development economics?'],history:['hour','History','A brief history'],nutshell:['cog','In a nutshell','Why these seven engines?'],synth:['cycle','Putting it together','A system, not a switch'],refs:['doc','Sources','Sources and references'],end:['heart','Closing','Salamat! Questions?']}[st.s];
   return{t:7,ic:m[0],small:m[1],title:m[2]};
 }
 function noteFor(st){
   if(st.s==='topic')return T[st.t].notes[st.p];
+  if(st.s==='deep')return DEEP[st.t][st.d].note;
   if(st.s==='hub')return st.after<0?NOTE.hub0:st.after<6?`That was ${T[st.after].plain}. Thank you${thanksName(st.after)?', '+thanksName(st.after):''}! Next up: ${T[st.after+1].plain}${hasRep(st.after+1)?', presented by '+repName(st.after+1):''}. Tap its card or press next.`:'That completes all seven engines. Next, let us see how they work together.';
   return NOTE[st.s];
 }
 function cueFor(st){
+  if(st.s==='deep')return DEEP[st.t][st.d].cue;
   if(st.s==='topic')return['Tap the numbered pins in the picture.','Walk the timeline top to bottom.','Read the chain like a story: step 1 leads to step 2…','Say the big number slowly — then the three facts.','Problem first (left box), then the four answers on the right.'][st.p];
   return{title:'Tap “Start” or press →.',define:'Tap Growth, then Development, on the picture.',history:'Tap two or three years — the jeepney follows.',nutshell:'Tap a gear to show its job.',hub:'Tap the glowing card to open the next engine.',synth:'Tap each engine to show what it feeds.',refs:'Keep this brief.',end:'Open the floor for questions.'}[st.s];
 }
@@ -2049,7 +2482,7 @@ function renderTopic(i){
         <div class="terms">${t.def.terms.map((m,k)=>`<div class="card term rz" style="--i:${k+2}"><span class="ico">${I(m[0])}</span><h4>${m[1]}</h4><p>${m[2]}</p></div>`).join('')}</div></div>
       <div class="pg" data-p="1"><div class="hl">${t.hist.map((h,k)=>`<div class="card he rz" style="--i:${k}"><div class="y">${h[0]}</div><span class="ico ${k%2?'a':''}">${I(h[1])}</span><div><h4>${h[2]}</h4><p>${h[3]}</p></div></div>`).join('')}</div></div>
       <div class="pg" data-p="2"><div class="chain">${t.how.map((h,k)=>`<div class="card st rz" style="--i:${k}"><span class="k">0${k+1}</span><span class="ico">${I(h[0])}</span><div><h4>${h[1]}</h4><p>${h[2]}</p></div></div>`).join('')}</div>
-        <div class="box au watch rz" style="--i:4">${WV}<span class="ico">${I('help')}</span><div><small>Watch out</small><p>${t.watch}</p></div></div></div>
+        <div class="box au watch rz" style="--i:4">${WV}<span class="ico">${I('help')}</span><div><small>${t.watchL||'Watch out'}</small><p>${t.watch}</p></div></div></div>
       <div class="pg" data-p="3"><div class="ph"><div class="box bigstat rz" style="--i:0">${WV}<small>${t.ph.lab}</small><div class="v" style="font-size:${fs}px">${t.ph.v}</div><p>${t.ph.cap}</p>${mini(t.id)}</div>
         <div class="facts">${t.ph.facts.map((f,k)=>`<div class="card fact rz" style="--i:${k+1}"><span class="ico s ${k==1?'a':''}">${I(['chart','trend','spark'][k])}</span><p><b>${f[0]}</b> ${f[1]}</p></div>`).join('')}</div></div>
         <div class="who rz" style="--i:4"><span class="lbl">Who’s in charge</span>${t.ph.logos.map(l=>`<div class="lc"><img src="${LOGO[l[0]]||''}" alt="${l[1]} logo"><div><b>${l[1]}</b><small>${l[2]}</small></div></div>`).join('')}</div>
@@ -2109,7 +2542,12 @@ selSyn(-1,true);
 $('#refs').innerHTML=REFS.map((r,k)=>`<div class="card rf cx" style="--i:${k}"><span class="ico ${k%2?'a':''}">${I(r[0])}</span><div><b>${r[1]}</b><span>${r[2]}</span></div></div>`).join('');
 
 /* ---------- slide switching ---------- */
-const ORDER=['title','define','history','nutshell','hub','topic','synth','refs','end'];
+const ORDER=['title','define','history','nutshell','hub','topic','deep','synth','refs','end'];
+function renderDeep(st,swap,back){const el=$('#s-deep'),w=$('#deepW');el.dataset.t=st.t;
+  const tg=$('#s-deep .hdr .tag');if(tg)tg.innerHTML=`${I(T[st.t].ic)}Engine ${st.t+1} · <em>Deep dive</em>`;
+  const n=document.createElement('div');n.className='dk';n.innerHTML=deepHTML(st);
+  if(swap){$$('.dk',w).forEach(o=>{o.classList.toggle('bk',!!back);o.classList.add('out');setTimeout(()=>o.remove(),700)});n.classList.add('in');n.classList.toggle('bk',!!back);w.appendChild(n);void n.offsetWidth;n.classList.remove('in')}
+  else{w.innerHTML='';w.appendChild(n)}}
 function showSlide(name){const idx=ORDER.indexOf(name);ORDER.forEach((n,k)=>{const el=$('#s-'+n);el.classList.toggle('active',k===idx);el.classList.toggle('past',k<idx)});if(name!=='hub')setTimeout(clearNoanim,900)}
 function clearNoanim(){const h=$('#s-hub');if(!h.classList.contains('active'))h.classList.remove('noanim')}
 function rect(el){const r=el.getBoundingClientRect(),s=stage.getBoundingClientRect();return{x:(r.left-s.left)/S,y:(r.top-s.top)/S,w:r.width/S,h:r.height/S}}
@@ -2221,12 +2659,14 @@ function go(i,remote){
   if(to.s==='topic'&&from&&from.s==='topic'&&from.t===to.t){setPage(to.p)}
   else if(to.s==='topic'&&from&&from.s==='hub'){visited.add(to.t);morphIn(to.t,to.p)}
   else if(to.s==='hub'&&from&&from.s==='topic'){updHub(to);morphOut(from.t)}
+  else if(to.s==='deep'&&from&&from.s==='deep'&&from.t===to.t){renderDeep(to,true,to.d<from.d)}
   else if(to.s==='synth'&&from&&from.s==='hub'){synIn()}
   else if(to.s==='hub'&&from&&from.s==='synth'){updHub(to);synOut()}
   else{
     setAcc(accFor(to));
     if(to.s==='topic'){visited.add(to.t);renderTopic(to.t);setPage(to.p)}
     if(to.s==='hub')updHub(to);
+    if(to.s==='deep')renderDeep(to);
     showSlide(to.s);
     if(to.s==='history'&&HSEL<0)setTimeout(()=>{if(HSEL<0&&STEPS[cur].s==='history')driveTo(hx(0))},650);
   }
