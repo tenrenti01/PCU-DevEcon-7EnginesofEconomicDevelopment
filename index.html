@@ -655,6 +655,12 @@ img.face{display:block;width:100%;height:100%;border-radius:50%;object-fit:cover
 .rdh .fix h4{font-family:var(--cond);font-size:23px;font-weight:700;text-transform:uppercase;color:var(--tc);line-height:1}
 .rdh .fix p{font-size:16px;line-height:1.36;color:var(--body);margin-top:4px}
 .rdh .fix.good{background:var(--tsoft);border-color:transparent}
+
+/* TESDA training yard */
+@keyframes dig{0%,100%{transform:rotate(8deg)}45%,60%{transform:rotate(-9deg)}}
+.sv .dig{animation:dig 4.2s ease-in-out infinite;transform-box:view-box;transform-origin:742px 796px}
+@keyframes drip{0%{opacity:0;transform:translateY(0)}15%{opacity:1}80%{opacity:1;transform:translateY(10px)}100%{opacity:0;transform:translateY(10px)}}
+.sv .drip{animation:drip 1.8s ease-in infinite;transform-box:fill-box;opacity:0}
 </style></head><body>
 <svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
 <defs>
@@ -966,12 +972,12 @@ const T=[
     src:'Sources: World Bank learning-poverty brief and PLUS-D release (Apr 2026); EDCOM 2 Final Report “Turning Point” (Jan 2026) via PIDS and Manila Bulletin; DOST-FNRI 2025 Updating Survey via Philstar (Jun 2026); RA 12028; PISA 2025 results via Inquirer (Sep 2026).'},
   hot:[
     [17,72,'School','Basic education (DepEd): reading, math and science are the base of every skill.'],
-    [60,66,'Skills center','Skills training (TESDA): short hands-on courses that lead straight to jobs.'],
+    [60,66,'TESDA training center','Skills training (TESDA): short hands-on courses in welding, auto mechanics, plumbing and heavy equipment, with a National Certificate (NC II) that leads straight to jobs.'],
     [69,46,'College','Higher education (CHED): engineers, nurses, teachers and scientists.'],
     [13,40,'Clinic','Health is human capital too: a well-fed, healthy child learns and works better.']
   ],
   notes:[
-    'Our first engine is human capital — the knowledge, skills and health that people carry. Think of it as an invisible toolbox. Three key words: human capital; productivity, which is how much a worker produces in an hour; and TVET, the hands-on job training that TESDA provides. Tap the pins in the picture: school, skills center, college and clinic all build human capital.',
+    'Our first engine is human capital — the knowledge, skills and health that people carry. Think of it as an invisible toolbox. Three key words: human capital; productivity, which is how much a worker produces in an hour; and TVET, the hands-on job training that TESDA provides. Tap the pins in the picture: school, the TESDA training center, college and clinic all build human capital. At the TESDA yard, trainees learn welding, auto mechanics, plumbing and heavy equipment.',
     'The idea is newer than you might think. In 1960 Theodore Schultz, and in 1964 Gary Becker, argued that schooling and health are investments, not just expenses — both won Nobel Prizes. In the Philippines, CHED and TESDA were created in 1994, K to 12 came in 2013, and in 2018 the World Bank began measuring human capital country by country.',
     'Why does it matter? It is a cycle: learn, earn, produce more, reinvest. Skilled workers get better jobs, firms become more productive, and higher incomes and taxes pay for better schools. One warning: years in school only count if students actually learn.',
     'Here is the Philippine picture. According to the World Bank, a Filipino child born in 2020 will be only 52 percent as productive as she could be with full education and health. The newer HCI+ index in 2026 gives us 175 out of 325, below our region’s average. DepEd, CHED and TESDA lead this work.',
@@ -1343,6 +1349,10 @@ const ENGINE_REP=[
   [5],     // 6 Entrepreneurship: Palmejar
   [6]      // 7 Foreign investment & trade: Manrique
 ];
+/* page-level reporters: 'engine:page' (both counted from 0) → PRESENTERS positions */
+const PAGE_REP={
+  '0:4':[1]  // Human capital p5 "Road ahead": Nicer
+};
 
 /* ---------- scene helpers ---------- */
 const F='font-family="Barlow Condensed,Arial Narrow,Arial" font-weight="800"';
@@ -1376,6 +1386,9 @@ const CF='font-family="Inter,Arial,sans-serif" font-weight="700"';
 const coin=(sym,cx,cy,r)=>`<circle cx="${cx}" cy="${cy}" r="${r}" fill="#FACC15" stroke="#B45309" stroke-width="2.5"/><circle cx="${cx}" cy="${cy}" r="${r-5}" fill="none" stroke="#FDE68A" stroke-width="1.5"/><text x="${cx}" y="${cy+r*.42}" text-anchor="middle" ${CF} font-size="${r*1.15}" fill="#92400E">${sym}</text>`;
 const rotor=(x,y,rx,c,d)=>`<g class="whl" style="animation-duration:${d||.25}s"><ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${(rx*.2).toFixed(1)}" fill="${c}"/></g>`;
 
+/* person with an optional hard hat */
+const worker=(x,y,h,c,hat)=>{const k=h/92;return person(x,y,h,c)+(hat?`<path d="M${(x+7.5*k).toFixed(1)} ${(y+12.5*k).toFixed(1)}a${(12.5*k).toFixed(1)} ${(12*k).toFixed(1)} 0 0 1 ${(25*k).toFixed(1)} 0z" fill="${hat}"/><rect x="${(x+4*k).toFixed(1)}" y="${(y+11*k).toFixed(1)}" width="${(32*k).toFixed(1)}" height="${(3.4*k).toFixed(1)}" rx="${(1.7*k).toFixed(1)}" fill="${hat}"/>`:'')};
+const chip=(x,y,w,t,c)=>`<rect x="${x}" y="${y}" width="${w}" height="16" rx="8" fill="#fff" stroke="${c||'#BFD3F5'}" stroke-width="1.5"/><text x="${x+w/2}" y="${y+12}" text-anchor="middle" ${F} font-size="11" letter-spacing="1" fill="#1E40AF">${t}</text>`;
 /* ---------- 1 · HUMAN CAPITAL ---------- */
 function sceneHC(){
   const road='M70 1000 C110 900 150 830 240 795 S420 765 470 722 S610 640 700 545';
@@ -1388,7 +1401,7 @@ function sceneHC(){
 <path d="${road}" stroke="#E2CFA3" stroke-width="56" fill="none" stroke-linecap="round"/>
 <path d="${road}" stroke="#F6E8C6" stroke-width="44" fill="none" stroke-linecap="round"/>
 <path d="${road}" stroke="#fff" stroke-width="4" fill="none" class="flow" opacity=".9"/>
-${tree(14,560,58)}${tree(560,575,52)}${tree(342,520,44)}${tree(820,600,50)}
+${tree(14,560,58)}${tree(560,575,52)}${tree(342,520,44)}${tree(838,566,40)}
 <g class="pp" style="animation-delay:.6s">${sh(115,507,72,8,.1)}<rect x="55" y="425" width="120" height="82" rx="6" fill="#fff"/><rect x="50" y="413" width="130" height="18" rx="5" fill="#DDE6F0"/><rect x="72" y="452" width="26" height="24" rx="3" fill="#8EC5F0"/><rect x="134" y="452" width="26" height="24" rx="3" fill="#8EC5F0"/><rect x="103" y="465" width="26" height="42" rx="3" fill="#B5683C"/>
 <g class="glow"><rect x="110" y="429" width="10" height="26" rx="2" fill="#E5484D"/><rect x="102" y="437" width="26" height="10" rx="2" fill="#E5484D"/></g></g>
 <g class="pp" style="animation-delay:.2s">${sh(220,742,128,12)}<rect x="110" y="610" width="220" height="132" rx="6" fill="#FCE9CF"/><rect x="110" y="610" width="220" height="16" fill="#F2D3AA"/>
@@ -1399,8 +1412,12 @@ ${tree(14,560,58)}${tree(560,575,52)}${tree(342,520,44)}${tree(820,600,50)}
 <rect x="344" y="556" width="4" height="186" fill="#9AA3AE"/><g class="flag"><path d="M348 558h46l-9 13 9 13h-46z" fill="#2563EB"/></g>
 <text x="220" y="637" text-anchor="middle" ${F} font-size="17" fill="#B53A2E" letter-spacing="3">SCHOOL</text></g>
 <g class="pp" style="animation-delay:.35s">${sh(460,690,96,10)}<rect x="380" y="574" width="160" height="116" rx="6" fill="#DCE7F5"/><path d="M370 580 L460 538 L550 580Z" fill="#3B5B8C"/>
-<rect x="400" y="616" width="72" height="74" rx="4" fill="#5E7FA8"/><path d="M400 631h72M400 646h72M400 661h72M400 676h72" stroke="#7F9DC2" stroke-width="3"/>
-<rect x="488" y="616" width="36" height="32" rx="3" fill="#8EC5F0"/><text x="460" y="603" text-anchor="middle" ${F} font-size="16" fill="#3B5B8C" letter-spacing="3">SKILLS</text>
+<rect x="400" y="616" width="72" height="74" rx="4" fill="#1F2937"/><rect x="400" y="616" width="72" height="30" rx="4" fill="#5E7FA8"/><path d="M400 626h72M400 636h72" stroke="#7F9DC2" stroke-width="3"/>
+<g class="blink" style="animation-duration:.5s"><ellipse cx="446" cy="680" rx="26" ry="14" fill="#FDE68A" opacity=".28"/></g>
+${worker(418,652,38,'#0EA5E9')}<rect x="424" y="655" width="10" height="8" rx="2" fill="#111827"/><path d="M434 673 L446 674" stroke="#94A3B8" stroke-width="3" stroke-linecap="round"/>
+<rect x="440" y="676" width="28" height="5" rx="2" fill="#94A3B8"/><rect x="444" y="681" width="4" height="9" fill="#64748B"/><rect x="460" y="681" width="4" height="9" fill="#64748B"/>
+<g class="glow" style="animation-duration:.4s"><circle cx="447" cy="674" r="5" fill="#FFF7CC"/></g>${[[452,668,0],[456,673,-.4],[441,666,-.8],[458,678,-1.2],[449,662,-1.6]].map(([x,y,d])=>`<circle cx="${x}" cy="${y}" r="1.8" fill="#FBBF24" class="twk" style="animation-duration:.8s;animation-delay:${d}s"/>`).join('')}
+<rect x="488" y="616" width="36" height="32" rx="3" fill="#8EC5F0"/><text x="460" y="600" text-anchor="middle" ${F} font-size="17" fill="#3B5B8C" letter-spacing="3">TESDA</text><text x="460" y="612" text-anchor="middle" ${F} font-size="9" fill="#3B5B8C" letter-spacing="1.2">TRAINING CENTER</text>
 <g transform="translate(460 524)"><g class="spin" style="animation-duration:7s"><path d="${gp(10,17,26)}" fill="#F59E0B"/></g><circle r="8" fill="#fff"/></g></g>
 <g class="pp" style="animation-delay:.5s">${sh(730,524,132,11)}<rect x="618" y="502" width="224" height="20" rx="3" fill="#D6CFC3"/><rect x="630" y="424" width="200" height="80" fill="#F4EFE6"/>
 ${[648,688,728,768,808].map(x=>`<rect x="${x-8}" y="428" width="16" height="74" rx="3" fill="#fff"/><rect x="${x+3}" y="428" width="5" height="74" fill="#E6DFD2"/>`).join('')}
@@ -1423,7 +1440,36 @@ ${[['ABC',384,0],['1+1',428,-1.7],['π',470,-3.4]].map(([t,x,d])=>`<g class="up"
 ${[12,32,52,72].map(x=>`<rect x="${x}" y="12" width="15" height="13" rx="2.5" fill="#BFE3FF"/>`).join('')}<circle cx="113" cy="38" r="3" fill="#FFE08A"/><rect x="2" y="16" width="5" height="10" rx="2" fill="#E5484D"/>
 <g class="whl"><circle cx="28" cy="46" r="8.5" fill="#2F3A4A"/><circle cx="28" cy="46" r="3.2" fill="#cfd6dd"/><path d="M28 38v16" stroke="#cfd6dd" stroke-width="2"/></g><g class="whl"><circle cx="92" cy="46" r="8.5" fill="#2F3A4A"/><circle cx="92" cy="46" r="3.2" fill="#cfd6dd"/><path d="M92 38v16" stroke="#cfd6dd" stroke-width="2"/></g></g>
 <animateMotion dur="13s" repeatCount="indefinite" path="M-140 862 C200 848 420 866 1000 850"/><animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;.2;.27;.9;1" dur="13s" repeatCount="indefinite"/></g>
-<g class="pp" style="animation-delay:.9s"><rect x="588" y="752" width="266" height="78" rx="16" fill="#fff" opacity=".96"/><text x="608" y="784" ${F} font-size="18" letter-spacing="2" fill="#1E40AF">SKILLS → PRODUCTIVITY</text><rect x="608" y="798" width="226" height="16" rx="8" fill="#E3EAFB"/><rect x="608" y="798" width="226" height="16" rx="8" fill="#2563EB" class="meter"/></g>`);
+<g class="pp" style="animation-delay:.9s"><rect x="292" y="128" width="266" height="78" rx="16" fill="#fff" opacity=".96"/><text x="312" y="160" ${F} font-size="18" letter-spacing="2" fill="#1E40AF">SKILLS → PRODUCTIVITY</text><rect x="312" y="174" width="226" height="16" rx="8" fill="#E3EAFB"/><rect x="312" y="174" width="226" height="16" rx="8" fill="#2563EB" class="meter"/></g>
+<g class="pp" style="animation-delay:.7s">
+${sh(746,836,134,8,.1)}<rect x="618" y="664" width="256" height="172" rx="14" fill="#DCE2EA"/><rect x="618" y="664" width="256" height="10" rx="5" fill="#C9D1DC"/>
+<path d="M628 754 H866" stroke="#F5B400" stroke-width="3" stroke-dasharray="10 8"/>
+<rect x="682" y="652" width="4" height="16" fill="#64748B"/><rect x="796" y="652" width="4" height="16" fill="#64748B"/>
+<rect x="668" y="634" width="146" height="26" rx="7" fill="#fff" stroke="#1E40AF" stroke-width="2"/><text x="741" y="652" text-anchor="middle" ${F} font-size="13" letter-spacing="1.5" fill="#1E40AF">TESDA TRAINING YARD</text>
+<!-- plumbing -->
+${chip(628,676,66,'PLUMBING')}
+<path d="M640 750 V700 H708 V726" stroke="#64748B" stroke-width="9" fill="none" stroke-linejoin="round"/><path d="M640 750 V700 H708 V726" stroke="#A7B4C6" stroke-width="5" fill="none" stroke-linejoin="round"/>
+<path d="M704 726 h12 v5" stroke="#64748B" stroke-width="5" fill="none"/><g transform="translate(672 700)"><g class="spin" style="animation-duration:4s"><circle r="6.5" fill="none" stroke="#E5484D" stroke-width="2.5"/><path d="M-6 0h12M0 -6v12" stroke="#E5484D" stroke-width="2"/></g></g>
+${[0,-.9].map(d=>`<circle cx="716" cy="734" r="2.2" fill="#3B82F6" class="drip" style="animation-delay:${d}s"/>`).join('')}<path d="M706 740 h20 l-2 10 h-16z" fill="#3B82F6"/>
+${worker(650,700,50,'#2563EB','#FACC15')}<g class="swing" style="animation-duration:1.4s"><path d="M686 704 L668 730" stroke="#475569" stroke-width="3.5" stroke-linecap="round"/><path d="M681 698 h10 v5 h-4 v3 h-6z" fill="#475569"/></g>
+<!-- auto mechanic -->
+${chip(778,676,88,'AUTO MECHANIC')}
+<rect x="732" y="740" width="16" height="10" rx="2" fill="#E5484D"/><rect x="736" y="737" width="8" height="3" rx="1" fill="#B91C1C"/>
+<path d="M772 742 V722 q0 -6 6 -6 h18 l10 -18 h36 l12 18 h8 q4 0 4 6 v20z" fill="#E5484D"/><path d="M810 702 h12 v14 h-20z M826 702 h14 l8 14 h-22z" fill="#BFE3FF"/>
+<rect x="776" y="716" width="22" height="7" rx="2" fill="#334155"/><path d="M800 716 L778 694" stroke="#B91C1C" stroke-width="5" stroke-linecap="round"/>
+${[788,846].map(x=>`<circle cx="${x}" cy="742" r="8.5" fill="#2F3A4A"/><circle cx="${x}" cy="742" r="3.4" fill="#cfd6dd"/>`).join('')}
+${worker(748,700,50,'#F97316')}<g class="swing" style="animation-duration:1.1s"><path d="M780 714 L766 732" stroke="#475569" stroke-width="3" stroke-linecap="round"/><circle cx="781" cy="713" r="3.5" fill="none" stroke="#475569" stroke-width="2.4"/></g>
+<!-- heavy equipment -->
+${chip(774,764,96,'HEAVY EQUIPMENT')}
+<path d="M626 834 q34 -36 76 0z" fill="#A16207"/><path d="M640 822 q24 -22 48 0" stroke="#CA8A04" stroke-width="4" fill="none" stroke-linecap="round"/>
+<rect x="732" y="812" width="96" height="20" rx="10" fill="#374151"/>${[744,760,776,792,808].map(x=>`<circle cx="${x}" cy="822" r="5" fill="#6B7280"/>`).join('')}
+<rect x="812" y="788" width="18" height="24" rx="4" fill="#D97706"/><rect x="738" y="784" width="80" height="28" rx="5" fill="#F5B400"/><rect x="738" y="804" width="80" height="8" fill="#D99A00"/>
+<rect x="738" y="756" width="32" height="32" rx="4" fill="#F5B400"/><rect x="743" y="761" width="22" height="18" rx="2" fill="#BFE3FF"/><circle cx="754" cy="772" r="5.5" fill="#F1C19A"/><path d="M748 770a6 6 0 0 1 12 0z" fill="#FACC15"/>
+<g class="dig"><path d="M740 794 L698 762" stroke="#9CA3AF" stroke-width="3"/><path d="M742 796 L694 756" stroke="#F5B400" stroke-width="10" stroke-linecap="round"/><path d="M694 756 L666 798" stroke="#E5A300" stroke-width="7" stroke-linecap="round"/>
+<path d="M672 794 l-6 18 q-10 0 -14 -8 l4 -12z" fill="#4B5563"/></g>
+${worker(846,784,48,'#16A34A','#FACC15')}<rect x="837" y="808" width="10" height="13" rx="1.5" fill="#fff" stroke="#94A3B8" stroke-width="1.2"/>
+</g>
+<g class="up" style="animation-delay:-2.4s"><rect x="826" y="636" width="48" height="24" rx="7" fill="#fff" stroke="#86EFAC" stroke-width="2"/><text x="850" y="653" text-anchor="middle" ${F} font-size="14" fill="#16A34A">NC II ✓</text></g>`);
 }
 
 /* ---------- 2 · INFRASTRUCTURE ---------- */
@@ -1820,6 +1866,19 @@ const repPhotos=i=>{const t=typed(i);if(t&&t!==defName(i))return [];return engRe
 const repPhoto=i=>repPhotos(i)[0]||'';
 const repFace=i=>{const u=repPhotos(i);return !u.length?I('user'):u.length===1?`<img class="face" src="${u[0]}" alt="">`:`<span class="faces">${u.map(x=>`<img class="face" src="${x}" alt="">`).join('')}</span>`};
 const faceCls=i=>{const n=repPhotos(i).length;return n>1?'f f2':n?'f':''};
+const PREP=()=>typeof PAGE_REP!=='undefined'?PAGE_REP:{};
+const pgPeople=(i,p)=>p==null?[]:(PREP()[i+':'+p]||[]).map(k=>PRESENTERS[k]).filter(Boolean);
+const nameOf=r=>r.length===1?r[0].n:r.map(x=>surname(x.n)).join(' & ');
+const facesOf=u=>!u.length?I('user'):u.length===1?`<img class="face" src="${u[0]}" alt="">`:`<span class="faces">${u.map(x=>`<img class="face" src="${x}" alt="">`).join('')}</span>`;
+const clsOf=u=>u.length>1?'f f2':u.length?'f':'';
+const repNameP=(i,p)=>{const r=pgPeople(i,p);return r.length?nameOf(r):repName(i)};
+const repPhotosP=(i,p)=>{const r=pgPeople(i,p);return r.length?r.map(x=>x.img&&PHOTO[x.img]).filter(Boolean):repPhotos(i)};
+const repChip=(i,p)=>{const u=repPhotosP(i,p);return `<i class="${clsOf(u)}">${facesOf(u)}</i>${esc(repNameP(i,p))}`};
+/* extra page reporters of an engine, e.g. [{p:4,r:[Nicer]}] */
+const pgExtras=i=>Object.keys(PREP()).filter(k=>+k.split(':')[0]===i).map(k=>({p:+k.split(':')[1],r:pgPeople(i,+k.split(':')[1])})).filter(x=>x.r.length);
+const tileFaces=i=>{const u=repPhotos(i).slice();pgExtras(i).forEach(x=>x.r.forEach(q=>{const s=q.img&&PHOTO[q.img];if(s&&!u.includes(s))u.push(s)}));return u};
+const tileName=i=>{const ex=pgExtras(i);if(!ex.length)return repName(i);return (hasRep(i)?repName(i):'To follow')+' · '+ex.map(x=>x.r.map(q=>surname(q.n)).join(' & ')+' (p'+(x.p+1)+')').join(', ')};
+const thanksName=i=>{const n=[];if(hasRep(i))n.push(repName(i));pgExtras(i).forEach(x=>x.r.forEach(q=>n.push(surname(q.n))));return n.join(' and ')};
 
 /* ---------- steps ---------- */
 const STEPS=[{s:'title'},{s:'define'},{s:'history'},{s:'nutshell'},{s:'hub',after:-1}];
@@ -1843,7 +1902,7 @@ function info(st){
 }
 function noteFor(st){
   if(st.s==='topic')return T[st.t].notes[st.p];
-  if(st.s==='hub')return st.after<0?NOTE.hub0:st.after<6?`That was ${T[st.after].plain}. Thank you${hasRep(st.after)?', '+repName(st.after):''}! Next up: ${T[st.after+1].plain}${hasRep(st.after+1)?', presented by '+repName(st.after+1):''}. Tap its card or press next.`:'That completes all seven engines. Next, let us see how they work together.';
+  if(st.s==='hub')return st.after<0?NOTE.hub0:st.after<6?`That was ${T[st.after].plain}. Thank you${thanksName(st.after)?', '+thanksName(st.after):''}! Next up: ${T[st.after+1].plain}${hasRep(st.after+1)?', presented by '+repName(st.after+1):''}. Tap its card or press next.`:'That completes all seven engines. Next, let us see how they work together.';
   return NOTE[st.s];
 }
 function cueFor(st){
@@ -1909,14 +1968,14 @@ let GSEL=-1;
 function selGear(k,remote){GSEL=k;const sv=$('#gearSv');sv.classList.toggle('gsel',k>=0);$$('.gear',sv).forEach(g=>g.classList.toggle('on',+g.dataset.k===k));
   const c=$('#gearCap');
   if(k<0){c.dataset.t='7';c.innerHTML=`<span class="ico a">${I('cog')}</span><div class="t"><small>Tap a gear</small><p>Every engine turns the big gear of development — and each other.</p></div><span class="hint">${I('tap')}Tap any gear to see its job</span>`}
-  else{c.dataset.t=k;c.innerHTML=`<span class="ico">${I(T[k].ic)}</span><div class="t"><small>Engine ${k+1} · ${TN[k]}</small><p>${T[k].nut}</p></div><span class="hint">${repFace(k)}${esc(repName(k))}</span>`}
+  else{c.dataset.t=k;c.innerHTML=`<span class="ico">${I(T[k].ic)}</span><div class="t"><small>Engine ${k+1} · ${TN[k]}</small><p>${T[k].nut}</p></div><span class="hint">${facesOf(tileFaces(k))}${esc(tileName(k))}</span>`}
   if(!remote)send({k:'gear',j:k})}
 $$('#gearSv .gear').forEach(g=>g.addEventListener('click',()=>{const k=+g.dataset.k;selGear(GSEL===k?-1:k)}));
 
 /* ---------- hub ---------- */
 const visited=new Set();
 function renderHub(){
-  $('#tiles').innerHTML=T.map((t,i)=>`<div role="button" tabindex="0" class="tile cx" data-t="${i}" data-topic="${i}" style="--i:${i}">${WV}<span class="num">0${i+1}</span><span class="bi">${I(t.ic)}</span><h3>${TN[i]}</h3><p>${t.nut}</p><span class="go"><i class="rp ${faceCls(i)}">${repFace(i)}</i>${esc(repName(i))}</span><span class="vis">${I('check')}</span></div>`).join('');
+  $('#tiles').innerHTML=T.map((t,i)=>`<div role="button" tabindex="0" class="tile cx" data-t="${i}" data-topic="${i}" style="--i:${i}">${WV}<span class="num">0${i+1}</span><span class="bi">${I(t.ic)}</span><h3>${TN[i]}</h3><p>${t.nut}</p><span class="go"><i class="rp ${clsOf(tileFaces(i))}">${facesOf(tileFaces(i))}</i>${esc(tileName(i))}</span><span class="vis">${I('check')}</span></div>`).join('');
   $$('#tiles .tile').forEach(b=>{b.addEventListener('click',()=>go(stepOf(+b.dataset.topic,0)));b.addEventListener('keydown',e=>{if(e.key==='Enter'){e.stopPropagation();b.click()}})});
 }
 renderHub();
@@ -1952,7 +2011,7 @@ function renderTopic(i){
   </div>
   <header class="hdr">${HDR(`${I(t.ic)}Engine <em>${i+1}</em> of 7`)}</header>
   <div class="rc">
-    <div class="thd"><div class="eyebrow rise d1">Engine ${i+1} of 7 &nbsp;<span class="rep"><i class="${faceCls(i)}">${repFace(i)}</i>${esc(repName(i))}</span></div><button class="backb pop d3">${I('grid')}Overview</button></div><h2 class="rise d2" style="font-size:${HL<=26?58:HL<=36?50:46}px">${t.name}</h2>
+    <div class="thd"><div class="eyebrow rise d1">Engine ${i+1} of 7 &nbsp;<span class="rep">${repChip(i,0)}</span></div><button class="backb pop d3">${I('grid')}Overview</button></div><h2 class="rise d2" style="font-size:${HL<=26?58:HL<=36?50:46}px">${t.name}</h2>
     <div class="tabs rise d3${pagesFor(i).length>4?' t5':''}">${pagesFor(i).map((p,k)=>`<button class="tab" data-p="${k}"><span class="ti">${I(p.ic)}</span>${p.k}</button>`).join('')}</div>
     <div class="pgs">
       <div class="pg" data-p="0"><div class="box dbox rz" style="--i:0">${WV}<small>In plain words</small><p>${t.def.p}</p></div>
@@ -1975,7 +2034,7 @@ function renderTopic(i){
   $$('.hs',el).forEach(b=>b.addEventListener('click',e=>{e.stopPropagation();const j=+b.dataset.j;setHot(HOT===j?-1:j)}));
   $('#co .x').addEventListener('click',()=>setHot(-1));
 }
-function setPage(p){curPage=p;const el=$('#s-topic');$$('.pg',el).forEach(g=>g.classList.toggle('on',+g.dataset.p===p));$$('.tab',el).forEach(b=>b.classList.toggle('on',+b.dataset.p===p))}
+function setPage(p){curPage=p;const el=$('#s-topic');if(curTopic>=0)$$('.rep',el).forEach(r=>{r.innerHTML=repChip(curTopic,p)});$$('.pg',el).forEach(g=>g.classList.toggle('on',+g.dataset.p===p));$$('.tab',el).forEach(b=>b.classList.toggle('on',+b.dataset.p===p))}
 function setHot(j,remote){
   const p=$('#tPanel');if(!p||curTopic<0)return;HOT=j;
   $$('.hs',p).forEach(b=>b.classList.toggle('on',+b.dataset.j===j));
@@ -2208,7 +2267,7 @@ function openScreen(){const url=location.href.split('#')[0]+'#screen';let w=null
   if(!w){toast('This viewer blocked a new window. Open this same page in a second window or tab — it follows the presenter automatically.',7000);return}peer=w}
 function applyNames(n){if(!Array.isArray(n))return;NAMES=n.concat(Array(7).fill('')).slice(0,7);try{localStorage.setItem('devecon-names',JSON.stringify(NAMES))}catch(e){}
   renderHub();if(cur>=0&&STEPS[cur].s==='hub')updHub(STEPS[cur]);
-  $$('#s-topic .rep').forEach(r=>{r.innerHTML=`<i class="${faceCls(curTopic)}">${repFace(curTopic)}</i>${esc(repName(curTopic))}`});
+  $$('#s-topic .rep').forEach(r=>{r.innerHTML=repChip(curTopic,curPage)});
   if(GSEL>=0)selGear(GSEL,true);pvUpdate()}
 
 /* ---------- presenter view ---------- */
@@ -2239,7 +2298,7 @@ function tick(){
   else{pace.className='ok';pace.textContent='On time'}
   const sid=st.sid,bud=SECBUD[sid],used=t-secStart,box=$('#pvSec');
   const ti=sid[0]==='t'?+sid.slice(1):-1;box.dataset.t=ti<0?7:ti;
-  box.innerHTML=`<div class="row"><span class="ico s">${I(ti<0?'users':T[ti].ic)}</span>${ti>=0?repPhotos(ti).map(u=>`<img class="pvface" src="${u}" alt="">`).join(''):''}<div class="who2"><small>${ti<0?(sid==='open'?'Opening':'Closing')+' · whole group':'Engine '+(ti+1)+' · now speaking'}</small>${ti<0?'Group':esc(repName(ti))}</div></div><div class="pv-bar ${used>bud?'over':''}"><i style="width:${Math.min(100,used/bud*100)}%"></i></div><div class="pv-st"><span>${fmt(used)} used</span><span>${fmt(bud)} planned</span></div>`;
+  box.innerHTML=`<div class="row"><span class="ico s">${I(ti<0?'users':T[ti].ic)}</span>${ti>=0?repPhotosP(ti,st.s==='topic'?st.p:null).map(u=>`<img class="pvface" src="${u}" alt="">`).join(''):''}<div class="who2"><small>${ti<0?(sid==='open'?'Opening':'Closing')+' · whole group':'Engine '+(ti+1)+' · now speaking'}</small>${ti<0?'Group':esc(repNameP(ti,st.s==='topic'?st.p:null))}</div></div><div class="pv-bar ${used>bud?'over':''}"><i style="width:${Math.min(100,used/bud*100)}%"></i></div><div class="pv-st"><span>${fmt(used)} used</span><span>${fmt(bud)} planned</span></div>`;
 }
 setInterval(tick,1000);
 $('#pvPlay').onclick=()=>{if(tm.run){tm.acc=el_();tm.run=false}else{tm.t0=Date.now();tm.run=true}$('#pvui').classList.toggle('paused',!tm.run);$('#pvPlay use').setAttribute('href',tm.run?'#i-pause':'#i-play');tick()};
